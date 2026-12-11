@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { markdown } from "./markdown.mjs";
 import { htmlToMarkdown } from "./html-to-markdown.mjs";
+import { normalizeEmbeds } from "./embeds.mjs";
 
 const MD_REF = /^[\w./-]+\.md$/;
 
@@ -37,7 +38,7 @@ function resolveMarkdown(value, dir, file) {
     if (!MD_REF.test(value)) return value;
     const mdFile = path.join(dir, value);
     if (!fs.existsSync(mdFile)) throw new Error(`${file}: "${value}" not found (looked for ${mdFile})`);
-    return markdown(fs.readFileSync(mdFile, "utf8"));
+    return normalizeEmbeds(markdown(fs.readFileSync(mdFile, "utf8")));
   }
   if (Array.isArray(value)) return value.map((v) => resolveMarkdown(v, dir, file));
   if (value && typeof value === "object") {
