@@ -27,7 +27,7 @@ export function caseCard(p, db, { kicker = "", wide = false, compact = false } =
         <div class="case-card_shade"></div>
         <div class="case-card_sheen"></div>
         <div class="case-card_scrim"></div>
-        <!-- TODO: inset illustration for the scene (Webflow #mc-inset-library). -->
+        <!-- No inset panel: insetFor(m.scene) in templates/case-inset.js has them if they return. -->
         <a class="case-card_art-link" href="${href}" tabindex="-1" aria-hidden="true"></a>
       </div>
       <div class="case-card_body">

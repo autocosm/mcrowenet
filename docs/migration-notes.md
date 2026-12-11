@@ -15,7 +15,7 @@ Webflow project through its API (site `5e9695a1cd7c08156b4c26a7`).
 | `/` Home | `public/index.html` | Markup and copy ported |
 | `/project/<slug>` Projects template | `public/project/index.html` + `js/pages/project.js` | Ported |
 | `/work-sample/<slug>` Work Samples template | `public/work-sample/index.html` + `js/pages/work-sample.js` | Bones only |
-| `/design-system` | `public/design-system/index.html` | Stub (tokens + components) |
+| `/design-system` | `public/design-system/index.html` + `js/pages/design-system.js` | Ported (see below) |
 | `/404` | `public/404.html` | Placeholder wording |
 | `/401` password page, `/search` | — | Dropped (not needed on a static host) |
 | `/template` (draft) | — | Dropped |
@@ -41,12 +41,17 @@ URLs work on hosts without rewrites.
    buttons stay hidden until it's set.
 5. **Illustration library.** Cards and case heroes on Webflow layered an
    inset illustration per scene (`cathlab`, `nightroad`, `dojang`, `hospital`,
-   `cabin`, `faxdesk`) from `#mc-inset-library`. The CSS is ported
-   (`components/case-card-insets.css`); the markup templates aren't yet.
+   `cabin`, `faxdesk`) from `#mc-inset-library`. CSS and markup are ported
+   (`components/case-card-insets.css`, `js/templates/case-inset.js`), but the
+   live Webflow cards and heroes no longer show insets, so nothing renders
+   them. Call `insetFor(scene)` inside `.case-card_art` to bring them back.
+   The b-roll SVG scenes were not ported: the Thumbnail Pic images replaced them.
 6. **JavaScript still to port** from `reference/webflow/`: the hero
    carousel with controls (`case-template-e7.js`).
 7. **Work sample template.** Port the Webflow template's real markup.
-8. **Design system page.** Port the Webflow `/design-system` content.
+8. **Design system page.** Ported. The Webflow handoff sections (variables,
+   class map, CMS, custom code) are kept as written; they describe the
+   Webflow build, so edit or drop them once Webflow is retired.
 9. **CSS loading.** `main.css` uses `@import`, which the browser fetches as
    a chain. If it's slow in testing, switch to `<link>` tags per page (no
    build step needed).
@@ -70,8 +75,8 @@ page) on 2026-12-11. Only two places had any:
 | Projects Template, head | Image viewer CSS, plus CSS for a chapter dot rail | `css/pages/case-study-chrome.css` (viewer). Original: `reference/webflow/case-template-page-head.css` |
 | Projects Template, footer | Image viewer script, plus a chapter dot rail script | `js/ui/image-viewer.js` (viewer). Original: `reference/webflow/case-template-page-footer.js` |
 
-Home, Design System, Work Samples, 404, password, search and the draft
-Template page have no custom code. No registered (hosted or inline)
+Home, Work Samples, 404, password, search and the draft Template page have
+no custom code. No registered (hosted or inline)
 scripts exist.
 
 The image viewer ("zoom mode") also relied on code in page embeds, ported
@@ -111,3 +116,27 @@ half of the footer script and its CSS with the current chapter IDs.
   groups; before/after sliders; data tables; resizable embeds.
 - Rich text keeps Webflow's markup and classes (`w-richtext`, figure classes,
   `ba-compare`, `rt-table`), with compatible base styles in `reset.css`.
+
+## Design system page
+
+Webflow's `/design-system` page was built from HTML Embeds: one per section,
+plus three `<style>` embeds and a closing script. It's organized with Atomic
+Design: Overview, Foundations (color, accents, type, spacing, radius,
+elevation, motion, illustration), Components (8 atoms, 16 molecules,
+11 organisms, 2 templates) and Webflow handoff. Every specimen uses the real
+component classes.
+
+| Webflow | Here |
+| --- | --- |
+| Page structure (`ds-shell`, `ds-nav`, sections) and section embeds | `public/design-system/index.html` |
+| Style embeds 1–3 and the closing embed's CSS | `css/pages/design-system.css`, scoped under `.ds-page`. Originals: `reference/webflow/design-system-*.css` |
+| Closing embed script (copy chips, scrollspy, stacked tables, demos, hue demo) | `js/pages/design-system.js`. Original: `reference/webflow/design-system-footer.js` |
+| Short token names the embeds use (`--ink`, `--small`, `--dur-fast`…) | Aliases in `css/tokens.css` |
+
+Components the page documents that weren't in the repo yet, now added:
+status pill (`components/status-pill.css`), artifact index
+(`components/artifact-index.css`), `case-hero_read` and `case-hero_note`
+(`pages/case-hero.css`), `avatar_img` (`pages/home.css`) and the inset
+templates (`js/templates/case-inset.js`). Specimen images still load from
+Webflow's CDN (to-do 1).
+

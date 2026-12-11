@@ -503,3 +503,27 @@
     animation:none;
   }
 }
+
+/* ---- Read time and draft note (from the Webflow design system page) ---- */
+
+.case-hero_read {
+  font-size: var(--step-small);
+  color: var(--color-ink-soft);
+}
+
+.case-hero_note {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-well);
+  border: 1px dashed color-mix(in oklab, var(--color-ink-soft) 45%, var(--color-line));
+  font-size: var(--step-small);
+  color: var(--color-ink-soft);
+}
+
+.case-hero_note b {
+  color: var(--color-ink);
+}
