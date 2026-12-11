@@ -1,10 +1,10 @@
 I mapped inquiry, trial, rescue, and reactivation paths across email, SMS, video, and staff calls, each triggered by what a family did. The follow-up and the content pipeline run on one setup, so staff learned one system and new locations inherit it. Automation handled timing. Staff handled the moments that needed a person.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1270px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1270px"><div><img alt="Eight-week nurture map with columns for cool, warm, active and enrolled leads, plotting email, SMS, call and event touchpoints week by week." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a8e1242d2b1341a6eef6ba5_ima_lead-calendar.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1270px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1270px"><div><img alt="Eight-week nurture map with columns for cool, warm, active and enrolled leads, plotting email, SMS, call and event touchpoints week by week." src="/assets/img/projects/martial-arts-digital-strategy/lead-nurture-calendar.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>The eight-week nurture map coordinates email, SMS, phone, and key events across lifecycle stages, including trial, rescue, reactivation, and enrollment.</figcaption>
 </figure>
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1403px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1403px"><div><img alt="Make.com scenario of six steps, Google Sheets plus an OpenAI caption step, above the Google Sheet it writes social posts to." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a753e7fb9080b2fcd5c88e0_ima_make-sheets.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1403px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1403px"><div><img alt="Make.com scenario of six steps, Google Sheets plus an OpenAI caption step, above the Google Sheet it writes social posts to." src="/assets/img/projects/martial-arts-digital-strategy/make-automation.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>In Make.com, a Watch Rows trigger fires when an event row is flagged, beginning a chain of actions that generates platform-optimized copy and schedules the social media posting.</figcaption>
 </figure>
 
@@ -13,7 +13,7 @@ I mapped inquiry, trial, rescue, and reactivation paths across email, SMS, video
 
 The **What to Expect** video answers the questions parents' asked most before a first visit.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1680px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1680px"><div><img alt="Google Calendar booking page for an intro class at Inspiration Martial Arts Johns Creek, with a date picker and open time slots." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a7cf80901d766c2516e155b_ima-digital-gcal.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1680px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1680px"><div><img alt="Google Calendar booking page for an intro class at Inspiration Martial Arts Johns Creek, with a date picker and open time slots." src="/assets/img/projects/martial-arts-digital-strategy/intro-class-booking.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>A mobile view of the new Google Calendar scheduler integrated directly into the website, making it easy for prospective students to book a trial class.</figcaption>
 </figure>
 

@@ -25,7 +25,7 @@
   },
   "images": {
     "thumbnail": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b09dbfa7c35ae7333ef40e5_6b00c892d7c401453301b85b_cel_irc-ui.webp",
+      "src": "/assets/img/projects/saas-design-system/illustration.webp",
       "alt": "Illustration of a surgical team in scrubs, overlaid with a dark UI card showing type tokens and Save coding, Preview and Disabled buttons."
     },
     "hero": {
@@ -37,19 +37,19 @@
   },
   "carousel": [
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc273103ae4607c92c2_6b175b6cc4f49aa095b94b96_hero-carousel_ircoder-1-mobile.webp",
+      "src": "/assets/img/projects/saas-design-system/hero-1-mobile.webp",
       "alt": "iRCoder design system on a phone: the Contrast section listing approved text pairings with ratios and AA passes.",
       "caption": "Contrast ratios computed live from the tokens",
       "orientation": "mobile"
     },
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc273103ae4607c92cb_6b175b6c37e8d73ab76446ec_hero-carousel_ircoder-2-desktop.webp",
+      "src": "/assets/img/projects/saas-design-system/hero-2-desktop.webp",
       "alt": "iRCoder Design System overview: a navy hero, three principles, and a sidebar of foundations, atoms, molecules and organisms.",
       "caption": "The iRCoder design system documentation site",
       "orientation": "desktop"
     },
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc273103ae4607c92c8_6b175b6c70d7c145ffec1490_hero-carousel_ircoder-3-desktop.webp",
+      "src": "/assets/img/projects/saas-design-system/hero-3-desktop.webp",
       "alt": "iRCoder Buttons documentation: Proceed, Save, Back, Start coding, Cancel and Void case variants with their classes and usage.",
       "caption": "Buttons: one flavor-and-rank system for every action",
       "orientation": "desktop"

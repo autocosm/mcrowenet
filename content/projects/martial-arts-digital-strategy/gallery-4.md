@@ -5,11 +5,11 @@ Social media had been an announcement board. I made it show the school's teachin
 
 A "congratulations" post on Reels platforms in the new standardized brand, showcasing individual students to promote sharing and to cultivate a customer-focused culture for retention.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1500px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1500px"><div><img alt="Eight-week social media calendar by weekday, with a theme and colored post cards for each week, ending in testing week." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a701a167c6dd0cbdbd67f29_ima_smm-calendar.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1500px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1500px"><div><img alt="Eight-week social media calendar by weekday, with a theme and colored post cards for each week, ending in testing week." src="/assets/img/projects/martial-arts-digital-strategy/social-calendar.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>Templated <strong>social media marketing calendar</strong> within our regular 8-week class cycle. Content is planned to coincide with and reinforce the learning material throughout the session.</figcaption>
 </figure>
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1350px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1350px"><div><img alt="Facebook post congratulating students on belt testing, with photos of kids sparring, laid over the JSON data that generated it." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a70be918e0797fbbfdece55_ima_smm-post.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1350px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1350px"><div><img alt="Facebook post congratulating students on belt testing, with photos of kids sparring, laid over the JSON data that generated it." src="/assets/img/projects/martial-arts-digital-strategy/social-post.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>A belt-testing post, shown over the data row that generated it.</figcaption>
 </figure>
 

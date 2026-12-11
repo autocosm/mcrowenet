@@ -7,7 +7,7 @@ Evan maintains the tour, Riley depends on it, and Theo doesn't yet know what com
 - fast day-of answers
 - guidance that doesn't slow experts down
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:960px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="960px"><div><img alt="Animated journey maps for personas Evan and Riley, each listing actions, tasks, feelings and improvement opportunities across five stages." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a99eb9d5ce10bb340c2332e_Google%20UX%20Design%20Certificate%20-%20User%20Journey%20Map.gif" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:960px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="960px"><div><img alt="Animated journey maps for personas Evan and Riley, each listing actions, tasks, feelings and improvement opportunities across five stages." src="/assets/img/projects/daysheet-app/journey-maps.gif" width="auto" height="auto" loading="lazy"></div>
 <figcaption>Journey maps for personas Evan, Riley, and Theo.</figcaption>
 </figure>
 

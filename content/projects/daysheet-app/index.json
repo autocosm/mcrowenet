@@ -24,7 +24,7 @@
   },
   "images": {
     "thumbnail": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b09dc6192a898d1c4d499d2_6b00c8de57bf62dff70e4d06_cel_daysheet-ux.webp",
+      "src": "/assets/img/projects/daysheet-app/illustration.webp",
       "alt": "Black-and-white illustration of a band and fans cheering together in a packed concert crowd under stage lights."
     },
     "hero": {
@@ -36,19 +36,19 @@
   },
   "carousel": [
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c9281_6b175b6be778dc1187032817_hero-carousel_daysheet-1-mobile.webp",
+      "src": "/assets/img/projects/daysheet-app/hero-1-mobile.webp",
       "alt": "DaySheet Today screen for Knoxville: the next radio session at 1:45 PM, venue address, contact and a Wi-Fi field still to fill.",
       "caption": "Today: the next call, address and contacts in one place",
       "orientation": "mobile"
     },
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c9278_6b175b6b9f197198b0a34c25_hero-carousel_daysheet-2-desktop.webp",
+      "src": "/assets/img/projects/daysheet-app/hero-2-desktop.webp",
       "alt": "DaySheet prototype shell: a Viewing As panel of band and guest roles beside the Fall run tour list with status badges for each date.",
       "caption": "The tour, previewed as each band member or guest",
       "orientation": "desktop"
     },
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c9272_6b175b6b73853dd90b244349_hero-carousel_daysheet-3-mobile.webp",
+      "src": "/assets/img/projects/daysheet-app/hero-3-mobile.webp",
       "alt": "DaySheet day sheet for Chattanooga: 9 of 11 details entered, with Load-in flagged as the next thing to add.",
       "caption": "Each show says what is missing and what to add next",
       "orientation": "mobile"

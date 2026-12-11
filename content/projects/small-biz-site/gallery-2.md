@@ -6,11 +6,11 @@ Longtime local residents reviewed the site's tone and flagged language that felt
 
 The goal was to sound like North Georgia without rustic-cabin clichés or sales language that buried useful information. Content rules kept headings, formatting, and SEO choices intact when the owners edited pages later.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1132px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1132px"><div><img alt="Old About Us page with phrases like a whole lot of city smarts and left storied corporate careers highlighted." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/68800485f4f28866b67bd451_61639459720aa9170289bbfe_atrc_better-than.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1132px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1132px"><div><img alt="Old About Us page with phrases like a whole lot of city smarts and left storied corporate careers highlighted." src="/assets/img/projects/small-biz-site/old-about-page.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>BEFORE — In their effort to establish trust and authority over competitors, some feedback said it might seem dismissive of the people of the area.</figcaption>
 </figure>
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:816px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="816px"><div><img alt="Reservation confirmation email with sections on GPS, arriving after dark, the emergency hotline and the door keypad, with codes redacted." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a8225d856c2f884e29fbe47_atrc_email-copy.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:816px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="816px"><div><img alt="Reservation confirmation email with sections on GPS, arriving after dark, the emergency hotline and the door keypad, with codes redacted." src="/assets/img/projects/small-biz-site/confirmation-email.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>The reservation confirmation carries what guests need on the way in: per-cabin GPS overrides, after-dark directions, the emergency line, and door keypad steps.</figcaption>
 </figure>
 

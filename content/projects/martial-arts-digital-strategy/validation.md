@@ -13,7 +13,7 @@ Booking a trial was easy, but **confidence scored only 3.7 out of 7**. No tester
 
 In a review with the same testers, the website went from 8 to **15 of 15 tasks passed**. Confidence rose by two full points, to 5.7.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1600px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1600px"><div><img alt="__wf_reserved_inherit" src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b1646b2559e7b4311cb13b7_IMA%20website%20usability%20%C2%B7%20round%201%20vs%202.png" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1600px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1600px"><div><img alt="__wf_reserved_inherit" src="/assets/img/projects/martial-arts-digital-strategy/usability-round-1-vs-2.png" loading="lazy"></div>
 <figcaption>Website usability, round 1 vs. round 2. Scores on five criteria (1–7) and task outcomes for three testers, with the four changes that drove the improvement.</figcaption>
 </figure>
 

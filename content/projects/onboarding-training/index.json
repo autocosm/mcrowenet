@@ -26,7 +26,7 @@
   },
   "images": {
     "thumbnail": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b09dd8af1d72060fa95e227_6b00c9008bca8152688a6df0_cel_onboarding-ux.webp",
+      "src": "/assets/img/projects/onboarding-training/illustration.webp",
       "alt": "Black-and-white illustration of two women at an office computer, one leaning in to help the other."
     },
     "hero": {
@@ -38,19 +38,19 @@
   },
   "carousel": [
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc173103ae4607c92af_6b175b6c751d29abe779956d_hero-carousel_nuemd-1-mobile.webp",
+      "src": "/assets/img/projects/onboarding-training/hero-1-mobile.webp",
       "alt": "GO!Pak learning center on a phone: Your practice is live in about two weeks, with the next chapter and a Continue button.",
       "caption": "Mobile home: one next step and a two-week finish line",
       "orientation": "mobile"
     },
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc173103ae4607c92b2_6b175b6cc935ee4a1e2d99b6_hero-carousel_nuemd-2-desktop.webp",
+      "src": "/assets/img/projects/onboarding-training/hero-2-desktop.webp",
       "alt": "GO!Pak Welcome and practice profile: practice name, tax ID, address, NPI and phone already on file, plus service toggles.",
       "caption": "Practice details arrive prefilled from the sales agreement",
       "orientation": "desktop"
     },
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc173103ae4607c92b5_6b175b6d37e8d73ab7644755_hero-carousel_nuemd-3-desktop.webp",
+      "src": "/assets/img/projects/onboarding-training/hero-3-desktop.webp",
       "alt": "GO!Pak dashboard with enrollment, training and support status, a day-by-day two-week runway, and the chapters in this practice's pack.",
       "caption": "Dashboard: enrollment, training and the two-week runway",
       "orientation": "desktop"

@@ -26,7 +26,7 @@
   },
   "images": {
     "thumbnail": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b09dcdeb56172a25bbffd28_6b00c8c9802fb4b7d0fb4de4_cel_mami-web.webp",
+      "src": "/assets/img/projects/ux-wireframe-relaunch/illustration.webp",
       "alt": "Black-and-white illustration of clinicians in a cardiac catheterization lab, working at monitors and imaging equipment."
     },
     "hero": {
@@ -38,19 +38,19 @@
   },
   "carousel": [
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c9284_6b175b6cbf464b2730569f6e_hero-carousel_mami-1-mobile.webp",
+      "src": "/assets/img/projects/ux-wireframe-relaunch/hero-1-mobile.webp",
       "alt": "Medical Asset Management home page on a phone: headline, consultation button and an I'm looking for list of products and services.",
       "caption": "Mobile home: \"I'm looking for…\" routes each visitor",
       "orientation": "mobile"
     },
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc073103ae4607c929b_6b175b6c278e73a53b84418a_hero-carousel_mami-2-desktop.webp",
+      "src": "/assets/img/projects/ux-wireframe-relaunch/hero-2-desktop.webp",
       "alt": "Medical Asset Management desktop home: Get paid right. The first time. headline over a cath lab photo, with five audience shortcuts below.",
       "caption": "Desktop home: one promise and one clear next step",
       "orientation": "desktop"
     },
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc073103ae4607c9291_6b175b6c278e73a53b8441a6_hero-carousel_mami-3-desktop.webp",
+      "src": "/assets/img/projects/ux-wireframe-relaunch/hero-3-desktop.webp",
       "alt": "Prototype navigator showing the planned information architecture: Home, Software, Services, About, Academy, Cart, Policies and System pages.",
       "caption": "The planned site map, grouped by what visitors need",
       "orientation": "desktop"
