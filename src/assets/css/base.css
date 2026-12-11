@@ -190,7 +190,7 @@ h6 {
 }
 
 .section_contact .button:focus-visible {
-  outline-color:#9ED8E8;
+  outline-color:var(--color-inverse-link);
 }
 
 .button[aria-disabled="true"] {

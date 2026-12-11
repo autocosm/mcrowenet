@@ -232,3 +232,9 @@ if (hueBox) {
   });
   set(range.value);
 }
+
+/* ---------- Color primitives: hide stop labels to see the bare ramps ---------- */
+$$("[data-ramp-labels]").forEach((box) => {
+  const ramps = $("[data-ramps]");
+  if (ramps) box.addEventListener("change", () => ramps.classList.toggle("is-bare", !box.checked));
+});

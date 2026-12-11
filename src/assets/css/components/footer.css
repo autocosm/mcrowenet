@@ -24,5 +24,5 @@
 }
 
 .footer_link {
-  color: #9ED8E8;
+  color: var(--color-inverse-link);
 }
