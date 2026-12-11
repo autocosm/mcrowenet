@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Brand standards",
+    "slug": "brand-standards",
+    "webflowId": "6166f6c7f09e5d5404819d4c"
+  },
+  {
+    "name": "Color map",
+    "slug": "color-map",
+    "defaultSample": "colormap-atrc",
+    "webflowId": "6166f6cb7021ff80e8aa6a85"
+  },
+  {
+    "name": "Content strategy",
+    "slug": "content-strategy",
+    "webflowId": "6166f6b37021ff2b8daa6a77"
+  },
+  {
+    "name": "Feature specification",
+    "slug": "feature-specification",
+    "defaultSample": "spec-provid",
+    "webflowId": "6166f6a1a3ab704e8b42bac8"
+  },
+  {
+    "name": "Forms",
+    "slug": "forms",
+    "webflowId": "6166f6af6f1e5c423cd47e14"
+  },
+  {
+    "name": "Job aid",
+    "slug": "job-aid",
+    "webflowId": "6166f695552b7030a49a4e6a"
+  },
+  {
+    "name": "Programming",
+    "slug": "programming",
+    "webflowId": "6166f6b80db1ce5f7d8250b6"
+  },
+  {
+    "name": "UI improvements",
+    "slug": "ui-improvements",
+    "defaultSample": "ui-cert-review",
+    "webflowId": "6166f6c10e46214d290b60f2"
+  },
+  {
+    "name": "User guide",
+    "slug": "user-guide",
+    "webflowId": "6166f69cc5ea3f53e99018c8"
+  },
+  {
+    "name": "UX writing",
+    "slug": "ux-writing",
+    "defaultSample": "vid-releaseteaser",
+    "webflowId": "6166f6a94dc84e2c55cd8efd"
+  },
+  {
+    "name": "Video training",
+    "slug": "video-training",
+    "defaultSample": "vid-medindustry",
+    "webflowId": "6166f6bcb8e6167de394a87a"
+  },
+  {
+    "name": "Wireframe",
+    "slug": "wireframe",
+    "defaultSample": "wf-reports",
+    "webflowId": "6166f6a5015d0c6f247d0a57"
+  }
+]

@@ -1,6 +1,4 @@
 node_modules/
-_site/
-.cache/
 
 # Raw Webflow CMS exports: keep out of git (some collections hold private contact details).
 _webflow-export/

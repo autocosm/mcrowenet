@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Import Webflow CMS items into src/content/<collection>/<slug>.md
+ * Import Webflow CMS items into public/data/<collection>.json
  *
  * Usage:
  *   node tools/import-webflow-cms.mjs <export-dir>
@@ -13,13 +13,13 @@
  *   positions.json workplaces.json    semantic-colors.json
  *   sample-categories.json
  *
- * Each item becomes a Markdown file whose YAML front matter holds the item's
- * fields. Webflow field slugs are mapped to clearer names (see FIELD MAPS
- * below and docs/cms-model.md). References between collections are rewritten
- * from Webflow item IDs to item slugs, so `topics: [ds, ux]` instead of IDs.
+ * Each collection becomes one JSON array of items. Webflow field slugs are
+ * mapped to clearer names (see FIELD MAPS below and docs/cms-model.md).
+ * References between collections are rewritten from Webflow item IDs to item
+ * slugs, so `"topics": ["ds", "ux"]` instead of IDs.
  *
- * Re-running overwrites files for items in the export; it never deletes
- * files, so hand-made items survive.
+ * Re-running replaces items that are in the export (matched by slug) and
+ * keeps the rest, so hand-made items survive. No dependencies: Node 20+.
  *
  * Not imported on purpose:
  *   - References (contains private phone numbers and emails of real people)
@@ -28,14 +28,13 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import yaml from "js-yaml";
 
 const exportDir = process.argv[2];
 if (!exportDir) {
   console.error("Usage: node tools/import-webflow-cms.mjs <export-dir>");
   process.exit(1);
 }
-const outRoot = path.resolve("src/content");
+const outRoot = path.resolve("public/data");
 
 const load = (name) => {
   const f = path.join(exportDir, `${name}.json`);
@@ -78,7 +77,7 @@ const opt = (id) => (id ? OPTIONS[id] ?? id : null);
 
 const img = (v) => (v && v.url ? { src: v.url, alt: v.alt ?? "" } : null);
 
-/** Put block-level tags on their own lines so the HTML reads well in YAML. */
+/** Put block-level tags on their own lines so the HTML diffs well. */
 const html = (s) =>
   typeof s === "string" && s.trim()
     ? s
@@ -104,15 +103,27 @@ const clean = (o) => {
   return o;
 };
 
-function write(collection, item, data, body = "") {
-  const dir = path.join(outRoot, collection);
-  fs.mkdirSync(dir, { recursive: true });
-  const fm = yaml.dump(clean({ ...data, webflowId: item.id }), {
-    lineWidth: -1,
-    noRefs: true,
-    quotingType: '"',
-  });
-  fs.writeFileSync(path.join(dir, `${data.slug}.md`), `---\n${fm}---\n${body}`);
+// collection -> Map(slug -> item), written out at the end.
+const pending = new Map();
+
+function write(collection, item, data) {
+  if (!pending.has(collection)) pending.set(collection, new Map());
+  pending.get(collection).set(data.slug, clean({ ...data, webflowId: item.id }));
+}
+
+const bySort = (a, b) =>
+  (a.sort ?? 999) - (b.sort ?? 999) || String(a.title ?? a.name).localeCompare(String(b.title ?? b.name));
+
+function flush() {
+  fs.mkdirSync(outRoot, { recursive: true });
+  for (const [collection, imported] of pending) {
+    const file = path.join(outRoot, `${collection}.json`);
+    const existing = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
+    const merged = new Map(existing.map((item) => [item.slug, item]));
+    for (const [slug, item] of imported) merged.set(slug, item);
+    const items = [...merged.values()].sort(bySort);
+    fs.writeFileSync(file, `${JSON.stringify(items, null, 2)}\n`);
+  }
 }
 
 // ---------------------------------------------------------------- FIELD MAPS
@@ -272,6 +283,8 @@ for (const it of raw.sampleCategories) {
     defaultSample: ref(f["default-landing-sample"]),
   });
 }
+
+flush();
 
 const counts = Object.entries(raw).map(([k, v]) => `${k}: ${v.length}`).join(", ");
 console.log(`Imported into ${path.relative(process.cwd(), outRoot)} (${counts})`);

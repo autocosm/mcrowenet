@@ -1,0 +1,260 @@
+/* components/site-chrome.css
+ * Ported from the Webflow "System / Header" HTML embed (it lived inside the
+ * header component, so it loaded on every page). Covers: brand mark sizing,
+ * subnav current state + reading progress, site-wide blockquote, theme switch
+ * thumb, and the contact <dialog>.
+ */
+
+/* The chrome custom elements (assets/js/chrome.js) render their markup inside
+ * themselves. display: contents takes the wrapper out of layout, so the
+ * sticky header sticks to the page, not to its own wrapper. */
+site-header,
+site-contact-cta,
+site-footer,
+contact-dialog {
+  display: contents;
+}
+
+/* Hold the header's space until it renders, so the page doesn't jump. */
+site-header:empty {
+  display: block;
+  min-height: 69px;
+}
+
+.nav_brand .nav_brand-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-radius: 0;
+}
+
+.nav_brand-name {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .nav_brand-name {
+    display: none;
+  }
+}
+
+.nav_component:has(+ .subnav_component),
+site-header:has(+ .subnav_component) > .nav_component {
+  border-bottom-color: transparent;
+}
+
+html:has(.subnav_component) {
+  scroll-padding-top: 128px;
+}
+
+/* ---------- Subnav ---------- */
+
+.subnav_list {
+  scrollbar-width: none;
+}
+
+.subnav_list::-webkit-scrollbar {
+  display: none;
+}
+
+.subnav_link.is-current {
+  color: var(--color-ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--accent, var(--color-brand));
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.subnav_link:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.subnav_num {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in oklab, var(--color-ink-soft) 80%, transparent);
+}
+
+.subnav_link.is-current .subnav_num {
+  color: var(--accent-ink, var(--color-brand-ink));
+}
+
+.subnav_progress-bar {
+  width: calc(var(--read, 0) * 100%);
+  background-color: var(--accent, var(--color-brand));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subnav_link {
+    transition: none;
+  }
+}
+
+@media print {
+  .subnav_component {
+    display: none !important;
+  }
+}
+
+/* ---------- Theme switch ---------- */
+
+html .theme-switch_thumb {
+  transform: translateX(0);
+}
+
+html.u-theme-dark .theme-switch_thumb {
+  transform: translateX(32px);
+}
+
+[data-jump-target]:focus {
+  outline: none;
+}
+
+/* ---------- Site-wide quote ----------
+ * One bold bar in the page accent (case hue on case studies, brand elsewhere),
+ * light weight, tight leading. */
+
+blockquote {
+  margin: var(--space-5) 0 var(--space-6);
+  padding: var(--space-4) var(--space-5) var(--space-4) calc(var(--space-5) + 10px);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--accent, var(--color-brand)) 8%, var(--color-surface));
+  box-shadow: inset 10px 0 0 var(--accent, var(--color-brand));
+  font-size: var(--step-0);
+  line-height: 1.3;
+  font-weight: 300;
+  color: var(--color-ink);
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+blockquote strong,
+blockquote b {
+  font-weight: 600;
+}
+
+/* ---------- Contact dialog ---------- */
+
+.contact-modal {
+  margin: auto;
+  box-shadow:
+    0 2px 4px var(--shadow-soft),
+    0 24px 48px -16px var(--shadow-deep),
+    0 56px 112px -40px var(--shadow-deep);
+  overscroll-behavior: contain;
+}
+
+.contact-modal::backdrop {
+  background: oklch(0.16 0.03 255 / 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+html:has(.contact-modal[open]) {
+  overflow: hidden;
+}
+
+.contact-modal[open] {
+  animation: cm-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-modal[open]::backdrop {
+  animation: cm-fade 0.28s ease-out;
+}
+
+@keyframes cm-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+@keyframes cm-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes cm-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.contact-modal_close:hover {
+  background: color-mix(in oklab, var(--color-ink) 7%, transparent);
+  color: var(--color-ink);
+}
+
+.contact-modal_close:focus-visible,
+.contact-form .contact-form_input:focus-visible,
+.contact-form .button:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.contact-form .contact-form_input:focus {
+  border-color: var(--color-brand);
+}
+
+.contact-form .contact-form_input.is-area {
+  resize: vertical;
+}
+
+.contact-form .contact-form_input:user-invalid {
+  border-color: oklch(0.58 0.19 27);
+}
+
+.contact-form button[type="submit"].button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.contact-form_error {
+  box-shadow: inset 3px 0 0 oklch(0.62 0.19 30);
+}
+
+.contact-form_success .contact-modal_text {
+  margin-top: 0;
+}
+
+.contact-form_success:focus {
+  outline: none;
+}
+
+/* Webflow toggled these with inline display; here [hidden] does the job. */
+.contact-form_success[hidden],
+.contact-form_error[hidden] {
+  display: none;
+}
+
+@media (max-width: 479px) {
+  .contact-modal {
+    padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
+  }
+
+  .contact-modal[open] {
+    animation-name: cm-up;
+  }
+
+  .contact-form_actions .button {
+    flex: 1 1 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-modal[open],
+  .contact-modal[open]::backdrop {
+    animation: none;
+  }
+}

@@ -1,14 +1,15 @@
 # CMS model
 
-How the Webflow CMS collections map to files in `src/content/`. Produced by
+How the Webflow CMS collections map to JSON files in `public/data/`. Each
+file is an array of items, one per CMS item. Produced by
 `tools/import-webflow-cms.mjs`; every item also keeps its `webflowId` so a
 re-import can be matched up.
 
 References are stored as **slugs** of the other collection's items.
 
-## Projects → `projects/` (pages at `/project/<slug>/`)
+## Projects → `projects.json` (pages at `/project/<slug>/`)
 
-| Front matter | Webflow field | Notes |
+| Field | Webflow field | Notes |
 | --- | --- | --- |
 | `title`, `slug`, `sort` | Name, Slug, sort | `sort` orders cards, switcher and pager |
 | `status` | Portfolio status | `ready`, `under-construction` (Draft badge), `hidden` (no page, no card) |
@@ -34,25 +35,26 @@ References are stored as **slugs** of the other collection's items.
 
 Empty chapters are skipped and the rest renumbered, as on Webflow.
 
-## Work samples → `work-samples/` (pages at `/work-sample/<slug>/`)
+## Work samples → `work-samples.json` (pages at `/work-sample/<slug>/`)
 
 `title, slug, hidden, category (→ sample-categories), positions[], topics[],
 project (→ projects), summary, embedUrl, embed (HTML)`.
 
 ## Data-only collections
 
-| Folder | Fields |
+| File | Fields |
 | --- | --- |
-| `personas/` | `name, slug, project, sort, role, avatar{src}, problemShort, problemLong, outcomeShort, outcomeLong, jobToBeDone` |
-| `topics/` | `name, slug, fullName, sort, statement, lede, icons{default, faded, large}` |
-| `positions/` | `name, slug, jobTitle, dek, workplace, type, current, start, end, withinOneYear, hideWorkLinks, projects[], workSamples[], highlights, inDepth` |
-| `workplaces/` | `name, slug, location, description, startYear, positions[]` |
-| `colors/` | `name, slug, hue, tokens{button, laser-shaft, …}` |
-| `sample-categories/` | `name, slug, defaultSample` |
+| `personas.json` | `name, slug, project, sort, role, avatar{src}, problemShort, problemLong, outcomeShort, outcomeLong, jobToBeDone` |
+| `topics.json` | `name, slug, fullName, sort, statement, lede, icons{default, faded, large}` |
+| `positions.json` | `name, slug, jobTitle, dek, workplace, type, current, start, end, withinOneYear, hideWorkLinks, projects[], workSamples[], highlights, inDepth` |
+| `workplaces.json` | `name, slug, location, description, startYear, positions[]` |
+| `colors.json` | `name, slug, hue, tokens{button, laser-shaft, …}` |
+| `sample-categories.json` | `name, slug, defaultSample` |
 
-## Derived at build time (`lib/case-meta.js`)
+## Derived in the browser (`caseMeta()` in `public/assets/js/lib/cms.js`)
 
-The Webflow pages computed these in the browser from hidden nested lists.
+The Webflow pages computed these from hidden nested lists; `caseMeta()`
+computes them from the JSON.
 
 - **client**: workplace names of the project's positions
 - **years**: earliest start to latest end; `2021–present` if any position is open

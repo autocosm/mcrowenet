@@ -1,10 +1,9 @@
 {
   "name": "mcrowenet",
   "version": "1.0.0",
-  "description": "Michael Crowe personal site and portfolio (static, built with Eleventy)",
+  "description": "Michael Crowe personal site and portfolio: static HTML, CSS and JS that hydrate from JSON. No build step.",
   "scripts": {
-    "start": "eleventy --serve",
-    "build": "eleventy",
+    "start": "node tools/serve.mjs",
     "import:webflow": "node tools/import-webflow-cms.mjs"
   },
   "repository": {
@@ -18,10 +17,6 @@
     "url": "https://github.com/autocosm/mcrowenet/issues"
   },
   "homepage": "https://github.com/autocosm/mcrowenet#readme",
-  "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
-    "js-yaml": "^4.3.3"
-  },
   "private": true,
   "type": "module",
   "engines": {
