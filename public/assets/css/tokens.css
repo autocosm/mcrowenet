@@ -162,3 +162,32 @@ html.u-theme-dark {
 
   color-scheme: dark;
 }
+
+/* ------------------------------------------------------- Legacy palette */
+/* From Webflow Site settings > Custom Code > head (the only site-wide custom
+ * code). Nothing in the current design uses these names; they're kept so old
+ * rich text or embeds that reference them still resolve. */
+:root {
+  --gray-10: #f3f3f2; --gray-20: #d6d6d6; --gray-30: #bbbbbb; --gray-40: #a0a0a0; --gray-50: #868686;
+  --gray-60: #6d6d6d; --gray-70: #555555; --gray-80: #3e3f3e; --gray-90: #2b2b2b;
+  --red-10: #ffefed; --red-20: #ffcac5; --red-30: #ffa49e; --red-40: #f3817c; --red-50: #d66663;
+  --red-60: #b84b4c; --red-70: #9c2f37; --red-80: #7d0c2c; --red-90: #560225;
+  --orange-10: #fff0e5; --orange-20: #ffcda8; --orange-30: #ffa961; --orange-40: #e68d3e; --orange-50: #c77426;
+  --orange-60: #a75b02; --orange-70: #834602; --orange-80: #633201; --orange-90: #462102;
+  --yellow-10: #fff4c6; --yellow-20: #f5d745; --yellow-30: #d8bc29; --yellow-40: #bba103; --yellow-50: #9d8601;
+  --yellow-60: #816d02; --yellow-70: #645501; --yellow-80: #4b3e01; --yellow-90: #342a02;
+  --lime-10: #dcffad; --lime-20: #b1e869; --lime-30: #97cc55; --lime-40: #7bb03f; --lime-50: #619526;
+  --lime-60: #467b02; --lime-70: #336001; --lime-80: #214702; --lime-90: #103201;
+  --green-10: #c6ffe3; --green-20: #4df1b6; --green-30: #31d39e; --green-40: #03b687; --green-50: #059972;
+  --green-60: #037c5d; --green-70: #006049; --green-80: #024736; --green-90: #013126;
+  --cyan-10: #bcfeff; --cyan-20: #03edf2; --cyan-30: #08cfd6; --cyan-40: #03b1b9; --cyan-50: #04949d;
+  --cyan-60: #027880; --cyan-70: #025d65; --cyan-80: #03454b; --cyan-90: #012f35;
+  --blue-10: #e3f5ff; --blue-20: #9fdeff; --blue-30: #47c6ff; --blue-40: #07aae5; --blue-50: #068fc1;
+  --blue-60: #02749e; --blue-70: #035a7c; --blue-80: #03425c; --blue-90: #032d40;
+  --indigo-10: #edf3ff; --indigo-20: #c3d6ff; --indigo-30: #99b9ff; --indigo-40: #7d9ee7; --indigo-50: #6584c9;
+  --indigo-60: #4b6aaf; --indigo-70: #325196; --indigo-80: #1b397c; --indigo-90: #0e2362;
+  --purple-10: #f4f0ff; --purple-20: #deceff; --purple-30: #c9acf9; --purple-40: #af92da; --purple-50: #9678bd;
+  --purple-60: #7e5ea2; --purple-70: #674488; --purple-80: #522c6e; --purple-90: #3d1654;
+  --magenta-10: #ffeff4; --magenta-20: #ffc7dc; --magenta-30: #ff9ec8; --magenta-40: #e085ae; --magenta-50: #c46a95;
+  --magenta-60: #a8507d; --magenta-70: #8c3567; --magenta-80: #6f1b54; --magenta-90: #4f0141;
+}
