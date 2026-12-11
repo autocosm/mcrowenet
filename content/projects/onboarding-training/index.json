@@ -6,6 +6,10 @@
   "headline": "Redesign medical SaaS onboarding and training for self-service",
   "tldr": "I redesigned a month-long onboarding process for medical practices across five departments and cut it to two weeks. Then I led its move from mailed welcome packets and scheduled calls to reusable videos and online courses.",
   "differentiator": "I was hired to write better manuals. I ended up treating onboarding as the product's first user experience: I audited every asset, cut the duplicate work between departments, and built one content source that updated every guide, video, and course at once.",
+  "seo": {
+    "title": "Medical SaaS onboarding and training case study | Michael Crowe",
+    "description": "I cut onboarding for medical practices from four weeks to two across five departments, then moved training from mailed packets to videos and online courses."
+  },
   "color": "144-green",
   "positions": [
     "nuemd-technical-writing-manager"

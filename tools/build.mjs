@@ -287,8 +287,48 @@ export async function build({ base = "", out = path.join(ROOT, "dist") } = {}) {
       .join("\n")}\n</urlset>\n`,
   );
 
+  write(path.join(out, "llms.txt"), llmsTxt(site, pages));
+
   const warnings = checkLinks(out, pages, base);
   return { pages: pages.length, assets: assetCount, warnings, ms: Math.round(performance.now() - t0), out, base };
+}
+
+// ---------------------------------------------------------------- llms.txt
+
+/**
+ * llms.txt (llmstxt.org): a plain Markdown summary of the site for AI tools
+ * that read it. Search engines don't need it; it's cheap and can't hurt.
+ * Built from the same titles and descriptions as the <head>, so it never drifts.
+ */
+function llmsTxt(site, pages) {
+  const p = site.person || {};
+  const listed = pages.filter((pg) => !pg.noindex);
+  const line = (pg) => `- [${pg.ogTitle || pg.title}](${site.url}${pg.path}): ${pg.description || site.description}`;
+  const cases = listed.filter((pg) => pg.path.startsWith("/project/"));
+  const other = listed.filter((pg) => pg.path !== "/" && !pg.path.startsWith("/project/"));
+  return [
+    `# ${p.name || site.title}`,
+    "",
+    `> ${site.description}`,
+    "",
+    [p.jobTitle, p.locality && `${p.locality}, ${p.region}`, p.knowsAbout && `Focus: ${p.knowsAbout.slice(0, 4).join(", ")}`]
+      .filter(Boolean)
+      .join(". ") + ".",
+    "",
+    "## Case studies",
+    "",
+    ...cases.map(line),
+    "",
+    "## About and contact",
+    "",
+    `- [Portfolio home](${site.url}/): who I am, selected work, approach and contact`,
+    site.resumeUrl && `- [Résumé (PDF)](${site.url}${site.resumeUrl})`,
+    ...(p.sameAs || []).map((u) => `- [${new URL(u).hostname.replace(/^www\./, "")}](${u})`),
+    "",
+    ...(other.length ? ["## Optional", "", ...other.map(line), ""] : []),
+  ]
+    .filter((l) => l !== false && l !== undefined)
+    .join("\n");
 }
 
 // ---------------------------------------------------------------- CLI

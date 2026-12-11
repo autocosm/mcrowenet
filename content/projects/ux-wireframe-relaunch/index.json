@@ -6,6 +6,10 @@
   "headline": "Modernize and bring a healthcare SaaS web platform in-house",
   "tldr": "Across two tenures, I led three generations of the company website, from vendor-managed WordPress to Webflow to a platform the company ran itself. Each rebuild fixed a problem the last one couldn't reach.",
   "differentiator": "Over six years I went from directing WordPress vendors, to managing an in-house build, to committing my own front-end code. The same person owned the content, the product decisions, and the code.",
+  "seo": {
+    "title": "Healthcare SaaS website relaunch case study | Michael Crowe",
+    "description": "I led three generations of a healthcare SaaS company's website and moved it in-house. Search position on tracked keywords went from 30 to 10; costs fell 35%."
+  },
   "color": "283-violet",
   "positions": [
     "mami-design-director"

@@ -19,6 +19,9 @@ export default function render(s, { db, site }) {
   return {
     title: `${s.title} | ${site.title}`,
     description: s.summary,
+    // Bones only for now, so keep these thin pages out of search until the
+    // template is ported. Remove this line to index them.
+    noindex: true,
     body: html`
   <a class="visually-hidden" href="#main">Skip to content</a>
   <div class="page-wrapper" id="top">

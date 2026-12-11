@@ -6,6 +6,14 @@
   "headline": "Design a shared source of truth for touring musicians",
   "tldr": "I designed a mobile app concept that gives a touring band one shared itinerary and shows less-experienced members what each show still needs.",
   "differentiator": "Most tour tools organize the planner's work. DaySheet works out whether each date is ready from what has been entered, so a first-time tourer can see what's missing without knowing what to ask.",
+  "seo": {
+    "title": "DaySheet mobile app UX case study | Michael Crowe",
+    "description": "A self-initiated app concept for touring bands: research, information architecture, ten prototype rounds and a design system. Simulated testing reshaped it.",
+    "metric": {
+      "value": "Concept",
+      "label": "Self-initiated product concept"
+    }
+  },
   "color": "327-magenta",
   "positions": [
     "google-ux-design-student"
