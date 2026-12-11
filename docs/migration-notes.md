@@ -33,8 +33,9 @@ form without the slash.
    `uploads-ssl.webflow.com` URL in `content/` (the `.json` and `.md` files,
    including `ogImage` in `site.json`) into `src/assets/img/`, and rewrites
    the references.
-2. **Fonts.** Add licensed TT Norms Pro `.woff2` files (see
-   `src/assets/fonts/README.md`). The repository is public, so files committed
+2. **Fonts.** The site uses Plus Jakarta Sans from Google Fonts as a stand-in.
+   To switch to the licensed TT Norms Pro `.woff2` files, follow
+   `src/assets/fonts/README.md`. The repository is public, so files committed
    here can be downloaded by anyone: check the license allows that, or keep
    the fonts out of git and add them in the deploy workflow from a secret.
 3. **Contact form.** Pick a backend (Formspree, Netlify Forms, a Cloudflare

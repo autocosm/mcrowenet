@@ -18,37 +18,13 @@
  */
 
 /* ---------------------------------------------------------------- Fonts */
-/* TT Norms Pro is a licensed font. Put its web-font files in
- * src/assets/fonts/ (see the README there) and check the license covers
- * self-hosting. Until then the system fallback stack is used. */
-@font-face {
-  font-family: "TTNormsPro";
-  src: url("/assets/fonts/TTNormsPro-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TTNormsPro";
-  src: url("/assets/fonts/TTNormsPro-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TTNormsPro";
-  src: url("/assets/fonts/TTNormsPro-DemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TTNormsPro";
-  src: url("/assets/fonts/TTNormsPro-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* Plus Jakarta Sans, from the Google Fonts API, stands in for TT Norms Pro
+ * until its licensed files are uploaded. It's loaded by a <link> in
+ * src/templates/layout.mjs (FONTS_URL) as one variable font per style:
+ * weights 300–800, upright and italic, which covers every weight the design
+ * system uses (300, 400, 500, 600, 650, 700, 800). To switch back, add
+ * @font-face rules for TT Norms Pro here (see src/assets/fonts/README.md),
+ * put "TTNormsPro" first in --font-sans, and drop the <link>. */
 
 :root {
   /* ---------------------------------------------------------- Theme (light) */
@@ -80,7 +56,7 @@
   --brand-blackest: #0f0f0f;
 
   /* ---------------------------------------------------------- Type */
-  --font-sans: "TTNormsPro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --step-4: clamp(2.5rem, -0.0714rem + 5.357vw, 4.75rem);

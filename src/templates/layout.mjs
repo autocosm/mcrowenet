@@ -13,6 +13,11 @@
 //   path         the page's URL path, set by the build
 import { html, raw } from "./lib/html.mjs";
 
+// The site font: Plus Jakarta Sans from the Google Fonts API, variable weight
+// 300–800 in upright and italic (every weight the design system uses).
+// Used by --font-sans in assets/css/tokens.css.
+const FONTS_URL = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap";
+
 // Sets the theme class before first paint so there's no light flash.
 const THEME_BOOT = `(function(){try{var t=localStorage.getItem('mc-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('u-theme-dark')}catch(e){}})();`;
 
@@ -40,6 +45,9 @@ export default function layout(page, { site }) {
   <meta name="color-scheme" content="light dark">
   <script>${raw(THEME_BOOT)}</script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="${FONTS_URL}">
   <link rel="stylesheet" href="/assets/css/main.css">
   ${scripts.map((src, i) => html`${i ? raw("\n  ") : ""}<script type="module" src="${src}"></script>`)}
 </head>

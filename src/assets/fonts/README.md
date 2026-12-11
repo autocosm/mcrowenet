@@ -1,13 +1,20 @@
 # Fonts
 
-The site uses **TT Norms Pro** (Regular 400, Medium 500, DemiBold 600, Bold 700),
-declared in `../css/tokens.css` as:
+The site's intended typeface is **TT Norms Pro** (Regular 400, Medium 500,
+DemiBold 600, Bold 700). It's commercially licensed, so its files aren't in
+this repo yet.
 
-- `TTNormsPro-Regular.woff2`
-- `TTNormsPro-Medium.woff2`
-- `TTNormsPro-DemiBold.woff2`
-- `TTNormsPro-Bold.woff2`
+**For now the site uses Plus Jakarta Sans** from the Google Fonts API,
+loaded in `src/templates/layout.mjs` (`FONTS_URL`) as a variable font,
+weights 300–800 in upright and italic, and named first in `--font-sans` in
+`../css/tokens.css`. Nothing needs to be in this folder for it.
 
-The font is commercially licensed, so the files are not in this repo yet.
-Drop the licensed `.woff2` files here (check the license covers self-hosting).
-Until then, pages fall back to the system sans-serif stack in `--font-sans`.
+To switch to TT Norms Pro once the files arrive:
+
+1. Put the licensed `.woff2` files here (check the license covers
+   self-hosting on a public site; this repository is public).
+2. Add `@font-face` rules for them at the top of `../css/tokens.css`, and put
+   `"TTNormsPro"` first in `--font-sans`.
+3. Remove `FONTS_URL` and its `<link>` tags from `src/templates/layout.mjs`.
+4. Update the Typography section of the design system page
+   (`src/pages/design-system/index.html`).
