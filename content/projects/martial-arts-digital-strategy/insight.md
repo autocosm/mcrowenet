@@ -7,7 +7,7 @@ I worked inside daily operations, so most of my evidence came from field observa
 - Kids nervous on their first trial day
 - Follow-up that depended on who was working that day
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:2779px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="2779px"><div><img alt="Four line charts from 2021 to 2025 of active members, total sales, program sales and trials, each rising after in-person training returned, then declining." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/68e7071777fdbcd15f5d3433_ima-numbers.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:2779px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="2779px"><div><img alt="Four line charts from 2021 to 2025 of active members, total sales, program sales and trials, each rising after in-person training returned, then declining." src="/assets/img/projects/martial-arts-digital-strategy/business-metrics.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>The long-established school struggled to sustain pre-COVID enrollment and attendance</figcaption>
 </figure>
 

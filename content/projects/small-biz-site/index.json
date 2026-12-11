@@ -26,7 +26,7 @@
   },
   "images": {
     "thumbnail": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b09dd410cab6903af5a384c_6b00c91adefaef7def27daea_cel_atrc-web.webp",
+      "src": "/assets/img/projects/small-biz-site/illustration.webp",
       "alt": "Black-and-white illustration of a cabin's screened porch with rocking chairs, looking out over mountain ridges."
     },
     "hero": {
@@ -38,19 +38,19 @@
   },
   "carousel": [
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc073103ae4607c9298_6b175b6b101a0c2c4ce1b156_hero-carousel_atrc-1-mobile.webp",
+      "src": "/assets/img/projects/small-biz-site/hero-1-mobile.webp",
       "alt": "Above The Rest Cabins on a phone: search for dates, guests and bedrooms, quick filters, and a bottom tab bar.",
       "caption": "Mobile search with a tab bar in thumb reach",
       "orientation": "mobile"
     },
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc073103ae4607c929e_6b175b6b771a07d0c8fc8557_hero-carousel_atrc-2-desktop.webp",
+      "src": "/assets/img/projects/small-biz-site/hero-2-desktop.webp",
       "alt": "Above The Rest Cabins desktop home: a mountain-view deck photo with a cabin search bar and quick filter chips.",
       "caption": "Desktop search: dates, guests and bedrooms up front",
       "orientation": "desktop"
     },
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc073103ae4607c92a1_6b175b6b9edd646f94762982_hero-carousel_atrc-3-desktop.webp",
+      "src": "/assets/img/projects/small-biz-site/hero-3-desktop.webp",
       "alt": "Above The Rest design system page for the Booking organism: a price breakdown with every fee and tax, and an order summary.",
       "caption": "Design system: the booking panel shows every fee",
       "orientation": "desktop"

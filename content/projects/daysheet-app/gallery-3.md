@@ -1,10 +1,10 @@
 The interface shows what matters now and keeps most planning controls out of the way until they're needed. Text, icons, shape, and contrast all carry status, so the app stays readable in poor light, on a bad connection, or with half your attention.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1975px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1975px"><div><img alt="Concert stage-lighting photos above three accent colors, yellow, cyan and magenta, and a full grid of tonal color ramps with hex values." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6aa2201d7d403bc2a3ae842b_daysheet_color-ramps-redux.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1975px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1975px"><div><img alt="Concert stage-lighting photos above three accent colors, yellow, cyan and magenta, and a full grid of tonal color ramps with hex values." src="/assets/img/projects/daysheet-app/color-ramps.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>The secondary colors of light evoke the art of stage lighting. Around this brand, I built a complementary color system for the UI.</figcaption>
 </figure>
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:3166px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="3166px"><div><img alt="Figma file of the DaySheet design system, showing type styles, color swatches and component frames." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6afe1c5237d9b4d69a5421a1_Screen%20Shot%202026-11-18%20at%204.43.10p.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:3166px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="3166px"><div><img alt="Figma file of the DaySheet design system, showing type styles, color swatches and component frames." src="/assets/img/projects/daysheet-app/figma-design-system.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>Organized as a UI <strong>design system in Figma</strong>, shared tokens, neutral ramps, and paired light/dark components carry the visual system.</figcaption>
 </figure>
 

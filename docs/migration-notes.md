@@ -28,11 +28,10 @@ form without the slash.
 
 ## To do before launch
 
-1. **Images.** Everything except the avatar still loads from Webflow's CDN.
-   Write a script that downloads every `cdn.prod.website-files.com` /
-   `uploads-ssl.webflow.com` URL in `content/` (the `.json` and `.md` files,
-   including `ogImage` in `site.json`) into `src/assets/img/`, and rewrites
-   the references.
+1. **Images.** Mostly done: the Webflow export is in `src/assets/img/` with
+   descriptive names, and content points at it. About 75 references had no
+   file in the export and still load from Webflow's CDN; the list is in
+   `src/assets/img/README.md`. Copy those before Webflow hosting ends.
 2. **Fonts.** The site uses Plus Jakarta Sans from Google Fonts as a stand-in.
    To switch to the licensed TT Norms Pro `.woff2` files, follow
    `src/assets/fonts/README.md`. The repository is public, so files committed
@@ -41,8 +40,8 @@ form without the slash.
 3. **Contact form.** Pick a backend (Formspree, Netlify Forms, a Cloudflare
    Worker…) and set `contactFormAction` in `content/site.json`. Until then the
    form shows its error message on submit.
-4. **Resume.** Set `resumeUrl` in `content/site.json`; the "View resume"
-   buttons are left out of the pages until it's set.
+4. **Resume.** Done: `resumeUrl` in `content/site.json` points at
+   `src/assets/docs/michael-crowe-resume.pdf` (December 2026 version).
 5. **Illustration library.** Cards and case heroes on Webflow layered an
    inset illustration per scene (`cathlab`, `nightroad`, `dojang`, `hospital`,
    `cabin`, `faxdesk`) from `#mc-inset-library`. CSS and markup are ported

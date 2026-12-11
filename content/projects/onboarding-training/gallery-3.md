@@ -1,6 +1,6 @@
 I picked out recurring guidance that needed neither a one-on-one call nor a handout, and turned it into short videos, which showed software behavior more clearly than dense text. Clients could rewatch on demand, several departments could point to one maintained explanation, and print shrank to the places it still helped. Short topic videos became building blocks: assembled into training courses, embedded in the product as help, and reused for employee training and marketing tips.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:320px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="320px"><div><img alt="Animation of hands flipping through the printed NueMD training manual." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/687fd395a9e181152927f8a9_6163661334ebcfabbaadf06e_nuebie_flip_SparkVideo.gif" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:320px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="320px"><div><img alt="Animation of hands flipping through the printed NueMD training manual." src="/assets/img/projects/onboarding-training/training-manual-flip.gif" width="auto" height="auto" loading="lazy"></div>
 <figcaption>Our print materials were sleek and professional, but represented manual effort, maintenance, publication cost, and dependency on physical packaging and delivery logistics.</figcaption>
 </figure>
 
@@ -46,7 +46,7 @@ Modular lessons replaced the printed manual, with paths for each role, quizzes, 
 
 Each tutorial combined task-based writing, a software demo, an SME-reviewed procedure, and a quiz or practice activity.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1334px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1334px"><div><img alt="Color-coded production matrix tracking each training asset through design, staging, code freeze and release phases." src="https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/687fd3c944349faef36688a5_61624f5d9a87fb22a864c4f3_Screen%2520Shot%25202021-10-09%2520at%252010.25.48%2520PM.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1334px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1334px"><div><img alt="Color-coded production matrix tracking each training asset through design, staging, code freeze and release phases." src="/assets/img/projects/onboarding-training/production-matrix.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>When Product announced and released software updates, we tracked every asset from draft through phased release to stay in step.</figcaption>
 </figure>
 

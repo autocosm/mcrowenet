@@ -26,7 +26,7 @@
   },
   "images": {
     "thumbnail": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b09db90b6b1af315099e58d_6b00c8aad7c401453301bdd7_cel_ima-digital.webp",
+      "src": "/assets/img/projects/martial-arts-digital-strategy/illustration.webp",
       "alt": "Illustration of martial arts students lined up in uniform, overlaid with a card showing the enrollment journey from search to first class."
     },
     "hero": {
@@ -38,19 +38,19 @@
   },
   "carousel": [
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c9275_6b175b6b73853dd90b244357_hero-carousel_ima-1-mobile.webp",
+      "src": "/assets/img/projects/martial-arts-digital-strategy/hero-1-mobile.webp",
       "alt": "Inspiration Martial Arts email on a phone announcing the spring session, with key dates for orientation and first class.",
       "caption": "Spring session email: the dates and the next step",
       "orientation": "mobile"
     },
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c927b_6b175b6c751d29abe7799505_hero-carousel_ima-2-desktop.webp",
+      "src": "/assets/img/projects/martial-arts-digital-strategy/hero-2-desktop.webp",
       "alt": "Inspiration Martial Arts website hero: a family in uniforms beside a trial signup form offering two weeks for $20.",
       "caption": "Website hero with the two-week, $20 trial offer",
       "orientation": "desktop"
     },
     {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c927e_6b175b6c73853dd90b24437c_hero-carousel_ima-3-mobile.webp",
+      "src": "/assets/img/projects/martial-arts-digital-strategy/hero-3-mobile.webp",
       "alt": "Facebook post on a phone congratulating students on new belts, with a photo of the winter session class.",
       "caption": "Belt-test post from the monthly content cycle",
       "orientation": "mobile"

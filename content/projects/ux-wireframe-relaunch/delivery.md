@@ -6,7 +6,7 @@
 
 The final build used no frameworks and shipped through the same AWS pipeline as the main app, so website changes went through the existing review process with no new tooling. Vendors built the early versions, and internal engineers later reviewed my architecture and code. I was the one person who carried each generation's lessons into the next.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:4544px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="4544px"><div><img alt="Roadmap titled Plan from Fall 2022, grouping website work by quarter into cards for pages, content and components." src="https://uploads-ssl.webflow.com/5f7adb39bb40d193cbd0226f/65943067096b159ecac17a15_WEB%20%26%20UI%20Roadmap%20thru%20May%202023.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:4544px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="4544px"><div><img alt="Roadmap titled Plan from Fall 2022, grouping website work by quarter into cards for pages, content and components." src="/assets/img/projects/ux-wireframe-relaunch/roadmap-2023.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>The high-level view offered transparency to stakeholders and allowed me to plan and prioritize sprints effectively to meet our deadlines with the constraints of a small team.</figcaption>
 </figure>
 
@@ -14,7 +14,7 @@ The final build used no frameworks and shipped through the same AWS pipeline as 
 
 Designs and builds passed Jira-based functional, code, and stakeholder reviews with developers, product leadership, SMEs, and executives. Content QA, analytics, and search performance tracked the site after launch. Commerce flows were prototyped and tested, but the store never launched. These checks showed the site worked technically and fit how the company ran. They didn't measure whether hospital buyers could find what they needed.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1215px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1215px"><div><img alt="Jira roadmap Gantt chart scheduling website epics and tasks across several sprints." src="https://uploads-ssl.webflow.com/5f7adb39bb40d193cbd0226f/6586571380e769de689fa36f_MAM-Web%20Gantt%202021-12-31.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1215px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1215px"><div><img alt="Jira roadmap Gantt chart scheduling website epics and tasks across several sprints." src="/assets/img/projects/ux-wireframe-relaunch/jira-gantt-2021.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>Using Roadmaps in Jira, I was able to schedule several sprints in advance and keep management informed of target dates.</figcaption>
 </figure>
 
