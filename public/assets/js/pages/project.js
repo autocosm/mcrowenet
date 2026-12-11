@@ -19,6 +19,7 @@ import { initSubnav } from "../ui/subnav.js";
 import { initCaseSwitch } from "../ui/case-switch.js";
 import { initRichText } from "../ui/rich-text.js";
 import { initImageViewer } from "../ui/image-viewer.js";
+import { initHeroCarousel } from "../ui/hero-carousel.js";
 
 // Webflow bound these page-head CSS variables to the project's Semantic color
 // (Projects Template > Custom Code > head). Fallbacks: css/pages/case-study-chrome.css.
@@ -79,12 +80,12 @@ const hero = (p, m, ctx) => html`
           ${p.carousel?.length > 0 && html`
             <div class="case-stage" data-hero-carousel aria-label="Product screens" role="region">
               <div class="case-stage_viewport">
-                ${p.carousel.map((slide, i) => html`
+                ${p.carousel.map((slide) => html`
                   <figure class="case-slide" data-orient="${String(slide.orientation || "").toLowerCase()}">
                     <div class="case-device">
                       <div class="case-device_bar"></div>
                       <div class="case-device_screen">
-                        <img class="case-device_img" src="${slide.src}" alt="${slide.alt || ""}"${i > 0 && html` loading="lazy"`} decoding="async">
+                        <img class="case-device_img" src="${slide.src}" alt="${slide.alt || ""}" decoding="async">
                       </div>
                     </div>
                     ${slide.caption && html`<figcaption class="case-slide_caption">${slide.caption}</figcaption>`}
@@ -267,6 +268,7 @@ async function main() {
 
   initSubnav();
   initCaseSwitch();
+  initHeroCarousel(mount);
   initRichText(mount);
   initImageViewer(mount);
   // Rendering happened after the browser tried to jump to #fragment.

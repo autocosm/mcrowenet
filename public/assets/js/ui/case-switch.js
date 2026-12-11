@@ -1,5 +1,6 @@
 // Case study switcher menus (hero eyebrow and "All case studies" in the pager).
-// Arrow keys move through the links; Esc or a click outside closes.
+// Arrow keys move through the links; Esc, a click outside or a tap on the
+// bottom-sheet backdrop closes.
 
 export function initCaseSwitch() {
   document.querySelectorAll("[data-case-switch]").forEach((root) => {
@@ -40,6 +41,14 @@ export function initCaseSwitch() {
     });
     document.addEventListener("click", (e) => {
       if (!root.contains(e.target)) open(false);
+    });
+    // On narrow screens the open menu is a bottom sheet; the dimmed backdrop
+    // is the switcher's own ::before, so a tap on it targets the root.
+    root.addEventListener("click", (e) => {
+      if (e.target === root && menu.classList.contains("is-open")) {
+        e.preventDefault();
+        open(false);
+      }
     });
     root.addEventListener("focusout", (e) => {
       if (e.relatedTarget && !root.contains(e.relatedTarget)) open(false);

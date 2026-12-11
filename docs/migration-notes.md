@@ -46,8 +46,8 @@ URLs work on hosts without rewrites.
    live Webflow cards and heroes no longer show insets, so nothing renders
    them. Call `insetFor(scene)` inside `.case-card_art` to bring them back.
    The b-roll SVG scenes were not ported: the Thumbnail Pic images replaced them.
-6. **JavaScript still to port** from `reference/webflow/`: the hero
-   carousel with controls (`case-template-e7.js`).
+6. **JavaScript to port.** Done. The last piece, the case hero carousel
+   (`case-template-e7.js`), is `js/ui/hero-carousel.js`.
 7. **Work sample template.** Port the Webflow template's real markup.
 8. **Design system page.** Ported. The Webflow handoff sections (variables,
    class map, CMS, custom code) are kept as written; they describe the
