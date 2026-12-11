@@ -46,7 +46,9 @@
   color: var(--color-ink);
   text-decoration: none;
   row-gap: 2px;
-  padding: 8px 2.25rem 8px 10px;
+  /* Left padding leaves room for the case color bullet (::before in
+     components/rich-text.css) so the text hangs clear of it. */
+  padding: 8px 2.25rem 8px 30px;
   border-radius: var(--radius-sm);
 }
 

@@ -34,7 +34,7 @@ export function caseCard(p, db, { kicker = "", wide = false, compact = false } =
         ${kicker && html`<div class="case-pager_kicker">${kicker}</div>`}
         <div class="case-card_meta">
           ${m.badge && html`<span class="badge is-draft">${m.badge}</span>`}
-          <span class="case-card_client"><span class="case-card_marker"></span><span>${m.client || p.eyebrow}</span></span>
+          <span class="case-card_client"><span class="case-card_marker"></span><span>${p.eyebrow || m.client}</span></span>
           ${m.years && html`<span aria-hidden="true">/</span><span>${m.years}</span>`}
         </div>
         <h3 class="case-card_title"><a class="case-card_title-link" href="${href}">${p.headline || p.title}</a></h3>
