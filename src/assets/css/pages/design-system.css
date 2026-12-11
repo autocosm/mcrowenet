@@ -284,7 +284,7 @@
 }
 .ds-page .ds-hero h1 {
   font-size: var(--step-4);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
   line-height: 1.03;
   max-width: 16ch;
 }
