@@ -165,10 +165,12 @@ html.u-theme-dark {
   color-scheme: dark;
 }
 
-/* ------------------------------------------------------- Legacy palette */
+/* ------------------------------------------------------- Primitives */
 /* From Webflow Site settings > Custom Code > head (the only site-wide custom
- * code). Nothing in the current design uses these names; they're kept so old
- * rich text or embeds that reference them still resolve. */
+ * code). Eleven hues x nine stops; every hue shares the same OKLCH lightness
+ * at each stop, so a stop number predicts contrast. Nothing in the current
+ * design uses these names yet. The design system page (#primitives) shows
+ * them as ramps and proposes which semantic tokens they could back. */
 :root {
   --gray-10: #f3f3f2; --gray-20: #d6d6d6; --gray-30: #bbbbbb; --gray-40: #a0a0a0; --gray-50: #868686;
   --gray-60: #6d6d6d; --gray-70: #555555; --gray-80: #3e3f3e; --gray-90: #2b2b2b;

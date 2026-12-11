@@ -1428,3 +1428,133 @@ html:has(.ds-page) {
     animation: none;
   }
 }
+
+/* ---------- Color primitives: continuous ramps ----------
+ * Stops of one hue touch (gap 0) so each ramp reads as one continuum;
+ * only the ends of a ramp are rounded. Rows share one column grid, so the
+ * stop axis and contrast lanes line up under every hue. */
+.ds-page .ds-ramps {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.ds-page .ds-ramp {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-4);
+}
+.ds-page .ds-ramp_name {
+  display: grid;
+  line-height: 1.2;
+}
+.ds-page .ds-ramp_name b {
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-transform: capitalize;
+}
+.ds-page .ds-ramp_stops {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ds-page .ds-ramp_stop {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 3.5rem;
+  padding: 0.4rem 0.5rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  cursor: copy;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.ds-page .ds-ramp_stop.is-dark { color: #15161c; }
+.ds-page .ds-ramp_stop.is-light { color: #ffffff; }
+.ds-page .ds-ramp_stop:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.ds-page .ds-ramp_stop:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.ds-page .ds-ramp_stop:hover,
+.ds-page .ds-ramp_stop:focus-visible {
+  position: relative;
+  z-index: 1;
+  transform: scaleY(1.12);
+  box-shadow: var(--shadow-2);
+}
+.ds-page .ds-ramp_stop:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.ds-page .ds-ramp_num { font-weight: 600; }
+.ds-page .ds-ramp_hex { opacity: 0.8; letter-spacing: 0.02em; }
+/* Gray sits closest to the page; a hairline keeps its light end visible. */
+.ds-page .ds-ramp:first-child .ds-ramp_stops { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent); border-radius: var(--radius-sm); }
+
+.ds-page .ds-ramps.is-bare .ds-ramp_num,
+.ds-page .ds-ramps.is-bare .ds-ramp_hex { visibility: hidden; }
+
+/* Stop axis */
+.ds-page .ds-ramp.is-axis li {
+  display: grid;
+  padding: 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.ds-page .ds-ramp.is-axis b { color: var(--ink); font-weight: 600; }
+
+/* Contrast lanes: one bar per stop, true for every hue at that stop */
+.ds-page .ds-ramp.is-lane li { height: 0.5rem; }
+.ds-page .ds-ramp.is-lane li:first-child { border-radius: 99px 0 0 99px; }
+.ds-page .ds-ramp.is-lane li:last-child { border-radius: 0 99px 99px 0; }
+.ds-page .ds-ramp.is-lane .ds-sub { font-size: 0.72rem; }
+.ds-page .ds-ramp.is-lane .is-aa,
+.ds-page .ds-ramps_key .is-aa { background: var(--ink); }
+.ds-page .ds-ramp.is-lane .is-ui,
+.ds-page .ds-ramps_key .is-ui { background: color-mix(in oklab, var(--ink) 45%, var(--paper)); }
+.ds-page .ds-ramp.is-lane .is-no,
+.ds-page .ds-ramps_key .is-no { background: var(--line); }
+
+.ds-page .ds-ramps_key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin-top: var(--space-3);
+  font-size: var(--step-tiny);
+  color: var(--ink-soft);
+}
+.ds-page .ds-ramps_key span { width: 1.5rem; height: 0.5rem; border-radius: 99px; display: inline-block; }
+.ds-page .ds-ramps_key span + span,
+.ds-page .ds-ramps_key span:not(:first-child) { margin-left: var(--space-3); }
+
+.ds-page .ds-ramps_toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: var(--space-4);
+  font-size: var(--step-tiny);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.ds-page .ds-semantic .ds-group th {
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-top: var(--space-5);
+}
+.ds-page .ds-semantic .ds-swcell .ds-sw + .ds-sw { margin-left: -10px; }
+.ds-page .ds-semantic .ds-pass { margin-top: 0.3rem; }
+
+@media (max-width: 767px) {
+  .ds-page .ds-ramp { grid-template-columns: minmax(0, 1fr); row-gap: 0.35rem; }
+  .ds-page .ds-ramp_name { grid-auto-flow: column; justify-content: start; gap: 0.5rem; align-items: baseline; }
+  .ds-page .ds-ramp_stop { min-height: 2.75rem; padding: 0.3rem; }
+  .ds-page .ds-ramp_hex,
+  .ds-page .ds-ramp.is-axis li span { display: none; }
+}
