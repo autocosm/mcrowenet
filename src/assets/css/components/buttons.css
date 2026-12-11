@@ -1,0 +1,176 @@
+/* components/buttons.css
+ * Ported from the Webflow site (mcrowe.net). Generated from Webflow class styles
+ * and custom-code embeds; tokens renamed to tokens.css names. Refine freely.
+ * Breakpoints match Webflow: 991px (tablet), 767px (phone landscape), 479px (phone).
+ */
+
+.button.is-on-dark {
+  background-color: white;
+  background-image: linear-gradient(180deg,white,#E6EBF0);
+  box-shadow: 0 10px 30px -12px rgba(60,170,210,0.6),inset 0 1px 0 white;
+  color: #172434;
+}
+
+.tag_icon {
+  width: 20px;
+  height: 20px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  opacity: 0.85;
+  object-fit: contain;
+}
+
+.chip {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  background-image: linear-gradient(180deg,var(--color-surface-hi),var(--color-surface));
+  box-shadow: 0 1px 1px var(--shadow-soft),0 2px 6px -2px var(--shadow-soft),inset 0 1px 0 var(--shadow-highlight);
+  font-size: 0.93rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  transition: background-color 200ms,color 200ms,border-color 200ms,box-shadow 200ms;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+}
+
+.chip:hover {
+  border-color: color-mix(in oklab,var(--color-ink-soft) 60%,var(--color-line));
+}
+
+.chip.is-active {
+  background-image: none;
+  box-shadow: 0 1px 2px var(--shadow-soft),0 6px 16px -6px var(--shadow-soft),0 18px 40px -20px var(--shadow-deep);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+.button.is-ghost-dark {
+  background-color: rgba(255,255,255,0.04);
+  background-image: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  color: #F4F7FA;
+  border-color: rgba(255,255,255,0.18);
+}
+
+.button.is-ghost-dark:hover {
+  background-color: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  justify-content: center;
+  align-items: center;
+  background-image: linear-gradient(180deg,color-mix(in oklab,var(--color-ink) 86%,var(--color-paper)),var(--color-ink));
+  box-shadow: 0 1px 1px var(--shadow-soft),0 2px 6px -2px var(--shadow-soft),inset 0 1px 0 rgba(255,255,255,0.14);
+  font-size: 0.97rem;
+  line-height: 1.2;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  column-gap: var(--space-2);
+  font-family: var(--font-sans);
+  color: var(--color-paper);
+  background-color: var(--color-ink);
+  transition: box-shadow 250ms cubic-bezier(0.22,1,0.36,1),transform 200ms cubic-bezier(0.22,1,0.36,1),background-color 200ms,color 200ms,border-color 200ms;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-button);
+  border-width: 1px;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.button:hover {
+  box-shadow: 0 1px 2px var(--shadow-soft),0 6px 16px -6px var(--shadow-soft),0 18px 40px -20px var(--shadow-deep),inset 0 1px 0 rgba(255,255,255,0.18);
+  transform: translateY(-1px);
+}
+
+.button.is-accent {
+  min-height: 42px;
+  background-image: none;
+  box-shadow: 0 1px 1px var(--shadow-soft),0 2px 6px -2px var(--shadow-soft),inset 0 1px 0 var(--shadow-highlight);
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+.button.is-accent:hover {
+  color: var(--color-paper);
+  background-color: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+.button.is-secondary {
+  background-image: linear-gradient(180deg,var(--color-surface-hi),var(--color-surface));
+  box-shadow: 0 1px 1px var(--shadow-soft),0 2px 6px -2px var(--shadow-soft),inset 0 1px 0 var(--shadow-highlight);
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  border-color: var(--color-line);
+}
+
+.text-link {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  color: var(--color-brand-ink);
+}
+
+.button.is-small {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+}
+
+.text-link.is-accent {
+  color: var(--accent-ink);
+}
+
+.tag {
+  display: inline-block;
+  font-weight: 500;
+  border: 1px solid var(--color-line);
+  font-size: var(--step-tiny);
+  color: var(--color-ink-soft);
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
+.tag.is-match {
+  font-weight: 600;
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent-line);
+}
+
+.badge {
+  display: inline-block;
+  color: #152332;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: var(--color-signal);
+  padding: 1px var(--space-2);
+  border-radius: 6px;
+}
+
+.tag.is-icon {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-surface-hi);
+  color: var(--color-ink);
+  font-size: var(--step-small);
+  column-gap: 6px;
+  padding: 3px var(--space-3) 3px 6px;
+}
+
+.badge.is-draft {
+  background-color: var(--color-well);
+  color: var(--color-ink-soft);
+  border: 1px dashed var(--color-line);
+}

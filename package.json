@@ -1,0 +1,30 @@
+{
+  "name": "mcrowenet",
+  "version": "1.0.0",
+  "description": "Michael Crowe personal site and portfolio (static, built with Eleventy)",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "import:webflow": "node tools/import-webflow-cms.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/autocosm/mcrowenet.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/autocosm/mcrowenet/issues"
+  },
+  "homepage": "https://github.com/autocosm/mcrowenet#readme",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "js-yaml": "^4.3.3"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

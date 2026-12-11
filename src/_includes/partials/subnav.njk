@@ -1,0 +1,19 @@
+{#-
+  "On this page" sticky subnav.
+  Expects `subnavItems`: [{ href, label, num? }]. Current-section highlight and
+  the reading-progress bar are handled by assets/js/subnav.js.
+-#}
+<nav class="subnav_component" aria-label="{{ subnavLabel or 'On this page' }}">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="subnav_container">
+        <{{ subnavTag or "ul" }} class="subnav_list" data-subnav>
+          {%- for item in subnavItems %}
+          <li class="subnav_item"><a class="subnav_link" href="{{ item.href }}">{% if item.num %}<span class="subnav_num">{{ item.num }}</span>{% endif %}<span>{{ item.label }}</span></a></li>
+          {%- endfor %}
+        </{{ subnavTag or "ul" }}>
+      </div>
+    </div>
+  </div>
+  <div class="subnav_progress" aria-hidden="true"><div class="subnav_progress-bar"></div></div>
+</nav>

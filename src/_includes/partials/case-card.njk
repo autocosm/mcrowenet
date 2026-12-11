@@ -1,0 +1,72 @@
+{#-
+  Case study card: one project from collections.caseStudies.
+
+  Inputs (set before including):
+    card    the project item (an Eleventy collection item)
+    kicker  optional line above the meta (pager: "Next case study")
+    wide    true for the large pager card
+    compact true to drop the role/result list and lens tags (pager cards)
+
+  The Webflow version filled client, years, tags and accent in the browser
+  from hidden nested lists. Here caseMeta() does that at build time.
+-#}
+{%- set p = card.data -%}
+{%- set m = card | caseMeta(collections) -%}
+{%- set href = "/project/" + p.slug + "/" -%}
+<article class="case-card_component{% if wide %} is-wide{% endif %}" data-card data-lenses="{{ m.lenses | join(' ') }}"{% if m.scene %} data-scene="{{ m.scene }}"{% endif %} style="{% if m.accent %}--card-accent: {{ m.accent }};{% endif %}{% if m.accentHi %} --card-accent-hi: {{ m.accentHi }};{% endif %}">
+  <div class="case-card_art" aria-hidden="true">
+    {%- if p.images.thumbnail.src %}
+    <img class="case-card_broll" src="{{ p.images.thumbnail.src }}" alt="" loading="lazy" decoding="async">
+    {%- endif %}
+    <div class="case-card_tone"></div>
+    <div class="case-card_shade"></div>
+    <div class="case-card_sheen"></div>
+    <div class="case-card_scrim"></div>
+    {#- TODO: inset illustration for m.scene (Webflow #mc-inset-library). -#}
+    <a class="case-card_art-link" href="{{ href }}" tabindex="-1" aria-hidden="true"></a>
+  </div>
+  <div class="case-card_body">
+    {%- if kicker %}
+    <div class="case-pager_kicker">{{ kicker }}</div>
+    {%- endif %}
+    <div class="case-card_meta">
+      {%- if m.badge %}<span class="badge is-draft">{{ m.badge }}</span>{% endif %}
+      <span class="case-card_client"><span class="case-card_marker"></span><span>{{ m.client or p.eyebrow }}</span></span>
+      {%- if m.years %}
+      <span aria-hidden="true">/</span>
+      <span>{{ m.years }}</span>
+      {%- endif %}
+    </div>
+    <h3 class="case-card_title"><a class="case-card_title-link" href="{{ href }}">{{ p.headline or p.title }}</a></h3>
+    {%- if p.tldr %}
+    <p class="case-card_problem">{{ p.tldr }}</p>
+    {%- endif %}
+    {%- if not compact %}
+    <dl class="fact-list is-accent">
+      {%- if p.card.role %}
+      <div class="fact-list_row is-compact">
+        <dt class="fact-list_label">My role</dt>
+        <dd class="fact-list_value is-plain">{{ p.card.role }}</dd>
+      </div>
+      {%- endif %}
+      {%- if p.card.result %}
+      <div class="fact-list_row is-compact">
+        <dt class="fact-list_label">Result</dt>
+        <dd class="fact-list_value is-result">{{ p.card.result }}</dd>
+      </div>
+      {%- endif %}
+    </dl>
+    <div class="case-card_tags">
+      {%- for tag in m.lensTags %}
+      <span class="tag" data-lens="{{ tag.key }}">{{ tag.label }}</span>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <div class="case-card_links">
+      <a class="button is-accent" href="{{ href }}">{{ "Read the draft" if m.badge == "Draft" else "Read the case study" }}</a>
+      {%- if p.card.readTime %}
+      <div class="case-card_read-time">{{ p.card.readTime }}</div>
+      {%- endif %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,74 @@
+/* layout.css
+ * Ported from the Webflow site (mcrowe.net). Generated from Webflow class styles
+ * and custom-code embeds; tokens renamed to tokens.css names. Refine freely.
+ * Breakpoints match Webflow: 991px (tablet), 767px (phone landscape), 479px (phone).
+ */
+
+.util_section {
+  padding-top: var(--space-9);
+  padding-bottom: var(--space-9);
+}
+
+.u-data-holder {
+  display: none;
+}
+
+.util_content {
+  display: grid;
+  justify-items: start;
+  row-gap: var(--space-5);
+}
+
+.util_code {
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--color-brand-ink);
+  font-size: var(--step-small);
+}
+
+.util_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-5);
+  row-gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.page-wrapper {
+  position: relative;
+  overflow-x: clip;
+  min-height: 100vh;
+  background-image: linear-gradient(180deg,var(--color-paper),var(--color-paper-2));
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  font-size: var(--step-0);
+  line-height: var(--leading-body);
+}
+
+.main-wrapper {
+  position: relative;
+}
+
+.padding-global {
+  padding-left: var(--layout-gutter);
+  padding-right: var(--layout-gutter);
+}
+
+.section_header {
+  margin-bottom: var(--space-7);
+}
+
+.section_lede {
+  margin-top: var(--space-3);
+  margin-bottom: 0;
+  color: var(--color-ink-soft);
+}
+
+.container-large {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  max-width: var(--layout-page);
+}

@@ -1,0 +1,74 @@
+---
+title: Design system | Michael Crowe
+description: The tokens and components this site is built from.
+permalink: /design-system/
+showContactCta: false
+eleventyExcludeFromCollections: true
+swatches:
+  - { name: paper, var: --color-paper }
+  - { name: paper-2, var: --color-paper-2 }
+  - { name: surface, var: --color-surface }
+  - { name: surface-hi, var: --color-surface-hi }
+  - { name: well, var: --color-well }
+  - { name: line, var: --color-line }
+  - { name: ink-soft, var: --color-ink-soft }
+  - { name: ink, var: --color-ink }
+  - { name: brand, var: --color-brand }
+  - { name: brand-ink, var: --color-brand-ink }
+  - { name: signal, var: --color-signal }
+  - { name: live, var: --color-live }
+steps: [step-4, step-3, step-2, step-1, step-0, step-small, step-tiny]
+---
+{% extends "layouts/base.njk" %}
+{#-
+  Stub. The Webflow /design-system page (ds-* classes) still needs its
+  content ported. For now this shows the live tokens and core components,
+  so it doubles as a visual check that the CSS port works in both themes.
+-#}
+{% block content %}
+<section class="ds-hero util_section">
+  <div class="padding-global">
+    <div class="container-large">
+      <p class="util_code">Design system</p>
+      <h1 class="heading-style-h2">The parts this site is built from</h1>
+      <p class="ds-lede text-size-large text-color-secondary">Tokens live in <code class="ds-code">src/assets/css/tokens.css</code>. Switch the theme in the header to check both modes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ds-section">
+  <div class="padding-global">
+    <div class="container-large">
+      <h2 class="ds-h3">Color</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:var(--space-4)">
+        {%- for s in swatches %}
+        <div>
+          <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var({{ s.var }})"></div>
+          <p class="ds-code">{{ s.var }}</p>
+        </div>
+        {%- endfor %}
+      </div>
+
+      <h2 class="ds-h3">Type scale</h2>
+      {%- for step in steps %}
+      <p style="font-size:var(--{{ step }});line-height:var(--leading-tight);margin:0 0 var(--space-3)">
+        <span class="ds-code">--{{ step }}</span> Complicated software, easier to use
+      </p>
+      {%- endfor %}
+
+      <h2 class="ds-h3">Buttons</h2>
+      <div class="util_actions">
+        <a class="button" href="#">Primary</a>
+        <a class="button is-secondary" href="#">Secondary</a>
+        <a class="button is-small" href="#">Small</a>
+        <a class="text-link" href="#">Text link</a>
+        <span class="tag">Tag</span>
+        <span class="badge is-draft">Draft</span>
+      </div>
+
+      <h2 class="ds-h3">Case study collection</h2>
+      <p class="ds-lede">{{ collections.caseStudies | length }} projects, {{ collections.workSamples | length }} work samples, {{ collections.topics | length }} topics, {{ collections.personas | length }} personas, {{ collections.positions | length }} positions, {{ collections.colors | length }} colors.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
