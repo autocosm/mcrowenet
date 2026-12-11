@@ -1,0 +1,13 @@
+{#- Case study switcher menu. Inputs: menuId, slug (current project). Toggled by assets/js/case-switch.js. -#}
+<div class="case-switch_menu" id="{{ menuId }}">
+  <p class="case-switch_label">Switch case study</p>
+  <div class="case-switch_list">
+    {%- for item in collections.caseStudies %}
+    {%- set im = item | caseMeta(collections) %}
+    <a class="case-switch_link" href="/project/{{ item.data.slug }}/"{% if item.data.slug == slug %} aria-current="page"{% endif %} style="{% if im.accent %}--case-dot: {{ im.accent }};{% endif %}{% if im.accentHi %} --case-dot-hi: {{ im.accentHi }};{% endif %}">
+      <div class="case-switch_name">{{ item.data.title }}</div>
+      <div class="case-switch_title">{{ item.data.headline }}</div>
+    </a>
+    {%- endfor %}
+  </div>
+</div>

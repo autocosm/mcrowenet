@@ -1,0 +1,20 @@
+{#-
+  Persona card. Inputs: persona (data), outcome (true for "What changed for them").
+-#}
+<div class="persona_card{% if outcome %} is-outcome{% endif %}">
+  <div class="persona_header">
+    <div class="persona_portrait">
+      {%- if persona.avatar.src %}
+      <img class="persona_avatar" src="{{ persona.avatar.src }}" alt="" loading="lazy" decoding="async">
+      {%- endif %}
+      {%- if outcome %}
+      <div class="persona_check" role="img" aria-label="Outcome achieved"></div>
+      {%- endif %}
+    </div>
+    <div>
+      <h4 class="persona_name">{{ persona.name }}</h4>
+      <div class="persona_role">{{ persona.role }}</div>
+    </div>
+  </div>
+  <p class="persona_text">{{ persona.outcomeShort if outcome else persona.problemShort }}</p>
+</div>
