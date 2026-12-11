@@ -11,7 +11,7 @@ I led the conversion of the printed manual, Nuebie Notes, and its five sessions 
 </figure>
 </div>
 
-<figure class="w-richtext-figure-type-video w-richtext-align-fullwidth" style="padding-bottom:56.25%" data-rt-type="video" data-rt-align="fullwidth" data-rt-max-width="" data-rt-max-height="56.25%" data-rt-dimensions="640:360" data-page-url="https://vimeo.com/595017994"><div><iframe src="https://player.vimeo.com/video/595017994" scrolling="no" frameborder="0" allowfullscreen="true"></iframe></div>
+<figure class="w-richtext-figure-type-video w-richtext-align-fullwidth" style="padding-bottom:56.25%" data-rt-type="video" data-rt-align="fullwidth" data-rt-max-width="" data-rt-max-height="56.25%" data-rt-dimensions="640:360" data-page-url="https://vimeo.com/595017994"><div><iframe src="https://player.vimeo.com/video/595017994" title="Building Blocks video" scrolling="no" frameborder="0" allowfullscreen="true"></iframe></div>
 </figure>
 
 Marking the transition from onboarding to training, the *Building Blocks* video embodies the concierge personality often lost over earlier print efforts.

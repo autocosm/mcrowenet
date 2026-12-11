@@ -31,17 +31,17 @@ I picked out recurring guidance that needed neither a one-on-one call nor a hand
 </figure>
 </div>
 
-<figure class="w-richtext-figure-type-video w-richtext-align-fullwidth" style="padding-bottom:56.33802816901409%" data-rt-type="video" data-rt-align="fullwidth" data-rt-max-width="" data-rt-max-height="56.33802816901409%" data-rt-dimensions="426:240" data-page-url="https://vimeo.com/583062984"><div><iframe src="https://player.vimeo.com/video/583062984" scrolling="no" frameborder="0" allowfullscreen="true"></iframe></div>
+<figure class="w-richtext-figure-type-video w-richtext-align-fullwidth" style="padding-bottom:56.33802816901409%" data-rt-type="video" data-rt-align="fullwidth" data-rt-max-width="" data-rt-max-height="56.33802816901409%" data-rt-dimensions="426:240" data-page-url="https://vimeo.com/583062984"><div><iframe src="https://player.vimeo.com/video/583062984" title="Onboarding video: each department introduces itself" scrolling="no" frameborder="0" allowfullscreen="true"></iframe></div>
 </figure>
 
 Each department appeared on camera, giving experts the opportunity both to review script content and present a face to the client in advance.
 
-<figure class="w-richtext-figure-type-video w-richtext-align-fullwidth" style="padding-bottom:56.33802816901409%" data-rt-type="video" data-rt-align="fullwidth" data-rt-max-width="" data-rt-max-height="56.33802816901409%" data-rt-dimensions="426:240" data-page-url="https://vimeo.com/590522983"><div><iframe src="https://player.vimeo.com/video/590522983" scrolling="no" frameborder="0" allowfullscreen="true"></iframe></div>
+<figure class="w-richtext-figure-type-video w-richtext-align-fullwidth" style="padding-bottom:56.33802816901409%" data-rt-type="video" data-rt-align="fullwidth" data-rt-max-width="" data-rt-max-height="56.33802816901409%" data-rt-dimensions="426:240" data-page-url="https://vimeo.com/590522983"><div><iframe src="https://player.vimeo.com/video/590522983" title="Modular LMS lesson video" scrolling="no" frameborder="0" allowfullscreen="true"></iframe></div>
 </figure>
 
 Modular lessons replaced the printed manual, with paths for each role, quizzes, and sandbox practice, all updated with each software release.
 
-<figure class="w-richtext-figure-type-video w-richtext-align-fullwidth" style="padding-bottom:75%" data-rt-type="video" data-rt-align="fullwidth" data-rt-max-width="" data-rt-max-height="75%" data-rt-dimensions="480:360" data-page-url="https://vimeo.com/590528454"><div><iframe src="https://player.vimeo.com/video/590528454" scrolling="no" frameborder="0" allowfullscreen="true"></iframe></div>
+<figure class="w-richtext-figure-type-video w-richtext-align-fullwidth" style="padding-bottom:75%" data-rt-type="video" data-rt-align="fullwidth" data-rt-max-width="" data-rt-max-height="75%" data-rt-dimensions="480:360" data-page-url="https://vimeo.com/590528454"><div><iframe src="https://player.vimeo.com/video/590528454" title="Task-based software tutorial video" scrolling="no" frameborder="0" allowfullscreen="true"></iframe></div>
 </figure>
 
 Each tutorial combined task-based writing, a software demo, an SME-reviewed procedure, and a quiz or practice activity.
