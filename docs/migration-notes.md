@@ -12,30 +12,32 @@ Webflow project through its API (site `5e9695a1cd7c08156b4c26a7`).
 
 | Webflow | Here | Status |
 | --- | --- | --- |
-| `/` Home | `src/index.njk` → `/` | Markup and copy ported |
-| `/project/<slug>` Projects template | `layouts/project.njk` → `/project/<slug>/` | Ported |
-| `/work-sample/<slug>` Work Samples template | `layouts/work-sample.njk` | Bones only |
-| `/design-system` | `src/design-system.njk` | Stub (tokens + components) |
-| `/404` | `src/404.njk` → `/404.html` | Placeholder wording |
+| `/` Home | `public/index.html` | Markup and copy ported |
+| `/project/<slug>` Projects template | `public/project/index.html` + `js/pages/project.js` | Ported |
+| `/work-sample/<slug>` Work Samples template | `public/work-sample/index.html` + `js/pages/work-sample.js` | Bones only |
+| `/design-system` | `public/design-system/index.html` | Stub (tokens + components) |
+| `/404` | `public/404.html` | Placeholder wording |
 | `/401` password page, `/search` | — | Dropped (not needed on a static host) |
 | `/template` (draft) | — | Dropped |
 | Unpublished templates (Personas, Topics, Positions/experience, Workplaces, References, Posts/blog…) | — | Data only, no pages |
 
-URLs now end in a slash (`/project/saas-design-system/`). Most static hosts
-redirect the slashless form; add explicit redirects if the host doesn't.
+URLs now end in a slash (`/project/saas-design-system/`). The rewrite rules
+in `public/_redirects` match both forms. See the README for how collection
+URLs work on hosts without rewrites.
 
 ## To do before launch
 
 1. **Images.** Everything except the avatar still loads from Webflow's CDN.
    Write a script that downloads every `cdn.prod.website-files.com` /
-   `uploads-ssl.webflow.com` URL in `src/content/**` and `site.ogImage` into
-   `src/assets/img/`, and rewrites the references.
+   `uploads-ssl.webflow.com` URL in `public/data/*.json` (including
+   `ogImage` in `site.json`) into `public/assets/img/`, and rewrites the
+   references.
 2. **Fonts.** Add licensed TT Norms Pro `.woff2` files (see
-   `src/assets/fonts/README.md`).
+   `public/assets/fonts/README.md`).
 3. **Contact form.** Pick a backend (Formspree, Netlify Forms, a Cloudflare
-   Worker…) and set `contactFormAction` in `src/_data/site.js`. Until then the
+   Worker…) and set `contactFormAction` in `public/data/site.json`. Until then the
    form shows its error message on submit.
-4. **Resume.** Set `resumeUrl` in `src/_data/site.js`; the "View resume"
+4. **Resume.** Set `resumeUrl` in `public/data/site.json`; the "View resume"
    buttons stay hidden until it's set.
 5. **Illustration library.** Cards and case heroes on Webflow layered an
    inset illustration per scene (`cathlab`, `nightroad`, `dojang`, `hospital`,
@@ -48,13 +50,23 @@ redirect the slashless form; add explicit redirects if the host doesn't.
    - image-group detection inside rich text (`case-template-e3.js`)
 7. **Work sample template.** Port the Webflow template's real markup.
 8. **Design system page.** Port the Webflow `/design-system` content.
-9. **CSS bundling.** `main.css` uses `@import`; bundle and minify for
-   production (Lightning CSS or similar).
-10. **Hosting.** Choose a static host, point the domain, and add redirects
-    for any old URLs.
+9. **CSS loading.** `main.css` uses `@import`, which the browser fetches as
+   a chain. If it's slow in testing, switch to `<link>` tags per page (no
+   build step needed).
+10. **Hosting.** Choose a static host and publish the `public/` folder.
+    Netlify or Cloudflare Pages read `public/_redirects` for the collection
+    URLs; on other hosts, add the same two rewrites.
+11. **Link previews for case studies.** Pages render in the browser, so
+    crawlers that don't run JavaScript see the template's generic `<title>`
+    and Open Graph tags. If that matters, either add a short static HTML
+    file per case study holding just its `<head>` tags, or use the host's
+    edge functions to inject them.
 
 ## Already ported
 
+- No build step: the Eleventy templates became HTML pages plus small ES
+  module renderers (`public/assets/js/`), and the Markdown content files
+  became `public/data/*.json`.
 - All CSS: Webflow class styles plus custom-code CSS, with Webflow variables
   renamed to `tokens.css` names (`--color-ink`, `--space-5`, `--radius-md`…).
   Breakpoints stay at 991 / 767 / 479px.

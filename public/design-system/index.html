@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- Stub. The Webflow /design-system page (ds-* classes) still needs its content ported.
+     For now it shows the live tokens and core components, in both themes. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system | Michael Crowe</title>
+  <meta name="description" content="The tokens and components this site is built from.">
+  <link rel="canonical" href="https://mcrowe.net/design-system/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Design system | Michael Crowe">
+  <meta property="og:description" content="The tokens and components this site is built from.">
+  <meta property="og:url" content="https://mcrowe.net/design-system/">
+  <meta property="og:image" content="https://uploads-ssl.webflow.com/5e9695a1cd7c08156b4c26a7/61252ccbb809f9e33d05b4bc_og-mcrowe.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="color-scheme" content="light dark">
+  <!-- Sets the theme class before first paint so there's no light flash. -->
+  <script>(function(){try{var t=localStorage.getItem('mc-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('u-theme-dark')}catch(e){}})();</script>
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/pages/design-system.js"></script>
+</head>
+<body>
+  <a class="visually-hidden" href="#main">Skip to content</a>
+  <div class="page-wrapper" id="top">
+    <site-header></site-header>
+
+    <main class="main-wrapper" id="main">
+      <section class="ds-hero util_section">
+        <div class="padding-global">
+          <div class="container-large">
+            <p class="util_code">Design system</p>
+            <h1 class="heading-style-h2">The parts this site is built from</h1>
+            <p class="ds-lede text-size-large text-color-secondary">Tokens live in <code class="ds-code">public/assets/css/tokens.css</code>. Switch the theme in the header to check both modes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section">
+        <div class="padding-global">
+          <div class="container-large">
+            <h2 class="ds-h3">Color</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:var(--space-4)">
+              <div>
+                <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var(--color-paper)"></div>
+                <p class="ds-code">--color-paper</p>
+              </div>
+              <div>
+                <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var(--color-paper-2)"></div>
+                <p class="ds-code">--color-paper-2</p>
+              </div>
+              <div>
+                <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var(--color-surface)"></div>
+                <p class="ds-code">--color-surface</p>
+              </div>
+              <div>
+                <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var(--color-surface-hi)"></div>
+                <p class="ds-code">--color-surface-hi</p>
+              </div>
+              <div>
+                <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var(--color-well)"></div>
+                <p class="ds-code">--color-well</p>
+              </div>
+              <div>
+                <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var(--color-line)"></div>
+                <p class="ds-code">--color-line</p>
+              </div>
+              <div>
+                <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var(--color-ink-soft)"></div>
+                <p class="ds-code">--color-ink-soft</p>
+              </div>
+              <div>
+                <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var(--color-ink)"></div>
+                <p class="ds-code">--color-ink</p>
+              </div>
+              <div>
+                <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var(--color-brand)"></div>
+                <p class="ds-code">--color-brand</p>
+              </div>
+              <div>
+                <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var(--color-brand-ink)"></div>
+                <p class="ds-code">--color-brand-ink</p>
+              </div>
+              <div>
+                <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var(--color-signal)"></div>
+                <p class="ds-code">--color-signal</p>
+              </div>
+              <div>
+                <div style="height:4rem;border-radius:var(--radius-md);border:1px solid var(--color-line);background:var(--color-live)"></div>
+                <p class="ds-code">--color-live</p>
+              </div>
+            </div>
+
+            <h2 class="ds-h3">Type scale</h2>
+            <p style="font-size:var(--step-4);line-height:var(--leading-tight);margin:0 0 var(--space-3)">
+              <span class="ds-code">--step-4</span> Complicated software, easier to use
+            </p>
+            <p style="font-size:var(--step-3);line-height:var(--leading-tight);margin:0 0 var(--space-3)">
+              <span class="ds-code">--step-3</span> Complicated software, easier to use
+            </p>
+            <p style="font-size:var(--step-2);line-height:var(--leading-tight);margin:0 0 var(--space-3)">
+              <span class="ds-code">--step-2</span> Complicated software, easier to use
+            </p>
+            <p style="font-size:var(--step-1);line-height:var(--leading-tight);margin:0 0 var(--space-3)">
+              <span class="ds-code">--step-1</span> Complicated software, easier to use
+            </p>
+            <p style="font-size:var(--step-0);line-height:var(--leading-tight);margin:0 0 var(--space-3)">
+              <span class="ds-code">--step-0</span> Complicated software, easier to use
+            </p>
+            <p style="font-size:var(--step-small);line-height:var(--leading-tight);margin:0 0 var(--space-3)">
+              <span class="ds-code">--step-small</span> Complicated software, easier to use
+            </p>
+            <p style="font-size:var(--step-tiny);line-height:var(--leading-tight);margin:0 0 var(--space-3)">
+              <span class="ds-code">--step-tiny</span> Complicated software, easier to use
+            </p>
+
+            <h2 class="ds-h3">Buttons</h2>
+            <div class="util_actions">
+              <a class="button" href="#">Primary</a>
+              <a class="button is-secondary" href="#">Secondary</a>
+              <a class="button is-small" href="#">Small</a>
+              <a class="text-link" href="#">Text link</a>
+              <span class="tag">Tag</span>
+              <span class="badge is-draft">Draft</span>
+            </div>
+
+            <h2 class="ds-h3">Case study collection</h2>
+            <p class="ds-lede" data-collection-counts>Loading collection counts…</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <contact-dialog></contact-dialog>
+</body>
+</html>

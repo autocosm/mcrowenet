@@ -1,0 +1,7 @@
+# Collection template pages (Netlify and Cloudflare Pages read this file).
+# Every item URL is served its collection's template page with a 200, so
+# the address bar keeps /project/<slug>/. tools/serve.mjs does the same locally.
+# Hosts without rewrites (GitHub Pages) fall back to 404.html, which redirects
+# to /project/?slug=<slug>.
+/project/*      /project/index.html      200
+/work-sample/*  /work-sample/index.html  200

@@ -1,0 +1,24 @@
+// Case study switcher menu. Toggled by ui/case-switch.js.
+import { html } from "../lib/html.js";
+import { caseMeta } from "../lib/cms.js";
+import { projectUrl } from "./case-card.js";
+
+export function caseSwitchMenu({ id, current, cases, db }) {
+  return html`
+    <div class="case-switch_menu" id="${id}">
+      <p class="case-switch_label">Switch case study</p>
+      <div class="case-switch_list">
+        ${cases.map((p) => {
+          const m = caseMeta(p, db);
+          const style = [m.accent && `--case-dot: ${m.accent};`, m.accentHi && `--case-dot-hi: ${m.accentHi};`]
+            .filter(Boolean)
+            .join(" ");
+          return html`
+            <a class="case-switch_link" href="${projectUrl(p.slug)}"${p.slug === current && html` aria-current="page"`} style="${style}">
+              <div class="case-switch_name">${p.title}</div>
+              <div class="case-switch_title">${p.headline}</div>
+            </a>`;
+        })}
+      </div>
+    </div>`;
+}
