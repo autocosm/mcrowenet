@@ -189,7 +189,7 @@ html:has(.contact-modal[open]) {
 }
 
 .contact-form .contact-form_input:user-invalid {
-  border-color: oklch(0.58 0.19 27);
+  border-color: var(--color-danger-line);
 }
 
 .contact-form button[type="submit"].button {
@@ -202,7 +202,7 @@ html:has(.contact-modal[open]) {
 }
 
 .contact-form_error {
-  box-shadow: inset 3px 0 0 oklch(0.62 0.19 30);
+  box-shadow: inset 3px 0 0 var(--color-danger-line);
 }
 
 .contact-form_success .contact-modal_text {

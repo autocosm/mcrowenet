@@ -13,6 +13,11 @@
  * --_size---layout--page          → --layout-page
  * --_font---family--sans          → --font-sans
  *
+ * Color: the semantic color tokens below reference the primitive ramps
+ * (--cyan-50, --red-60…) defined at the end of this file. Neutrals (paper,
+ * surface, ink, line) stay hand-set: the gray ramp has no tint and doesn't
+ * reach the dark theme's surfaces. Case study accents use --hue instead.
+ *
  * Dark mode: the "Dark" mode of the Theme collection, applied by the class
  * html.u-theme-dark (set before first paint by the inline script in each page's <head>).
  */
@@ -36,18 +41,30 @@
   --color-ink: #152332;
   --color-ink-soft: #4c5969;
   --color-line: #d7dfe5;
-  --color-brand: #2396a9;
-  --color-brand-ink: #00667f;
+  --color-brand: var(--cyan-50);
+  --color-brand-ink: var(--blue-70);
+  --color-inverse-link: var(--blue-20); /* links and focus on dark chrome (footer, contact panel) */
 
   --shadow-soft: rgba(21, 35, 50, 0.08);
   --shadow-deep: rgba(21, 35, 50, 0.22);
   --shadow-highlight: rgba(255, 255, 255, 0.85);
 
   /* ---------------------------------------------------------- Fixed */
-  --color-signal: #f5c761;
-  --color-live: #3eab5e;
+  --color-signal: var(--yellow-20);
+  --color-live: var(--green-50); /* green-40 in dark */
   --color-illustration-ink: #15161c;
   --color-contact-surface: #0f1a27;
+
+  /* ---------------------------------------------------------- Feedback */
+  --color-danger: var(--red-60);
+  --color-danger-line: var(--red-50);
+  --color-danger-soft: var(--red-10);
+  --color-success: var(--green-60);
+  --color-success-soft: var(--green-10);
+  --color-warning: var(--orange-60);
+  --color-warning-soft: var(--orange-10);
+  --color-info: var(--blue-60);
+  --color-info-soft: var(--blue-10);
 
   /* ---------------------------------------------------------- Brand (Base) */
   --brand-green-dark: #142329;
@@ -153,8 +170,21 @@ html.u-theme-dark {
   --color-ink: #eaeff3;
   --color-ink-soft: #a4b0ba;
   --color-line: #29313b;
-  --color-brand: #3ab7cd;
-  --color-brand-ink: #66cfe1;
+  --color-brand: var(--cyan-40);
+  --color-brand-ink: var(--cyan-30);
+  --color-live: var(--green-40);
+
+  /* The ramps stop at L 0.29, lighter than dark surfaces, so soft fills
+   * mix the 90 stop into the surface. */
+  --color-danger: var(--red-30);
+  --color-danger-line: var(--red-40);
+  --color-danger-soft: color-mix(in oklab, var(--red-90) 45%, var(--color-surface));
+  --color-success: var(--green-30);
+  --color-success-soft: color-mix(in oklab, var(--green-90) 45%, var(--color-surface));
+  --color-warning: var(--orange-30);
+  --color-warning-soft: color-mix(in oklab, var(--orange-90) 45%, var(--color-surface));
+  --color-info: var(--blue-30);
+  --color-info-soft: color-mix(in oklab, var(--blue-90) 45%, var(--color-surface));
 
   --shadow-soft: rgba(0, 0, 0, 0.35);
   --shadow-deep: rgba(0, 0, 0, 0.6);
@@ -168,9 +198,9 @@ html.u-theme-dark {
 /* ------------------------------------------------------- Primitives */
 /* From Webflow Site settings > Custom Code > head (the only site-wide custom
  * code). Eleven hues x nine stops; every hue shares the same OKLCH lightness
- * at each stop, so a stop number predicts contrast. Nothing in the current
- * design uses these names yet. The design system page (#primitives) shows
- * them as ramps and proposes which semantic tokens they could back. */
+ * at each stop, so a stop number predicts contrast. Components should use
+ * the semantic tokens above, not a stop directly. The design system page
+ * (#primitives) shows the ramps and the semantic mapping. */
 :root {
   --gray-10: #f3f3f2; --gray-20: #d6d6d6; --gray-30: #bbbbbb; --gray-40: #a0a0a0; --gray-50: #868686;
   --gray-60: #6d6d6d; --gray-70: #555555; --gray-80: #3e3f3e; --gray-90: #2b2b2b;

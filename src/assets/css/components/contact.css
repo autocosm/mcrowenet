@@ -95,7 +95,7 @@
 
 .contact-form_error {
   margin-top: var(--space-4);
-  background-color: var(--color-well);
+  background-color: var(--color-danger-soft);
   color: var(--color-ink);
   font-size: var(--step-small);
   line-height: var(--leading-small);
