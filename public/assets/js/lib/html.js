@@ -36,16 +36,20 @@ export function html(strings, ...values) {
   return new Markup(s);
 }
 
-/** Replace an element's contents. */
+// Markup, or an array of it. String(array) would join with commas, and a
+// stray "," text node becomes a grid item in grid containers.
+const toHTML = (markup) => (Array.isArray(markup) ? markup.join("") : String(markup));
+
+/** Replace an element's contents. Takes markup or an array of markup. */
 export function render(el, markup) {
-  el.innerHTML = String(markup);
+  el.innerHTML = toHTML(markup);
   return el;
 }
 
 /** Replace an element (a placeholder) with markup; returns the new elements. */
 export function swap(el, markup) {
   const t = document.createElement("template");
-  t.innerHTML = String(markup);
+  t.innerHTML = toHTML(markup);
   const nodes = [...t.content.children];
   el.replaceWith(t.content);
   return nodes;

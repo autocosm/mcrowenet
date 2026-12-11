@@ -135,8 +135,34 @@
   --dur-ambient: 1200ms;
   --broll-filter: none;
 
+  --dur-fast: 200ms;
+  --dur-base: 350ms;
+
   /* Default hue for accent colors; case study pages override it per project. */
   --hue: 230;
+
+  /* ---------------------------------------------------------- Short names
+   * The Webflow "System / Styles" embed aliased the prototype's short names
+   * (--ink, --paper…) to the Webflow variables, and the design system page
+   * documents tokens by those names. Same here: both spellings work. They
+   * sit on the same element as the Theme values, so they follow dark mode. */
+  --paper: var(--color-paper);
+  --paper-2: var(--color-paper-2);
+  --surface: var(--color-surface);
+  --surface-hi: var(--color-surface-hi);
+  --well: var(--color-well);
+  --ink: var(--color-ink);
+  --ink-soft: var(--color-ink-soft);
+  --line: var(--color-line);
+  --brand: var(--color-brand);
+  --brand-ink: var(--color-brand-ink);
+  --signal: var(--color-signal);
+  --live: var(--color-live);
+  --small: var(--step-small);
+  --tiny: var(--step-tiny);
+  --measure: var(--layout-measure);
+  --page: var(--layout-page);
+  --gutter: var(--layout-gutter);
 
   color-scheme: light;
 }

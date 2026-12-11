@@ -14,11 +14,13 @@
 @import url("layout.css");
 
 @import url("components/buttons.css");
+@import url("components/status-pill.css");
 @import url("components/nav.css");
 @import url("components/subnav.css");
 @import url("components/fact-list.css");
 @import url("components/case-card.css");
 @import url("components/case-card-insets.css");
+@import url("components/artifact-index.css");
 @import url("components/rich-text.css");
 @import url("components/contact.css");
 @import url("components/footer.css");

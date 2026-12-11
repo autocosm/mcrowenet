@@ -4,7 +4,7 @@
  * Breakpoints match Webflow: 991px (tablet), 767px (phone landscape), 479px (phone).
  */
 
-/* ---- Card art insets for the illustration library (from "System / Styles"). Markup not yet ported: see docs/migration-notes.md ---- */
+/* ---- Card art insets for the illustration library (from "System / Styles"). Markup: js/templates/case-inset.js ---- */
 
 .inset-system_board {
   width:23em;

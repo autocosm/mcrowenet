@@ -1,0 +1,4 @@
+/* Webflow /design-system page: page embed 3 (sticky header offsets).
+ * Raw copy for reference; the live port is css/pages/design-system.css
+ * and js/pages/design-system.js. */
+:root{--leading-caption:var(--_size---leading--caption)}.ds-page .ds-nav{top:68px;max-height:calc(100vh - 68px)}html:has(.ds-page){scroll-padding-top:92px}@media (max-width:991px){.ds-page .ds-nav{top:68px;max-height:none}html:has(.ds-page){scroll-padding-top:136px}}

@@ -26,7 +26,7 @@ nothing but a static host.
 ```
 public/                      the website: deploy this folder as-is
   index.html                 home page               /
-  design-system/index.html   design system           /design-system/   (stub)
+  design-system/index.html   design system           /design-system/
   404.html                   not found
   project/index.html         Projects template       /project/<slug>/
   work-sample/index.html     Work Samples template   /work-sample/<slug>/
@@ -46,7 +46,7 @@ public/                      the website: deploy this folder as-is
       lib/html.js            html`` templating with escaping
       lib/cms.js             loads /data/*.json, joins references, case meta
       lib/icons.js           inline SVG icons
-      templates/             case card, case switcher, persona card, subnav, not found
+      templates/             case card, case insets, case switcher, persona card, subnav, not found
       pages/                 one module per page: home, project, work-sample, design-system
       ui/                    behaviours: theme, contact, subnav, lens filter, case switcher, toast,
                              image viewer (zoom mode), rich text (before/after, tables, embeds)

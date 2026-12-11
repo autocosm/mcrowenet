@@ -27,14 +27,14 @@ export function caseCard(p, db, { kicker = "", wide = false, compact = false } =
         <div class="case-card_shade"></div>
         <div class="case-card_sheen"></div>
         <div class="case-card_scrim"></div>
-        <!-- TODO: inset illustration for the scene (Webflow #mc-inset-library). -->
+        <!-- No inset panel: insetFor(m.scene) in templates/case-inset.js has them if they return. -->
         <a class="case-card_art-link" href="${href}" tabindex="-1" aria-hidden="true"></a>
       </div>
       <div class="case-card_body">
         ${kicker && html`<div class="case-pager_kicker">${kicker}</div>`}
         <div class="case-card_meta">
           ${m.badge && html`<span class="badge is-draft">${m.badge}</span>`}
-          <span class="case-card_client"><span class="case-card_marker"></span><span>${m.client || p.eyebrow}</span></span>
+          <span class="case-card_client"><span class="case-card_marker"></span><span>${p.eyebrow || m.client}</span></span>
           ${m.years && html`<span aria-hidden="true">/</span><span>${m.years}</span>`}
         </div>
         <h3 class="case-card_title"><a class="case-card_title-link" href="${href}">${p.headline || p.title}</a></h3>

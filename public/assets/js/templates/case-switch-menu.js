@@ -1,4 +1,5 @@
 // Case study switcher menu. Toggled by ui/case-switch.js.
+// Each entry: Eyebrow (client name) over the h1 Headline, as bound in Webflow.
 import { html } from "../lib/html.js";
 import { caseMeta } from "../lib/cms.js";
 import { projectUrl } from "./case-card.js";
@@ -15,7 +16,7 @@ export function caseSwitchMenu({ id, current, cases, db }) {
             .join(" ");
           return html`
             <a class="case-switch_link" href="${projectUrl(p.slug)}"${p.slug === current && html` aria-current="page"`} style="${style}">
-              <div class="case-switch_name">${p.title}</div>
+              <div class="case-switch_name">${p.eyebrow || p.title}</div>
               <div class="case-switch_title">${p.headline}</div>
             </a>`;
         })}
