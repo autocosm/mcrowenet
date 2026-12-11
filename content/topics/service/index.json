@@ -1,0 +1,16 @@
+{
+  "name": "Service",
+  "fullName": "Service Design & Customer Experience",
+  "sort": 14,
+  "statement": "Products fail at the seams, not the screens",
+  "lede": "lede.md",
+  "icons": {
+    "default": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a6ccad439defeba29a408b8_icon_service--black.svg"
+    },
+    "faded": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a6ccad7bedb1820d6607218_icon_service--black30a.svg"
+    }
+  },
+  "webflowId": "6a6ccb015196b4c5908a6190"
+}

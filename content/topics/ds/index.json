@@ -1,0 +1,16 @@
+{
+  "name": "Design System",
+  "fullName": "Design Systems",
+  "sort": 13,
+  "statement": "A design system is a promise the product keeps to itself",
+  "lede": "lede.md",
+  "icons": {
+    "default": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a6cc2960ba848bfbc6624c5_icon_ds--black.svg"
+    },
+    "faded": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a6cc29f0ba848bfbc6629da_icon_ds--black30a.svg"
+    }
+  },
+  "webflowId": "6a6cbd9dc0bc8b93168866dc"
+}

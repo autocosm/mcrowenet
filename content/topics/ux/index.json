@@ -1,0 +1,19 @@
+{
+  "name": "UX",
+  "fullName": "User experience",
+  "sort": 11,
+  "statement": "Users don't fail at interfaces; interfaces fail at users",
+  "lede": "lede.md",
+  "icons": {
+    "default": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/602b849192c0c65a19e9ec38_icon_ux--black.svg"
+    },
+    "faded": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/602dd8b3e0257e8d26b9db55_icon_ux--black30a.svg"
+    },
+    "large": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/607942fe168bcb8e7bc5fc22_huge_ux.svg"
+    }
+  },
+  "webflowId": "60585169590b8c0e5e89a3a9"
+}

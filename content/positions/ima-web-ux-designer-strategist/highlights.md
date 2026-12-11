@@ -1,0 +1,5 @@
+- Redesigned the multi-location website and enrollment experience, connecting discovery, scheduling, lead nurturing, and staff follow-up into a cohesive service journey.
+- Improved lead progression, doubling qualified prospects reaching introductory appointments across comparable eight-week periods.
+- Built reusable Webflow CMS templates and brand patterns, enabling expansion from two to three locations without structural rework.
+- Automated recurring social content production, reducing production time by 60%.
+- Optimized technical SEO and monitored lead behavior, contributing to a 30% increase in organic visibility.

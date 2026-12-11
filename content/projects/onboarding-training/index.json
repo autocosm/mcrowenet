@@ -1,0 +1,104 @@
+{
+  "title": "GO!Pak client onboarding",
+  "sort": 6,
+  "status": "ready",
+  "eyebrow": "NueMD",
+  "headline": "Redesign medical SaaS onboarding and training for self-service",
+  "tldr": "I redesigned a month-long onboarding process for medical practices across five departments and cut it to two weeks. Then I led its move from mailed welcome packets and scheduled calls to reusable videos and online courses.",
+  "differentiator": "I was hired to write better manuals. I ended up treating onboarding as the product's first user experience: I audited every asset, cut the duplicate work between departments, and built one content source that updated every guide, video, and course at once.",
+  "color": "144-green",
+  "positions": [
+    "nuemd-technical-writing-manager"
+  ],
+  "topics": [
+    "av",
+    "writing",
+    "process",
+    "service",
+    "product",
+    "ux",
+    "gfx"
+  ],
+  "card": {
+    "role": "Technical writing manager. I led a cross-department program and a team of writers and video producers.",
+    "result": "Onboarding went from about four weeks to two. Support access now unlocks automatically when training is done.",
+    "readTime": "Case study in progress"
+  },
+  "images": {
+    "thumbnail": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b09dd8af1d72060fa95e227_6b00c9008bca8152688a6df0_cel_onboarding-ux.webp",
+      "alt": "Black-and-white illustration of two women at an office computer, one leaning in to help the other."
+    },
+    "hero": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a6cef9b1baf55e68b898928_cs_gopak-cx--00_splash.png"
+    },
+    "screens": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a6d778ed6c1be489ffe571a_nuemd-cx_screens.png"
+    }
+  },
+  "carousel": [
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc173103ae4607c92af_6b175b6c751d29abe779956d_hero-carousel_nuemd-1-mobile.webp",
+      "alt": "GO!Pak learning center on a phone: Your practice is live in about two weeks, with the next chapter and a Continue button.",
+      "caption": "Mobile home: one next step and a two-week finish line",
+      "orientation": "mobile"
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc173103ae4607c92b2_6b175b6cc935ee4a1e2d99b6_hero-carousel_nuemd-2-desktop.webp",
+      "alt": "GO!Pak Welcome and practice profile: practice name, tax ID, address, NPI and phone already on file, plus service toggles.",
+      "caption": "Practice details arrive prefilled from the sales agreement",
+      "orientation": "desktop"
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc173103ae4607c92b5_6b175b6d37e8d73ab7644755_hero-carousel_nuemd-3-desktop.webp",
+      "alt": "GO!Pak dashboard with enrollment, training and support status, a day-by-day two-week runway, and the chapters in this practice's pack.",
+      "caption": "Dashboard: enrollment, training and the two-week runway",
+      "orientation": "desktop"
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "50%",
+      "label": "faster client onboarding",
+      "method": "Typical client, enrollment date to training completion, before and after the intake redesign and GO!Pak: about four weeks down to two."
+    },
+    {
+      "value": "5",
+      "label": "departments aligned around one service",
+      "method": "Fields each department needed, collected once instead of on separate fax-back forms."
+    }
+  ],
+  "sections": {
+    "overview": "overview.md",
+    "problem": "problem.md",
+    "insight": "insight.md",
+    "decision": "decision.md",
+    "delivery": "delivery.md",
+    "validation": "validation.md",
+    "impact": "impact.md",
+    "reflection": "reflection.md"
+  },
+  "gallery": [
+    {
+      "eyebrow": "Process & Service Design",
+      "title": "I mapped every step a new client took and cut the duplicates",
+      "content": "gallery-1.md"
+    },
+    {
+      "eyebrow": "Welcome Packet",
+      "title": "I combined every startup document into one welcome kit",
+      "content": "gallery-2.md"
+    },
+    {
+      "eyebrow": "Onboarding Videos",
+      "title": "I turned printed instructions into short, reusable videos",
+      "content": "gallery-3.md"
+    },
+    {
+      "eyebrow": "Instructional Design",
+      "title": "I let clients test out of training calls they didn't need",
+      "content": "gallery-4.md"
+    }
+  ],
+  "webflowId": "611c16652145694c9ad4e461"
+}

@@ -1,0 +1,4 @@
+- Designed and published multi-location website in Webflow
+- Implemented SEO strategy and technical optimization to improve search visibility
+- Developed social media marketing campaign and lead nurturing strategy for 8-week cycles
+- Created automation workflows for acquisition, conversion, and social media content

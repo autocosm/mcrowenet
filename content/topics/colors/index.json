@@ -1,0 +1,19 @@
+{
+  "name": "Color",
+  "fullName": "Color science",
+  "sort": 5,
+  "statement": "An objective measure of subjective beauty",
+  "lede": "lede.md",
+  "icons": {
+    "default": {
+      "src": "https://uploads-ssl.webflow.com/5f7adb39bb40d193cbd0226f/602dd6c8a7c94817f071dbc3_icon_color--black.svg"
+    },
+    "faded": {
+      "src": "https://uploads-ssl.webflow.com/5f7adb39bb40d193cbd0226f/602dd8932eb0a4491e434edf_icon_color--black30a.svg"
+    },
+    "large": {
+      "src": "https://uploads-ssl.webflow.com/5f7adb39bb40d193cbd0226f/607942d0fa1bcabdd3de1f45_huge_color.svg"
+    }
+  },
+  "webflowId": "60585169590b8c5c3c89a3ae"
+}

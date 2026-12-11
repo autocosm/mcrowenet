@@ -1,0 +1,103 @@
+{
+  "title": "iRCoder design system",
+  "sort": 1,
+  "status": "ready",
+  "eyebrow": "iRCoder",
+  "headline": "Build and ship a design system for legacy B2B SaaS",
+  "tldr": "I designed, coded, and documented the first design system in this medical SaaS product's 15-year history. Shared tokens, components, and layouts replaced one-off UI decisions, and I shipped them as production code.",
+  "differentiator": "I designed the system, wrote its production front-end code, and drove adoption the way a product owner would.",
+  "color": "213-azure",
+  "positions": [
+    "mami-design-director"
+  ],
+  "topics": [
+    "ux",
+    "process",
+    "ds",
+    "ui",
+    "product",
+    "colors"
+  ],
+  "card": {
+    "role": "First designer at the company. I led the audit, system architecture, Figma components, and wrote the production CSS.",
+    "result": "Comparable UI work went from 12 months to 3. Identified UI debt fell 40% in a year.",
+    "readTime": "8 min read"
+  },
+  "images": {
+    "thumbnail": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b09dbfa7c35ae7333ef40e5_6b00c892d7c401453301b85b_cel_irc-ui.webp",
+      "alt": "Illustration of a surgical team in scrubs, overlaid with a dark UI card showing type tokens and Save coding, Preview and Disabled buttons."
+    },
+    "hero": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a66af0476451e4c3524be5c_cs_irc-ui--00_splash.png"
+    },
+    "screens": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a67dceb73c03f8bd4cfff77_irc-ui_screens.png"
+    }
+  },
+  "carousel": [
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc273103ae4607c92c2_6b175b6cc4f49aa095b94b96_hero-carousel_ircoder-1-mobile.webp",
+      "alt": "iRCoder design system on a phone: the Contrast section listing approved text pairings with ratios and AA passes.",
+      "caption": "Contrast ratios computed live from the tokens",
+      "orientation": "mobile"
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc273103ae4607c92cb_6b175b6c37e8d73ab76446ec_hero-carousel_ircoder-2-desktop.webp",
+      "alt": "iRCoder Design System overview: a navy hero, three principles, and a sidebar of foundations, atoms, molecules and organisms.",
+      "caption": "The iRCoder design system documentation site",
+      "orientation": "desktop"
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc273103ae4607c92c8_6b175b6c70d7c145ffec1490_hero-carousel_ircoder-3-desktop.webp",
+      "alt": "iRCoder Buttons documentation: Proceed, Save, Back, Start coding, Cancel and Void case variants with their classes and usage.",
+      "caption": "Buttons: one flavor-and-rank system for every action",
+      "orientation": "desktop"
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "75%",
+      "label": "shorter UI ticket cycle time",
+      "method": "Median time for a UI Jira ticket to move from In Progress to Done, comparing the year full-stack developers handled UI work to the year I handled it."
+    },
+    {
+      "value": "40%",
+      "label": "reduction in UI debt",
+      "method": "Redundant component variants and one-off CSS overrides removed, counted by source-code diff over 12 months. Hard-coded color references alone fell from about 390 to 7."
+    }
+  ],
+  "sections": {
+    "overview": "overview.md",
+    "problem": "problem.md",
+    "insight": "insight.md",
+    "decision": "decision.md",
+    "delivery": "delivery.md",
+    "validation": "validation.md",
+    "impact": "impact.md",
+    "reflection": "reflection.md"
+  },
+  "gallery": [
+    {
+      "eyebrow": "Brand",
+      "title": "I replaced scattered values and wording with shared tokens and rules",
+      "content": "gallery-1.md"
+    },
+    {
+      "eyebrow": "Elements & Components",
+      "title": "I made semantic purpose, hierarchy, and state reusable",
+      "content": "gallery-2.md"
+    },
+    {
+      "eyebrow": "Layouts",
+      "title": "I gave dense screens a repeatable layout",
+      "content": "gallery-3.md"
+    },
+    {
+      "eyebrow": "Front-End Code",
+      "title": "I rebuilt the CSS and markup under the interface",
+      "content": "gallery-4.md"
+    }
+  ],
+  "webflowId": "60585169590b8ccfb389a3d0"
+}

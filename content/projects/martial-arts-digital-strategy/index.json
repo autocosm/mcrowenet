@@ -1,0 +1,104 @@
+{
+  "title": "IMA digital strategy",
+  "sort": 3,
+  "status": "ready",
+  "eyebrow": "Inspiration Martial Arts",
+  "headline": "Redesign a school's enrollment journey, from first search to first class",
+  "tldr": "I connected a martial arts school's website, search, scheduling, follow-up, and front-desk routines into one enrollment journey. Families found it easier to trust, and a small staff found it easier to run.",
+  "differentiator": "I designed the website, the automation, and the front-desk routine as one service. Most of the work happened where a family passed from one channel or person to the next.",
+  "color": "28-scarlet",
+  "positions": [
+    "ima-web-ux-designer-strategist"
+  ],
+  "topics": [
+    "process",
+    "seo",
+    "service",
+    "dev",
+    "ux",
+    "ai",
+    "ui"
+  ],
+  "card": {
+    "role": "UX strategist and builder, embedded with staff",
+    "result": "Twice as many qualified prospects reached an intro class, with no added ad spend.",
+    "readTime": "7 min read"
+  },
+  "images": {
+    "thumbnail": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b09db90b6b1af315099e58d_6b00c8aad7c401453301bdd7_cel_ima-digital.webp",
+      "alt": "Illustration of martial arts students lined up in uniform, overlaid with a card showing the enrollment journey from search to first class."
+    },
+    "hero": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a66af18794e48c4cdb8abc3_cs_ima-digital--00_splash.png"
+    },
+    "screens": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a67dcff6cddf8d9594c44f8_ima-digital_screens.png"
+    }
+  },
+  "carousel": [
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c9275_6b175b6b73853dd90b244357_hero-carousel_ima-1-mobile.webp",
+      "alt": "Inspiration Martial Arts email on a phone announcing the spring session, with key dates for orientation and first class.",
+      "caption": "Spring session email: the dates and the next step",
+      "orientation": "mobile"
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c927b_6b175b6c751d29abe7799505_hero-carousel_ima-2-desktop.webp",
+      "alt": "Inspiration Martial Arts website hero: a family in uniforms beside a trial signup form offering two weeks for $20.",
+      "caption": "Website hero with the two-week, $20 trial offer",
+      "orientation": "desktop"
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c927e_6b175b6c73853dd90b24437c_hero-carousel_ima-3-mobile.webp",
+      "alt": "Facebook post on a phone congratulating students on new belts, with a photo of the winter session class.",
+      "caption": "Belt-test post from the monthly content cycle",
+      "orientation": "mobile"
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "2x",
+      "label": "qualified leads reaching intro class",
+      "method": "New inquiries reaching the Intro stage in the CRM, comparing the 8 weeks before launch to the 8 weeks after, adjusted for seasonality against the prior-year trend."
+    },
+    {
+      "value": "30%",
+      "label": "lift in organic visibility",
+      "method": "Google Search Console total impressions for non-branded queries to the primary site, comparing a 90-day pre-launch baseline to 90 days post-indexing."
+    }
+  ],
+  "sections": {
+    "overview": "overview.md",
+    "problem": "problem.md",
+    "insight": "insight.md",
+    "decision": "decision.md",
+    "delivery": "delivery.md",
+    "validation": "validation.md",
+    "impact": "impact.md",
+    "reflection": "reflection.md"
+  },
+  "gallery": [
+    {
+      "eyebrow": "Website",
+      "title": "I rebuilt the website to send each family to the right class",
+      "content": "gallery-1.md"
+    },
+    {
+      "eyebrow": "Process Automation",
+      "title": "I mapped eight weeks of follow-up for every kind of lead",
+      "content": "gallery-2.md"
+    },
+    {
+      "eyebrow": "Branding",
+      "title": "I put real students at the center of the brand",
+      "content": "gallery-3.md"
+    },
+    {
+      "eyebrow": "Social Media",
+      "title": "I turned social posts into proof of the school's culture",
+      "content": "gallery-4.md"
+    }
+  ],
+  "webflowId": "687fff79a20a2006838eded2"
+}

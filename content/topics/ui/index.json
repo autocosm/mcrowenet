@@ -1,0 +1,19 @@
+{
+  "name": "UI",
+  "fullName": "User interface design",
+  "sort": 7,
+  "statement": "Users perceive attractive products as more usable",
+  "lede": "lede.md",
+  "icons": {
+    "default": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/602dd66caf8f40dcd5994eb0_icon_ui--black.svg"
+    },
+    "faded": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/602dd8aa5d0384b824176290_icon_ui--black30a.svg"
+    },
+    "large": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/607942f3a54520e1fb3ca0f6_huge_ui.svg"
+    }
+  },
+  "webflowId": "60585169590b8c7c6b89a3aa"
+}

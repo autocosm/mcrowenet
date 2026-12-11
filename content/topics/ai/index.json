@@ -1,0 +1,16 @@
+{
+  "name": "AI",
+  "fullName": "Artificial Intelligence & Automation",
+  "sort": 12,
+  "statement": "Automate the routine so humans can do the remarkable",
+  "lede": "lede.md",
+  "icons": {
+    "default": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a6cc2f6263c639f447efb3a_icon_ai--black.svg"
+    },
+    "faded": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a6cc2ffbe2ac4227b6027e6_icon_ai--black30a.svg"
+    }
+  },
+  "webflowId": "6a6a54b463b4cf4e0e478911"
+}

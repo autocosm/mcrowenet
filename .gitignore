@@ -1,3 +1,6 @@
+# Build output (npm run build)
+dist/
+
 node_modules/
 
 # Raw Webflow CMS exports: keep out of git (some collections hold private contact details).

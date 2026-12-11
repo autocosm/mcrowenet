@@ -1,0 +1,19 @@
+{
+  "name": "Product",
+  "fullName": "Product management",
+  "sort": 8,
+  "statement": "Design is a business decision made visible",
+  "lede": "lede.md",
+  "icons": {
+    "default": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/602e32b522ae6febdd290ce4_icon_prod--black.svg"
+    },
+    "faded": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/602e32e63047aa5389b2cc01_icon_prod--black30a.svg"
+    },
+    "large": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/607942dd748b85906872b74a_huge_prod.svg"
+    }
+  },
+  "webflowId": "60585169590b8c866d89a3ad"
+}

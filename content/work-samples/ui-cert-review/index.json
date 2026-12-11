@@ -1,0 +1,18 @@
+{
+  "title": "Mobile UI design review",
+  "hidden": false,
+  "category": "ui-improvements",
+  "positions": [
+    "career-foundry-ui-design"
+  ],
+  "topics": [
+    "colors",
+    "gfx",
+    "ui",
+    "product"
+  ],
+  "summary": "In my UI intro course, we designed a mobile travel app in Sketch and set up interactive prototypes to review in Invision. For the final preparation before submitting the 4-week assignment for review, we reviewed any design choices we may have made differently. For me, the most significant issue to address was the use of white against yellow, a textbook case of bad contrast.",
+  "embedUrl": "https://drive.google.com/file/d/1q5Z5PxqN27IqwMxacivqxtza8akpRPot/preview",
+  "embed": "embed.md",
+  "webflowId": "60585169590b8cf52d89a3d8"
+}

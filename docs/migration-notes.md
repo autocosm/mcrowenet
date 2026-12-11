@@ -12,39 +12,44 @@ Webflow project through its API (site `5e9695a1cd7c08156b4c26a7`).
 
 | Webflow | Here | Status |
 | --- | --- | --- |
-| `/` Home | `public/index.html` | Markup and copy ported |
-| `/project/<slug>` Projects template | `public/project/index.html` + `js/pages/project.js` | Ported |
-| `/work-sample/<slug>` Work Samples template | `public/work-sample/index.html` + `js/pages/work-sample.js` | Bones only |
-| `/design-system` | `public/design-system/index.html` + `js/pages/design-system.js` | Ported (see below) |
-| `/404` | `public/404.html` | Placeholder wording |
+| `/` Home | `src/pages/index.html` | Markup and copy ported |
+| `/project/<slug>` Projects template | `src/templates/collections/project.mjs` | Ported |
+| `/work-sample/<slug>` Work Samples template | `src/templates/collections/work-sample.mjs` | Bones only |
+| `/design-system` | `src/pages/design-system/index.html` + `js/pages/design-system.js` | Ported (see below) |
+| `/404` | `src/pages/404.html` | Placeholder wording |
 | `/401` password page, `/search` | — | Dropped (not needed on a static host) |
 | `/template` (draft) | — | Dropped |
 | Unpublished templates (Personas, Topics, Positions/experience, Workplaces, References, Posts/blog…) | — | Data only, no pages |
 
-URLs now end in a slash (`/project/saas-design-system/`). The rewrite rules
-in `public/_redirects` match both forms. See the README for how collection
-URLs work on hosts without rewrites.
+URLs now end in a slash (`/project/saas-design-system/`). Every case study
+and work sample is its own HTML file (`dist/project/<slug>/index.html`), so
+any static host serves it with no rewrite rules, and redirects the Webflow
+form without the slash.
 
 ## To do before launch
 
 1. **Images.** Everything except the avatar still loads from Webflow's CDN.
    Write a script that downloads every `cdn.prod.website-files.com` /
-   `uploads-ssl.webflow.com` URL in `public/data/*.json` (including
-   `ogImage` in `site.json`) into `public/assets/img/`, and rewrites the
-   references.
-2. **Fonts.** Add licensed TT Norms Pro `.woff2` files (see
-   `public/assets/fonts/README.md`).
+   `uploads-ssl.webflow.com` URL in `content/` (the `.json` and `.md` files,
+   including `ogImage` in `site.json`) into `src/assets/img/`, and rewrites
+   the references.
+2. **Fonts.** The site uses Plus Jakarta Sans from Google Fonts as a stand-in.
+   To switch to the licensed TT Norms Pro `.woff2` files, follow
+   `src/assets/fonts/README.md`. The repository is public, so files committed
+   here can be downloaded by anyone: check the license allows that, or keep
+   the fonts out of git and add them in the deploy workflow from a secret.
 3. **Contact form.** Pick a backend (Formspree, Netlify Forms, a Cloudflare
-   Worker…) and set `contactFormAction` in `public/data/site.json`. Until then the
+   Worker…) and set `contactFormAction` in `content/site.json`. Until then the
    form shows its error message on submit.
-4. **Resume.** Set `resumeUrl` in `public/data/site.json`; the "View resume"
-   buttons stay hidden until it's set.
+4. **Resume.** Set `resumeUrl` in `content/site.json`; the "View resume"
+   buttons are left out of the pages until it's set.
 5. **Illustration library.** Cards and case heroes on Webflow layered an
    inset illustration per scene (`cathlab`, `nightroad`, `dojang`, `hospital`,
    `cabin`, `faxdesk`) from `#mc-inset-library`. CSS and markup are ported
-   (`components/case-card-insets.css`, `js/templates/case-inset.js`), but the
-   live Webflow cards and heroes no longer show insets, so nothing renders
-   them. Call `insetFor(scene)` inside `.case-card_art` to bring them back.
+   (`components/case-card-insets.css`, `src/templates/partials/case-inset.mjs`),
+   but the live Webflow cards and heroes no longer show insets, so nothing
+   renders them. Call `insetFor(scene)` inside `.case-card_art` in
+   `src/templates/partials/case-card.mjs` to bring them back.
    The b-roll SVG scenes were not ported: the Thumbnail Pic images replaced them.
 6. **JavaScript to port.** Done. The last piece, the case hero carousel
    (`case-template-e7.js`), is `js/ui/hero-carousel.js`.
@@ -52,17 +57,10 @@ URLs work on hosts without rewrites.
 8. **Design system page.** Ported. The Webflow handoff sections (variables,
    class map, CMS, custom code) are kept as written; they describe the
    Webflow build, so edit or drop them once Webflow is retired.
-9. **CSS loading.** `main.css` uses `@import`, which the browser fetches as
-   a chain. If it's slow in testing, switch to `<link>` tags per page (no
-   build step needed).
-10. **Hosting.** Choose a static host and publish the `public/` folder.
-    Netlify or Cloudflare Pages read `public/_redirects` for the collection
-    URLs; on other hosts, add the same two rewrites.
-11. **Link previews for case studies.** Pages render in the browser, so
-    crawlers that don't run JavaScript see the template's generic `<title>`
-    and Open Graph tags. If that matters, either add a short static HTML
-    file per case study holding just its `<head>` tags, or use the host's
-    edge functions to inject them.
+9. **Custom domain.** The site deploys to GitHub Pages
+   (`.github/workflows/deploy.yml`). To move mcrowe.net off Webflow, add the
+   domain in Settings > Pages; the workflow then builds without the
+   `/mcrowenet` prefix. Any other static host works too: publish `dist/`.
 
 ## Webflow custom code
 
@@ -90,8 +88,9 @@ alongside it:
   (`case-template-e3.js` → `js/ui/rich-text.js`)
 
 The page head's CMS color bindings (`--rte-glow-bright`,
-`--rte-glow-ambient`) are set by `js/pages/project.js` from the project's
-color tokens (`laser-shaft`, `laser-glow`).
+`--rte-glow-ambient`) are set on `<html>` at build time by
+`src/templates/collections/project.mjs`, from the project's color tokens
+(`laser-shaft`, `laser-glow`).
 
 **Not ported: the chapter dot rail.** The footer script builds a floating
 rail of chapter dots, but it looks for `#section1`–`#section8`. The live
@@ -102,9 +101,13 @@ half of the footer script and its CSS with the current chapter IDs.
 
 ## Already ported
 
-- No build step: the Eleventy templates became HTML pages plus small ES
-  module renderers (`public/assets/js/`), and the Markdown content files
-  became `public/data/*.json`.
+- Static pages from a dependency-free build: `tools/build.mjs` turns
+  `content/` (JSON plus Markdown) and `src/` (HTML pages and template
+  literals) into complete HTML in `dist/`. Earlier versions used Eleventy,
+  then rendered pages in the browser from JSON; this replaces both. Each
+  case study now has its own `<title>`, description and canonical URL in its
+  HTML, so link previews and crawlers see them without running JavaScript.
+- CSS ships as one file: the build inlines `main.css`'s `@import`s.
 - All CSS: Webflow class styles plus custom-code CSS, with Webflow variables
   renamed to `tokens.css` names (`--color-ink`, `--space-5`, `--radius-md`…).
   Breakpoints stay at 991 / 767 / 479px.
@@ -128,7 +131,7 @@ component classes.
 
 | Webflow | Here |
 | --- | --- |
-| Page structure (`ds-shell`, `ds-nav`, sections) and section embeds | `public/design-system/index.html` |
+| Page structure (`ds-shell`, `ds-nav`, sections) and section embeds | `src/pages/design-system/index.html` |
 | Style embeds 1–3 and the closing embed's CSS | `css/pages/design-system.css`, scoped under `.ds-page`. Originals: `reference/webflow/design-system-*.css` |
 | Closing embed script (copy chips, scrollspy, stacked tables, demos, hue demo) | `js/pages/design-system.js`. Original: `reference/webflow/design-system-footer.js` |
 | Short token names the embeds use (`--ink`, `--small`, `--dur-fast`…) | Aliases in `css/tokens.css` |
@@ -137,6 +140,6 @@ Components the page documents that weren't in the repo yet, now added:
 status pill (`components/status-pill.css`), artifact index
 (`components/artifact-index.css`), `case-hero_read` and `case-hero_note`
 (`pages/case-hero.css`), `avatar_img` (`pages/home.css`) and the inset
-templates (`js/templates/case-inset.js`). Specimen images still load from
+templates (`src/templates/partials/case-inset.mjs`). Specimen images still load from
 Webflow's CDN (to-do 1).
 
