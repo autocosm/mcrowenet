@@ -1,0 +1,104 @@
+{
+  "title": "ATRC website",
+  "sort": 5,
+  "status": "ready",
+  "eyebrow": "Above The Rest Cabins",
+  "headline": "Rebuild a vacation-rental booking experience within a locked platform",
+  "tldr": "I redesigned a cabin-rental website and booking journey inside LiveRez templates I couldn't restructure. Using custom CSS, rewritten content, and clear editing rules, I launched it in four months, and the owners ran it for five years.",
+  "differentiator": "I made a locked booking platform look and work like a custom site using only CSS, content structure, and firm review rules with a hands-on client.",
+  "color": "84-amber",
+  "positions": [
+    "atrcabins-web-designer"
+  ],
+  "topics": [
+    "ux",
+    "ui",
+    "dev",
+    "colors",
+    "seo",
+    "cms",
+    "ds"
+  ],
+  "card": {
+    "role": "Solo UX and UI designer",
+    "result": "Half the steps to book. Launched in four months and still running five years later.",
+    "readTime": "6 min read"
+  },
+  "images": {
+    "thumbnail": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b09dd410cab6903af5a384c_6b00c91adefaef7def27daea_cel_atrc-web.webp",
+      "alt": "Black-and-white illustration of a cabin's screened porch with rocking chairs, looking out over mountain ridges."
+    },
+    "hero": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a66af3268d93d23da1f7a4d_cs_atrc-web--00_splash.png"
+    },
+    "screens": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a67dd1e5a5f79115eeef6bd_atrc-web_screens.png"
+    }
+  },
+  "carousel": [
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc073103ae4607c9298_6b175b6b101a0c2c4ce1b156_hero-carousel_atrc-1-mobile.webp",
+      "alt": "Above The Rest Cabins on a phone: search for dates, guests and bedrooms, quick filters, and a bottom tab bar.",
+      "caption": "Mobile search with a tab bar in thumb reach",
+      "orientation": "mobile"
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc073103ae4607c929e_6b175b6b771a07d0c8fc8557_hero-carousel_atrc-2-desktop.webp",
+      "alt": "Above The Rest Cabins desktop home: a mountain-view deck photo with a cabin search bar and quick filter chips.",
+      "caption": "Desktop search: dates, guests and bedrooms up front",
+      "orientation": "desktop"
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc073103ae4607c92a1_6b175b6b9edd646f94762982_hero-carousel_atrc-3-desktop.webp",
+      "alt": "Above The Rest design system page for the Booking organism: a price breakdown with every fee and tax, and an order summary.",
+      "caption": "Design system: the booking panel shows every fee",
+      "orientation": "desktop"
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "5",
+      "label": "years in production",
+      "method": "The design launched on LiveRez in 2021 and stayed live through 2026, with the owners editing content themselves under the formatting rules."
+    },
+    {
+      "value": "50%",
+      "label": "fewer steps on common paths",
+      "method": "Screens and taps needed to find, compare, and price a cabin on the old site and in the new design, counted across the three UX task flows."
+    }
+  ],
+  "sections": {
+    "overview": "overview.md",
+    "problem": "problem.md",
+    "insight": "insight.md",
+    "decision": "decision.md",
+    "delivery": "delivery.md",
+    "validation": "validation.md",
+    "impact": "impact.md",
+    "reflection": "reflection.md"
+  },
+  "gallery": [
+    {
+      "eyebrow": "Visual Brand",
+      "title": "I turned a new identity into a flexible visual system",
+      "content": "gallery-1.md"
+    },
+    {
+      "eyebrow": "Voice & Tone",
+      "title": "I changed the voice from expert to helpful host",
+      "content": "gallery-2.md"
+    },
+    {
+      "eyebrow": "User Experience",
+      "title": "I rebuilt search, comparison, and booking around how guests choose",
+      "content": "gallery-3.md"
+    },
+    {
+      "eyebrow": "User Interface",
+      "title": "I made stock vendor themes look custom with CSS",
+      "content": "gallery-4.md"
+    }
+  ],
+  "webflowId": "611c81661c6a7bb94529a8ea"
+}

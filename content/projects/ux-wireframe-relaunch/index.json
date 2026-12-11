@@ -1,0 +1,104 @@
+{
+  "title": "MAMI website relaunch",
+  "sort": 4,
+  "status": "ready",
+  "eyebrow": "Medical Asset Management",
+  "headline": "Modernize and bring a healthcare SaaS web platform in-house",
+  "tldr": "Across two tenures, I led three generations of the company website, from vendor-managed WordPress to Webflow to a platform the company ran itself. Each rebuild fixed a problem the last one couldn't reach.",
+  "differentiator": "Over six years I went from directing WordPress vendors, to managing an in-house build, to committing my own front-end code. The same person owned the content, the product decisions, and the code.",
+  "color": "283-violet",
+  "positions": [
+    "mami-design-director"
+  ],
+  "topics": [
+    "ux",
+    "dev",
+    "ui",
+    "cms",
+    "ds",
+    "writing",
+    "gfx"
+  ],
+  "card": {
+    "role": "Content lead who grew into platform owner and front-end builder",
+    "result": "Search position improved threefold. Operating costs fell 35%.",
+    "readTime": "7 min read"
+  },
+  "images": {
+    "thumbnail": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b09dcdeb56172a25bbffd28_6b00c8c9802fb4b7d0fb4de4_cel_mami-web.webp",
+      "alt": "Black-and-white illustration of clinicians in a cardiac catheterization lab, working at monitors and imaging equipment."
+    },
+    "hero": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a66af25f6f7472625db208e_cs_mami-web--00_splash.png"
+    },
+    "screens": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a67dd0e97583cc2a9dc2e80_mami-web_screens.png"
+    }
+  },
+  "carousel": [
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c9284_6b175b6cbf464b2730569f6e_hero-carousel_mami-1-mobile.webp",
+      "alt": "Medical Asset Management home page on a phone: headline, consultation button and an I'm looking for list of products and services.",
+      "caption": "Mobile home: \"I'm looking for…\" routes each visitor",
+      "orientation": "mobile"
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc073103ae4607c929b_6b175b6c278e73a53b84418a_hero-carousel_mami-2-desktop.webp",
+      "alt": "Medical Asset Management desktop home: Get paid right. The first time. headline over a cath lab photo, with five audience shortcuts below.",
+      "caption": "Desktop home: one promise and one clear next step",
+      "orientation": "desktop"
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bc073103ae4607c9291_6b175b6c278e73a53b8441a6_hero-carousel_mami-3-desktop.webp",
+      "alt": "Prototype navigator showing the planned information architecture: Home, Software, Services, About, Academy, Cart, Policies and System pages.",
+      "caption": "The planned site map, grouped by what visitors need",
+      "orientation": "desktop"
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "30 → 10",
+      "label": "average search position on tracked keywords",
+      "method": "Average position across a defined keyword set in Google Search Console, comparing a 90-day pre-launch baseline to a 90-day post-launch window."
+    },
+    {
+      "value": "35%",
+      "label": "lower hosting and maintenance cost",
+      "method": "Combined monthly hosting, CMS and plugin subscriptions, and external vendor hours for routine updates, comparing average cost before the rebuild to after."
+    }
+  ],
+  "sections": {
+    "overview": "overview.md",
+    "problem": "problem.md",
+    "insight": "insight.md",
+    "decision": "decision.md",
+    "delivery": "delivery.md",
+    "validation": "validation.md",
+    "impact": "impact.md",
+    "reflection": "reflection.md"
+  },
+  "gallery": [
+    {
+      "eyebrow": "WordPress (2017)",
+      "title": "I rewrote the content before the vendor themed it",
+      "content": "gallery-1.md"
+    },
+    {
+      "eyebrow": "Webflow (2019)",
+      "title": "I rebuilt the site in a week after a security failure",
+      "content": "gallery-2.md"
+    },
+    {
+      "eyebrow": "In-House (2021)",
+      "title": "I brought platform architecture and implementation in-house",
+      "content": "gallery-3.md"
+    },
+    {
+      "eyebrow": "Academy & eCommerce",
+      "title": "I moved training online and prototyped a store",
+      "content": "gallery-4.md"
+    }
+  ],
+  "webflowId": "611d8b2e70d32feb8a619103"
+}

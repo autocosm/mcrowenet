@@ -1,0 +1,18 @@
+{
+  "name": "MAMI-Design Director",
+  "jobTitle": "Product Designer / UI Developer",
+  "dek": "I led the only dedicated UI/UX design effort for an enterprise .NET medical SaaS product in 15 years",
+  "workplace": "mami",
+  "type": "employer",
+  "current": true,
+  "start": "2021-10-01T00:00:00.000Z",
+  "end": "2024-02-01T00:00:00.000Z",
+  "withinOneYear": false,
+  "hideWorkLinks": false,
+  "projects": [
+    "saas-design-system",
+    "ux-wireframe-relaunch"
+  ],
+  "highlights": "highlights.md",
+  "webflowId": "655a7b93d628c3fb64f56c0e"
+}

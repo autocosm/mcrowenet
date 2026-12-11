@@ -1,0 +1,17 @@
+{
+  "name": "MAMI–Technical Writer and Designer",
+  "jobTitle": "Content Designer / Technical Writer",
+  "dek": "I maintained user-facing help, publications, and training material for hospital specialty software",
+  "workplace": "mami",
+  "type": "employer",
+  "current": false,
+  "start": "2017-08-01T00:00:00.000Z",
+  "end": "2020-11-01T00:00:00.000Z",
+  "withinOneYear": false,
+  "hideWorkLinks": false,
+  "workSamples": [
+    "audit-ircoder"
+  ],
+  "highlights": "highlights.md",
+  "webflowId": "60585169590b8c4a4189a364"
+}

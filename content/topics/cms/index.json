@@ -1,0 +1,19 @@
+{
+  "name": "CMS",
+  "fullName": "Data & CMS",
+  "sort": 4,
+  "statement": "Structure is the design decision that outlives every redesign",
+  "lede": "lede.md",
+  "icons": {
+    "default": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/602b843f35854d47803d3f54_icon_db--black.svg"
+    },
+    "faded": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/602dd8892e0ff0329f49959b_icon_db--black30a.svg"
+    },
+    "large": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/607942c5a472d69df347dd4f_huge_db.svg"
+    }
+  },
+  "webflowId": "60585169590b8c28f989a3af"
+}

@@ -1,9 +1,11 @@
 {
   "name": "mcrowenet",
   "version": "1.0.0",
-  "description": "Michael Crowe personal site and portfolio: static HTML, CSS and JS that hydrate from JSON. No build step.",
+  "description": "Michael Crowe personal site and portfolio: static HTML built from JSON and Markdown by a dependency-free Node build.",
   "scripts": {
+    "build": "node tools/build.mjs",
     "start": "node tools/serve.mjs",
+    "dev": "node tools/serve.mjs",
     "import:webflow": "node tools/import-webflow-cms.mjs"
   },
   "repository": {
@@ -16,7 +18,7 @@
   "bugs": {
     "url": "https://github.com/autocosm/mcrowenet/issues"
   },
-  "homepage": "https://github.com/autocosm/mcrowenet#readme",
+  "homepage": "https://autocosm.github.io/mcrowenet/",
   "private": true,
   "type": "module",
   "engines": {

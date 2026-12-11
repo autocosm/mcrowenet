@@ -1,0 +1,19 @@
+{
+  "name": "Dev",
+  "fullName": "Coding & development",
+  "sort": 2,
+  "statement": "The handoff is the most expensive step in design",
+  "lede": "lede.md",
+  "icons": {
+    "default": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/602b841f2ceb71e5b24208ba_icon_dev--black.svg"
+    },
+    "faded": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/602dd8694d605a576c118f62_icon_dev--black30a.svg"
+    },
+    "large": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/607942ae0b6116c5fab233c2_huge_dev.svg"
+    }
+  },
+  "webflowId": "60585169590b8cd00289a3c0"
+}

@@ -1,0 +1,219 @@
+/* tokens.css
+ * Design tokens, ported from the Webflow variable collections
+ * (Theme, Fixed, Size, Font, Base) on mcrowe.net.
+ *
+ * Webflow name                    → name here
+ * --_theme---color--ink           → --color-ink
+ * --_theme---shadow--soft         → --shadow-soft
+ * --_fixed---color--signal        → --color-signal
+ * --_size---space--5              → --space-5
+ * --_size---step--0               → --step-0
+ * --_size---radius--md            → --radius-md
+ * --_size---leading--body         → --leading-body
+ * --_size---layout--page          → --layout-page
+ * --_font---family--sans          → --font-sans
+ *
+ * Dark mode: the "Dark" mode of the Theme collection, applied by the class
+ * html.u-theme-dark (set before first paint by the inline script in each page's <head>).
+ */
+
+/* ---------------------------------------------------------------- Fonts */
+/* TT Norms Pro is a licensed font. Put its web-font files in
+ * src/assets/fonts/ (see the README there) and check the license covers
+ * self-hosting. Until then the system fallback stack is used. */
+@font-face {
+  font-family: "TTNormsPro";
+  src: url("/assets/fonts/TTNormsPro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TTNormsPro";
+  src: url("/assets/fonts/TTNormsPro-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TTNormsPro";
+  src: url("/assets/fonts/TTNormsPro-DemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TTNormsPro";
+  src: url("/assets/fonts/TTNormsPro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------------------------------------------------------- Theme (light) */
+  --color-paper: #f6fafc;
+  --color-paper-2: #eef3f7;
+  --color-surface: #fcfeff;
+  --color-surface-hi: #ffffff;
+  --color-well: #e8eef2;
+  --color-ink: #152332;
+  --color-ink-soft: #4c5969;
+  --color-line: #d7dfe5;
+  --color-brand: #2396a9;
+  --color-brand-ink: #00667f;
+
+  --shadow-soft: rgba(21, 35, 50, 0.08);
+  --shadow-deep: rgba(21, 35, 50, 0.22);
+  --shadow-highlight: rgba(255, 255, 255, 0.85);
+
+  /* ---------------------------------------------------------- Fixed */
+  --color-signal: #f5c761;
+  --color-live: #3eab5e;
+  --color-illustration-ink: #15161c;
+  --color-contact-surface: #0f1a27;
+
+  /* ---------------------------------------------------------- Brand (Base) */
+  --brand-green-dark: #142329;
+  --brand-blue-link: #00acd2;
+  --brand-gray-07: #ededed;
+  --brand-blackest: #0f0f0f;
+
+  /* ---------------------------------------------------------- Type */
+  --font-sans: "TTNormsPro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --step-4: clamp(2.5rem, -0.0714rem + 5.357vw, 4.75rem);
+  --step-3: clamp(1.75rem, 1.154rem + 1.912vw, 2.875rem);
+  --step-2: clamp(1.5625rem, 1.2054rem + 0.744vw, 1.875rem);
+  --step-1: clamp(1.3125rem, 1.0982rem + 0.4464vw, 1.5rem);
+  --step-0: clamp(1.125rem, 0.9107rem + 0.4464vw, 1.3125rem);
+  --step-small: clamp(0.95rem, 0.8214rem + 0.2679vw, 1.0625rem);
+  --step-tiny: clamp(0.875rem, 0.8036rem + 0.1488vw, 0.9375rem);
+
+  --leading-body: 1.5;
+  --leading-prose: 1.62;
+  --leading-lede: 1.42;
+  --leading-small: 1.42;
+  --leading-tight: 1.12;
+  --leading-caption: 1.3;
+
+  /* ---------------------------------------------------------- Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  /* ---------------------------------------------------------- Radius */
+  --radius-sm: 8px;
+  --radius-button: 11px;
+  --radius-md: 12px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* ---------------------------------------------------------- Layout */
+  --layout-page: 1180px;
+  --layout-measure: 62ch;
+  --layout-gutter: clamp(1.25rem, 5vw, 4rem);
+
+  /* ---------------------------------------------------------- Derived
+   * (from the :root block of the Webflow "System / Styles" embed) */
+  --surface-grad: linear-gradient(180deg, var(--color-surface-hi), var(--color-surface));
+  --shadow-1: 0 1px 1px var(--shadow-soft), 0 2px 6px -2px var(--shadow-soft);
+  --shadow-2: 0 1px 2px var(--shadow-soft), 0 6px 16px -6px var(--shadow-soft), 0 18px 40px -20px var(--shadow-deep);
+  --shadow-3: 0 2px 4px var(--shadow-soft), 0 14px 28px -10px var(--shadow-deep), 0 36px 72px -28px var(--shadow-deep);
+  --hl: inset 0 1px 0 var(--shadow-highlight);
+  --asset-caption-gap: var(--space-4);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-slow: 600ms;
+  --dur-ambient: 1200ms;
+  --broll-filter: none;
+
+  --dur-fast: 200ms;
+  --dur-base: 350ms;
+
+  /* Default hue for accent colors; case study pages override it per project. */
+  --hue: 230;
+
+  /* ---------------------------------------------------------- Short names
+   * The Webflow "System / Styles" embed aliased the prototype's short names
+   * (--ink, --paper…) to the Webflow variables, and the design system page
+   * documents tokens by those names. Same here: both spellings work. They
+   * sit on the same element as the Theme values, so they follow dark mode. */
+  --paper: var(--color-paper);
+  --paper-2: var(--color-paper-2);
+  --surface: var(--color-surface);
+  --surface-hi: var(--color-surface-hi);
+  --well: var(--color-well);
+  --ink: var(--color-ink);
+  --ink-soft: var(--color-ink-soft);
+  --line: var(--color-line);
+  --brand: var(--color-brand);
+  --brand-ink: var(--color-brand-ink);
+  --signal: var(--color-signal);
+  --live: var(--color-live);
+  --small: var(--step-small);
+  --tiny: var(--step-tiny);
+  --measure: var(--layout-measure);
+  --page: var(--layout-page);
+  --gutter: var(--layout-gutter);
+
+  color-scheme: light;
+}
+
+/* ------------------------------------------------------------ Theme (dark) */
+html.u-theme-dark {
+  --color-paper: #0a1017;
+  --color-paper-2: #060a11;
+  --color-surface: #111820;
+  --color-surface-hi: #171f28;
+  --color-well: #1c232c;
+  --color-ink: #eaeff3;
+  --color-ink-soft: #a4b0ba;
+  --color-line: #29313b;
+  --color-brand: #3ab7cd;
+  --color-brand-ink: #66cfe1;
+
+  --shadow-soft: rgba(0, 0, 0, 0.35);
+  --shadow-deep: rgba(0, 0, 0, 0.6);
+  --shadow-highlight: rgba(255, 255, 255, 0.07);
+
+  --broll-filter: brightness(0.86) saturate(0.95);
+
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------- Legacy palette */
+/* From Webflow Site settings > Custom Code > head (the only site-wide custom
+ * code). Nothing in the current design uses these names; they're kept so old
+ * rich text or embeds that reference them still resolve. */
+:root {
+  --gray-10: #f3f3f2; --gray-20: #d6d6d6; --gray-30: #bbbbbb; --gray-40: #a0a0a0; --gray-50: #868686;
+  --gray-60: #6d6d6d; --gray-70: #555555; --gray-80: #3e3f3e; --gray-90: #2b2b2b;
+  --red-10: #ffefed; --red-20: #ffcac5; --red-30: #ffa49e; --red-40: #f3817c; --red-50: #d66663;
+  --red-60: #b84b4c; --red-70: #9c2f37; --red-80: #7d0c2c; --red-90: #560225;
+  --orange-10: #fff0e5; --orange-20: #ffcda8; --orange-30: #ffa961; --orange-40: #e68d3e; --orange-50: #c77426;
+  --orange-60: #a75b02; --orange-70: #834602; --orange-80: #633201; --orange-90: #462102;
+  --yellow-10: #fff4c6; --yellow-20: #f5d745; --yellow-30: #d8bc29; --yellow-40: #bba103; --yellow-50: #9d8601;
+  --yellow-60: #816d02; --yellow-70: #645501; --yellow-80: #4b3e01; --yellow-90: #342a02;
+  --lime-10: #dcffad; --lime-20: #b1e869; --lime-30: #97cc55; --lime-40: #7bb03f; --lime-50: #619526;
+  --lime-60: #467b02; --lime-70: #336001; --lime-80: #214702; --lime-90: #103201;
+  --green-10: #c6ffe3; --green-20: #4df1b6; --green-30: #31d39e; --green-40: #03b687; --green-50: #059972;
+  --green-60: #037c5d; --green-70: #006049; --green-80: #024736; --green-90: #013126;
+  --cyan-10: #bcfeff; --cyan-20: #03edf2; --cyan-30: #08cfd6; --cyan-40: #03b1b9; --cyan-50: #04949d;
+  --cyan-60: #027880; --cyan-70: #025d65; --cyan-80: #03454b; --cyan-90: #012f35;
+  --blue-10: #e3f5ff; --blue-20: #9fdeff; --blue-30: #47c6ff; --blue-40: #07aae5; --blue-50: #068fc1;
+  --blue-60: #02749e; --blue-70: #035a7c; --blue-80: #03425c; --blue-90: #032d40;
+  --indigo-10: #edf3ff; --indigo-20: #c3d6ff; --indigo-30: #99b9ff; --indigo-40: #7d9ee7; --indigo-50: #6584c9;
+  --indigo-60: #4b6aaf; --indigo-70: #325196; --indigo-80: #1b397c; --indigo-90: #0e2362;
+  --purple-10: #f4f0ff; --purple-20: #deceff; --purple-30: #c9acf9; --purple-40: #af92da; --purple-50: #9678bd;
+  --purple-60: #7e5ea2; --purple-70: #674488; --purple-80: #522c6e; --purple-90: #3d1654;
+  --magenta-10: #ffeff4; --magenta-20: #ffc7dc; --magenta-30: #ff9ec8; --magenta-40: #e085ae; --magenta-50: #c46a95;
+  --magenta-60: #a8507d; --magenta-70: #8c3567; --magenta-80: #6f1b54; --magenta-90: #4f0141;
+}

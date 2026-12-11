@@ -1,13 +1,32 @@
 # CMS model
 
-How the Webflow CMS collections map to JSON files in `public/data/`. Each
-file is an array of items, one per CMS item. Produced by
-`tools/import-webflow-cms.mjs`; every item also keeps its `webflowId` so a
-re-import can be matched up.
+How the Webflow CMS collections map to files in `content/`. Each collection
+is a folder with one file per CMS item, named for the item's slug:
 
-References are stored as **slugs** of the other collection's items.
+```
+content/
+  site.json                          site-wide settings
+  projects/
+    daysheet-app/                    an item with rich text is a folder:
+      index.json                       its structured fields (JSON)
+      overview.md  problem.md  …       one Markdown file per rich text field
+  topics/
+    ds.json                          an item with no rich text is one file
+```
 
-## Projects → `projects.json` (pages at `/project/<slug>/`)
+- **The slug is the file or folder name.** Rename the folder to change the URL.
+- **Rich text** lives in `.md` files. In `index.json`, the field holds the file
+  name (`"problem": "problem.md"`) and the build swaps in the rendered HTML.
+  Rich text that plain Markdown can't express (figures with Webflow classes,
+  before/after sliders, embeds, tables) is kept as HTML inside the `.md`
+  file, which Markdown allows.
+- **References** between collections are stored as **slugs** of the other
+  collection's items.
+- Items are ordered by `sort`, then title.
+- Produced by `tools/import-webflow-cms.mjs`; every item keeps its
+  `webflowId` so a re-import can be matched up.
+
+## Projects → `content/projects/<slug>/` (pages at `/project/<slug>/`)
 
 | Field | Webflow field | Notes |
 | --- | --- | --- |
@@ -23,38 +42,38 @@ References are stored as **slugs** of the other collection's items.
 | `images.thumbnail/hero/screens` | images | `{src, alt}`; thumbnail is the card/hero art |
 | `carousel[]` | hero carousel slides | `{src, alt, caption, orientation: mobile/desktop}` |
 | `outcomes[]` | outcome 1–2 | `{value, label, method}` metric cards |
-| `sections.overview` | stage-content | Rich text (HTML) |
-| `sections.problem` | 1-problem | |
-| `sections.insight` | 2-research-insight | |
-| `sections.decision` | 3-decisions | |
-| `sections.delivery` | 4-build | |
-| `sections.validation` | 5-proof | |
-| `sections.impact` | 6-reflection | |
-| `sections.reflection` | conclusion | |
-| `gallery[]` | gallery 1–4 | `{eyebrow, title, content}` → "Build" chapter |
+| `sections.overview` | stage-content | Rich text: `overview.md` |
+| `sections.problem` | 1-problem | `problem.md` |
+| `sections.insight` | 2-research-insight | `insight.md` |
+| `sections.decision` | 3-decisions | `decision.md` |
+| `sections.delivery` | 4-build | `delivery.md` |
+| `sections.validation` | 5-proof | `validation.md` |
+| `sections.impact` | 6-reflection | `impact.md` |
+| `sections.reflection` | conclusion | `reflection.md` |
+| `gallery[]` | gallery 1–4 | `{eyebrow, title, content: "gallery-1.md"}` → "Build" chapter |
 
 Empty chapters are skipped and the rest renumbered, as on Webflow.
 
-## Work samples → `work-samples.json` (pages at `/work-sample/<slug>/`)
+## Work samples → `content/work-samples/<slug>/` (pages at `/work-sample/<slug>/`)
 
-`title, slug, hidden, category (→ sample-categories), positions[], topics[],
-project (→ projects), summary, embedUrl, embed (HTML)`.
+`title, hidden, category (→ sample-categories), positions[], topics[],
+project (→ projects), summary, embedUrl, embed (embed.md)`.
 
 ## Data-only collections
 
-| File | Fields |
+| Folder | Fields (rich text files in brackets) |
 | --- | --- |
-| `personas.json` | `name, slug, project, sort, role, avatar{src}, problemShort, problemLong, outcomeShort, outcomeLong, jobToBeDone` |
-| `topics.json` | `name, slug, fullName, sort, statement, lede, icons{default, faded, large}` |
-| `positions.json` | `name, slug, jobTitle, dek, workplace, type, current, start, end, withinOneYear, hideWorkLinks, projects[], workSamples[], highlights, inDepth` |
-| `workplaces.json` | `name, slug, location, description, startYear, positions[]` |
-| `colors.json` | `name, slug, hue, tokens{button, laser-shaft, …}` |
-| `sample-categories.json` | `name, slug, defaultSample` |
+| `personas/` | `name, project, sort, role, avatar{src}, problemShort, problemLong [problem-long.md], outcomeShort, outcomeLong [outcome-long.md], jobToBeDone` |
+| `topics/` | `name, fullName, sort, statement, lede [lede.md], icons{default, faded, large}` |
+| `positions/` | `name, jobTitle, dek, workplace, type, current, start, end, withinOneYear, hideWorkLinks, projects[], workSamples[], highlights [highlights.md], inDepth [in-depth.md]` |
+| `workplaces/` | `name, location, description, startYear, positions[]` |
+| `colors/` | `name, hue, tokens{button, laser-shaft, …}` |
+| `sample-categories/` | `name, defaultSample` |
 
-## Derived in the browser (`caseMeta()` in `public/assets/js/lib/cms.js`)
+## Derived at build time (`caseMeta()` in `src/templates/lib/cms.mjs`)
 
-The Webflow pages computed these from hidden nested lists; `caseMeta()`
-computes them from the JSON.
+The Webflow pages computed these in the browser from hidden nested lists;
+`caseMeta()` computes them from the content while the site builds.
 
 - **client**: workplace names of the project's positions
 - **years**: earliest start to latest end; `2021–present` if any position is open

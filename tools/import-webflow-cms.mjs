@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Import Webflow CMS items into public/data/<collection>.json
+ * Import Webflow CMS items into content/<collection>/
  *
  * Usage:
  *   node tools/import-webflow-cms.mjs <export-dir>
@@ -13,13 +13,20 @@
  *   positions.json workplaces.json    semantic-colors.json
  *   sample-categories.json
  *
- * Each collection becomes one JSON array of items. Webflow field slugs are
- * mapped to clearer names (see FIELD MAPS below and docs/cms-model.md).
- * References between collections are rewritten from Webflow item IDs to item
- * slugs, so `"topics": ["ds", "ux"]` instead of IDs.
+ * Each item becomes a file in its collection's folder, named for its slug:
  *
- * Re-running replaces items that are in the export (matched by slug) and
- * keeps the rest, so hand-made items survive. No dependencies: Node 20+.
+ *   content/projects/daysheet-app/index.json   structured fields
+ *   content/projects/daysheet-app/problem.md   one Markdown file per rich text field
+ *   content/topics/ds.json                     an item with no rich text
+ *
+ * Webflow field slugs are mapped to clearer names (see FIELD MAPS below and
+ * docs/cms-model.md). Rich text (HTML) is converted to Markdown; anything
+ * Markdown can't express, such as Webflow figures and embeds, stays as HTML
+ * inside the .md file. References between collections are rewritten from
+ * Webflow item IDs to item slugs, so `"topics": ["ds", "ux"]` instead of IDs.
+ *
+ * Re-running overwrites the items that are in the export and leaves every
+ * other file alone, so hand-made items survive. No dependencies: Node 20+.
  *
  * Not imported on purpose:
  *   - References (contains private phone numbers and emails of real people)
@@ -28,13 +35,24 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { writeItem } from "./lib/content.mjs";
 
 const exportDir = process.argv[2];
 if (!exportDir) {
   console.error("Usage: node tools/import-webflow-cms.mjs <export-dir>");
   process.exit(1);
 }
-const outRoot = path.resolve("public/data");
+const outRoot = fileURLToPath(new URL("../content", import.meta.url));
+
+// Rich text fields per collection (after mapping), written as Markdown files.
+const RICH_TEXT = {
+  projects: ["sections.*", "gallery.*.content"],
+  "work-samples": ["embed"],
+  personas: ["problemLong", "outcomeLong"],
+  topics: ["lede"],
+  positions: ["highlights", "inDepth"],
+};
 
 const load = (name) => {
   const f = path.join(exportDir, `${name}.json`);
@@ -103,27 +121,10 @@ const clean = (o) => {
   return o;
 };
 
-// collection -> Map(slug -> item), written out at the end.
-const pending = new Map();
+let written = 0;
 
 function write(collection, item, data) {
-  if (!pending.has(collection)) pending.set(collection, new Map());
-  pending.get(collection).set(data.slug, clean({ ...data, webflowId: item.id }));
-}
-
-const bySort = (a, b) =>
-  (a.sort ?? 999) - (b.sort ?? 999) || String(a.title ?? a.name).localeCompare(String(b.title ?? b.name));
-
-function flush() {
-  fs.mkdirSync(outRoot, { recursive: true });
-  for (const [collection, imported] of pending) {
-    const file = path.join(outRoot, `${collection}.json`);
-    const existing = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
-    const merged = new Map(existing.map((item) => [item.slug, item]));
-    for (const [slug, item] of imported) merged.set(slug, item);
-    const items = [...merged.values()].sort(bySort);
-    fs.writeFileSync(file, `${JSON.stringify(items, null, 2)}\n`);
-  }
+  written += writeItem(outRoot, collection, clean({ ...data, webflowId: item.id }), RICH_TEXT[collection]).length;
 }
 
 // ---------------------------------------------------------------- FIELD MAPS
@@ -284,7 +285,6 @@ for (const it of raw.sampleCategories) {
   });
 }
 
-flush();
-
 const counts = Object.entries(raw).map(([k, v]) => `${k}: ${v.length}`).join(", ");
-console.log(`Imported into ${path.relative(process.cwd(), outRoot)} (${counts})`);
+console.log(`Imported into ${path.relative(process.cwd(), outRoot) || "."}/ (${counts}); wrote ${written} files.`);
+console.log("Run `npm run build` to see the result.");

@@ -1,0 +1,57 @@
+# Builds the site with `node tools/build.mjs` (no npm install: the build has
+# no dependencies) and publishes dist/ to GitHub Pages.
+#
+#   push to main         build, then deploy to https://autocosm.github.io/mcrowenet/
+#   push to any branch   build only, as a check
+#   Run workflow button  build, and deploy if run on main (Actions tab)
+#
+# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One run per branch at a time. A deployment that has started is allowed to finish.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      # Gives the path the site is served from: /mcrowenet on
+      # autocosm.github.io, or empty once a custom domain is set.
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        run: node tools/build.mjs --base "${{ steps.pages.outputs.base_path }}"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

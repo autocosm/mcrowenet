@@ -1,0 +1,5 @@
+- Led and edited 4-6 writers and video producers of instructional, reference, and support content.
+- Managed design systems for document stylesheets, content strategy, publications, and video standards.
+- Adapted a 300-page text-based client training course to 6 LMS-ready videos.
+- Architected a cross-department process that reduced client onboarding by 2 weeks or 50%.
+- Published 10 user guides and 8 release notes for company’s medical B2B SaaS product.

@@ -1,0 +1,3 @@
+At some point in time, a computer programmer somewhere put the wrong color tools into all of our computers. By the time anyone from the world of color science noticed, our eyes and brains had rewired how we perceive red, green, and blue—and we still haven't completely recovered.
+
+A happy consequence of my fascination with design has been this obsession with color. I just did not understand why the knobs and sliders ubiquitous in every personal computer weren't great atproducing the kinds of cohesive brand palettes I had seen in component libraries and design systems. As it turns out, while RGB is a sufficient syntax to send instructions to a screen, it offers no insight at all to the human user.

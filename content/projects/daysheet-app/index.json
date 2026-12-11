@@ -1,0 +1,102 @@
+{
+  "title": "Daysheet app",
+  "sort": 2,
+  "status": "ready",
+  "eyebrow": "DaySheet",
+  "headline": "Design a shared source of truth for touring musicians",
+  "tldr": "I designed a mobile app concept that gives a touring band one shared itinerary and shows less-experienced members what each show still needs.",
+  "differentiator": "Most tour tools organize the planner's work. DaySheet works out whether each date is ready from what has been entered, so a first-time tourer can see what's missing without knowing what to ask.",
+  "color": "327-magenta",
+  "positions": [
+    "google-ux-design-student"
+  ],
+  "topics": [
+    "ux",
+    "product",
+    "ui",
+    "ds",
+    "ai"
+  ],
+  "card": {
+    "role": "Solo product designer: research, prototyping, testing, design system",
+    "result": "Ten prototype rounds. Simulated task testing showed the collaboration model broke down, so I redesigned it.",
+    "readTime": "9 min read"
+  },
+  "images": {
+    "thumbnail": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b09dc6192a898d1c4d499d2_6b00c8de57bf62dff70e4d06_cel_daysheet-ux.webp",
+      "alt": "Black-and-white illustration of a band and fans cheering together in a packed concert crowd under stage lights."
+    },
+    "hero": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a77c3ad466e2f3a4a747f2e_daysheet-hero__TEMP.png"
+    },
+    "screens": {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6afe974c6cc848e2ea2fe691_daysheet-ux_screens.png"
+    }
+  },
+  "carousel": [
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c9281_6b175b6be778dc1187032817_hero-carousel_daysheet-1-mobile.webp",
+      "alt": "DaySheet Today screen for Knoxville: the next radio session at 1:45 PM, venue address, contact and a Wi-Fi field still to fill.",
+      "caption": "Today: the next call, address and contacts in one place",
+      "orientation": "mobile"
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c9278_6b175b6b9f197198b0a34c25_hero-carousel_daysheet-2-desktop.webp",
+      "alt": "DaySheet prototype shell: a Viewing As panel of band and guest roles beside the Fall run tour list with status badges for each date.",
+      "caption": "The tour, previewed as each band member or guest",
+      "orientation": "desktop"
+    },
+    {
+      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6b175bbf73103ae4607c9272_6b175b6b73853dd90b244349_hero-carousel_daysheet-3-mobile.webp",
+      "alt": "DaySheet day sheet for Chattanooga: 9 of 11 details entered, with Load-in flagged as the next thing to add.",
+      "caption": "Each show says what is missing and what to add next",
+      "orientation": "mobile"
+    }
+  ],
+  "outcomes": [
+    {
+      "value": "10",
+      "label": "iterations shaped by test findings",
+      "method": "Coded prototype versions grouped into four rounds, each starting from evidence by simulated persona walkthroughs, code review, or black-box testing."
+    },
+    {
+      "value": "7",
+      "label": "findings traced to design changes",
+      "method": "Tracked from what was observed to the design decision, the prototype change, and whether a later round confirmed the fix."
+    }
+  ],
+  "sections": {
+    "overview": "overview.md",
+    "problem": "problem.md",
+    "insight": "insight.md",
+    "decision": "decision.md",
+    "delivery": "delivery.md",
+    "validation": "validation.md",
+    "impact": "impact.md",
+    "reflection": "reflection.md"
+  },
+  "gallery": [
+    {
+      "eyebrow": "Product Model",
+      "title": "I modeled the product before I designed its screens",
+      "content": "gallery-1.md"
+    },
+    {
+      "eyebrow": "Interaction",
+      "title": "I modeled status around missing details and permissions",
+      "content": "gallery-2.md"
+    },
+    {
+      "eyebrow": "Interface System",
+      "title": "I designed for a parking lot, not a desk",
+      "content": "gallery-3.md"
+    },
+    {
+      "eyebrow": "Prototype",
+      "title": "I prototyped the riskiest assumptions first",
+      "content": "gallery-4.md"
+    }
+  ],
+  "webflowId": "6a778972fb9ecfa5fab1936f"
+}
