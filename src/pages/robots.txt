@@ -1,0 +1,8 @@
+# mcrowe.net: everything public is open to search engines and AI answer
+# engines, so they can cite the case studies. Pages that shouldn't be listed
+# carry <meta name="robots" content="noindex"> instead of a Disallow here,
+# because a blocked page can't show its noindex.
+User-agent: *
+Allow: /
+
+Sitemap: https://mcrowe.net/sitemap.xml

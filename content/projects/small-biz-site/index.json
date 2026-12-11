@@ -6,6 +6,14 @@
   "headline": "Rebuild a vacation-rental booking experience within a locked platform",
   "tldr": "I redesigned a cabin-rental website and booking journey inside LiveRez templates I couldn't restructure. Using custom CSS, rewritten content, and clear editing rules, I launched it in four months, and the owners ran it for five years.",
   "differentiator": "I made a locked booking platform look and work like a custom site using only CSS, content structure, and firm review rules with a hands-on client.",
+  "seo": {
+    "title": "Cabin rental booking UX case study | Michael Crowe",
+    "description": "I redesigned a cabin-rental site and booking flow inside locked LiveRez templates. Booking took half the steps; it launched in four months and ran five years.",
+    "metric": {
+      "value": "50%",
+      "label": "fewer steps on common paths"
+    }
+  },
   "color": "84-amber",
   "positions": [
     "atrcabins-web-designer"

@@ -6,6 +6,10 @@
   "headline": "Build and ship a design system for legacy B2B SaaS",
   "tldr": "I designed, coded, and documented the first design system in this medical SaaS product's 15-year history. Shared tokens, components, and layouts replaced one-off UI decisions, and I shipped them as production code.",
   "differentiator": "I designed the system, wrote its production front-end code, and drove adoption the way a product owner would.",
+  "seo": {
+    "title": "iRCoder design system case study | Michael Crowe",
+    "description": "How I designed, coded and shipped the first design system in a 15-year-old medical SaaS product. UI ticket cycle time fell 75% and UI debt fell 40%."
+  },
   "color": "213-azure",
   "positions": [
     "mami-design-director"

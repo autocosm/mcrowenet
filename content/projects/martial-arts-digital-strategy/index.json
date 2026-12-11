@@ -6,6 +6,10 @@
   "headline": "Redesign a school's enrollment journey, from first search to first class",
   "tldr": "I connected a martial arts school's website, search, scheduling, follow-up, and front-desk routines into one enrollment journey. Families found it easier to trust, and a small staff found it easier to run.",
   "differentiator": "I designed the website, the automation, and the front-desk routine as one service. Most of the work happened where a family passed from one channel or person to the next.",
+  "seo": {
+    "title": "Martial arts school enrollment UX case study | Michael Crowe",
+    "description": "I joined a martial arts school's website, search, scheduling and follow-up into one enrollment journey. Twice as many qualified prospects reached intro class."
+  },
   "color": "28-scarlet",
   "positions": [
     "ima-web-ux-designer-strategist"

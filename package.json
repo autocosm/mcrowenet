@@ -4,6 +4,7 @@
   "description": "Michael Crowe personal site and portfolio: static HTML built from JSON and Markdown by a dependency-free Node build.",
   "scripts": {
     "build": "node tools/build.mjs",
+    "og": "node tools/og-images.mjs",
     "start": "node tools/serve.mjs",
     "dev": "node tools/serve.mjs",
     "import:webflow": "node tools/import-webflow-cms.mjs"

@@ -35,6 +35,7 @@ content/
 | `eyebrow` | eyebrow | Client/product name in the hero |
 | `headline`, `tldr` | H1 headline, subtitle | Hero title and lede; also used on cards |
 | `differentiator` | differentiator | "What sets this work apart" |
+| `seo.title`, `seo.description` | (repo only) | `<title>` and meta description; fall back to title + tldr. Optional `seo.metric` `{value, label}` (or `false`) replaces outcome 1 on the link-preview image. Re-running the Webflow import drops these, so re-add after an import |
 | `color` | Color → Semantic colors | Accent hue for the page and card |
 | `positions[]` | Which job? → Positions | Role, company, place, years |
 | `topics[]` | Topics → Topics | Skill tags and home page lenses |

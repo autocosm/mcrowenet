@@ -8,7 +8,9 @@
 // In the browser, assets/js/pages/project.js adds the behaviour: subnav,
 // case switcher, hero carousel, image viewer and rich text extras.
 
+import fs from "node:fs";
 import { html, raw } from "../lib/html.mjs";
+import { abs, ids } from "../lib/seo.mjs";
 import { bySlug, caseMeta, caseStudies } from "../lib/cms.mjs";
 import { icons } from "../lib/icons.mjs";
 import { subnav } from "../partials/subnav.mjs";
@@ -226,9 +228,48 @@ export default function render(p, { db, site }) {
   const vars = [m.hue !== null && `--hue: ${m.hue};`];
   for (const [name, token] of Object.entries(COLOR_VARS)) if (tokens[token]) vars.push(`${name}: ${tokens[token]};`);
 
+  const url = abs(site, path(p));
+  const ogFile = `/assets/img/og/${p.slug}.jpg`;
+  const ogImage = fs.existsSync(new URL(`../../assets/img/og/${p.slug}.jpg`, import.meta.url)) ? ogFile : null;
+  const tags = m.topics.map((t) => t.fullName || t.name).filter(Boolean);
+  const description = p.seo?.description || p.tldr;
+
   return {
-    title: `${p.title} case study | ${site.title}`,
-    description: p.tldr,
+    title: p.seo?.title || `${p.title} case study | ${site.title}`,
+    description,
+    ogTitle: p.headline,
+    ogType: "article",
+    image: ogImage,
+    imageAlt: ogImage && `${p.eyebrow} case study by Michael Crowe: ${p.headline}`,
+    article: { section: "Case studies", tags },
+    jsonld: [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: p.headline,
+        name: `${p.title} case study`,
+        description,
+        url,
+        mainEntityOfPage: { "@id": `${url}#webpage` },
+        image: abs(site, ogImage || site.ogImage),
+        author: { "@id": ids(site).person },
+        publisher: { "@id": ids(site).person },
+        about: [m.client, ...tags].filter(Boolean),
+        keywords: tags.join(", "),
+        timeRequired: /^\d+ min/.test(p.card?.readTime || "") ? `PT${parseInt(p.card.readTime, 10)}M` : undefined,
+        isAccessibleForFree: true,
+        inLanguage: "en-US",
+        creativeWorkStatus: p.status === "under-construction" ? "Draft" : undefined,
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: `${p.title} case study` },
+        ],
+      },
+    ],
     htmlStyle: vars.filter(Boolean).join(" "),
     scripts: ["/assets/js/pages/project.js"],
     body: html`
