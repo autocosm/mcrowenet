@@ -3,9 +3,7 @@
 // contact dialog. Page-specific modules live in pages/ and are loaded by the
 // page that needs them.
 //
-// Still to port from reference/webflow/: hero carousel (case-template-e7.js),
-// image viewer + chapter nav (case-template-page-footer.js), before/after
-// slider and data tables (system-script.js).
+// Still to port from reference/webflow/: hero carousel (case-template-e7.js).
 
 import "./chrome.js";
 import { getSite } from "./lib/cms.js";

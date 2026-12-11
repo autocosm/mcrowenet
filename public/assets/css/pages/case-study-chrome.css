@@ -1,92 +1,32 @@
 /* pages/case-study-chrome.css
- * Ported from the Webflow site (mcrowe.net). Generated from Webflow class styles
- * and custom-code embeds; tokens renamed to tokens.css names. Refine freely.
- * Breakpoints match Webflow: 991px (tablet), 767px (phone landscape), 479px (phone).
+ * Rich text image viewer ("zoom mode") for case study pages.
+ * Ported from the Webflow Projects Template page settings > Custom Code >
+ * head. The script is assets/js/ui/image-viewer.js; the group arrows and
+ * dots, hover outline and before/after labels are in case-study.css and
+ * components/rich-text.css (they came from page embeds).
+ *
+ * On Webflow, the two glow colors were CMS bindings to the project's
+ * Semantic color (laser-shaft, laser-glow). pages/project.js sets
+ * --rte-glow-bright and --rte-glow-ambient from the same color tokens;
+ * the fallbacks below use the project's hue.
+ *
+ * Not ported from the same head code: the floating "chapter-nav" dot rail.
+ * Its script looks for #section1–#section8, which the live template no
+ * longer has, so it never rendered on mcrowe.net. The sticky subnav does
+ * that job. The original is in reference/webflow/.
  */
 
-/* ---- Rich text image viewer and chapter navigation rail (from the case template page head code) ---- */
-
 :root {
-  /* Rich Text image viewer */
-  --rte-glow-bright: {
-     {
-      wf {
-        &quot;
-        path&quot;
-        :&quot;
-        color-3:e-d-laser-shaft&quot;
-        ,&quot;
-        type&quot;
-        :&quot;
-        Color&quot;
-        \;
-      }
-    }
-  }
-  --rte-glow-ambient: {
-     {
-      wf {
-        &quot;
-        path&quot;
-        :&quot;
-        color-3:c-b-laser-glow&quot;
-        ,&quot;
-        type&quot;
-        :&quot;
-        Color&quot;
-        \;
-      }
-    }
-  }
+  --rte-glow-bright: oklch(0.85 0.16 var(--hue, 230));
+  --rte-glow-ambient: oklch(0.72 0.16 var(--hue, 230));
   --rte-viewer-black: #050507;
-  /* Chapter navigation */
-  --chapter-nav-top: 88px;
-  --chapter-nav-width: 520px;
-  --chapter-accent: {
-     {
-      wf {
-        &quot;
-        path&quot;
-        :&quot;
-        color-3:d-e-button-hover&quot;
-        ,&quot;
-        type&quot;
-        :&quot;
-        Color&quot;
-        \;
-      }
-    }
-  }
-  --chapter-accent-mid: {
-     {
-      wf {
-        &quot;
-        path&quot;
-        :&quot;
-        color-3:b-d-logo-image&quot;
-        ,&quot;
-        type&quot;
-        :&quot;
-        Color&quot;
-        \;
-      }
-    }
-  }
-  /* Chapter navigation neutrals */
-  --chapter-nav-bg: rgba(13, 14, 16, 0.76);
-  --chapter-nav-border: rgba(255, 255, 255, 0.08);
-  --chapter-track: rgba(255, 255, 255, 0.16);
-  --chapter-dot-border: rgba(255, 255, 255, 0.62);
-  --chapter-dot-bg: rgba(10, 11, 13, 0.92);
-  --chapter-dot-core: rgba(10, 11, 13, 0.72);
-  --chapter-tooltip-bg: rgba(11, 12, 14, 0.92);
-  --chapter-tooltip-text: rgba(255, 255, 255, 0.92);
-  --chapter-label-text: rgba(255, 255, 255, 0.72);
 }
 
 /* =========================================================
    RICH TEXT IMAGE VIEWER
-========================================================= */  .w-richtext img[data-rte-zoomable="true"] {
+========================================================= */
+
+.w-richtext img[data-rte-zoomable="true"] {
   cursor: zoom-in;
 }
 
@@ -98,9 +38,25 @@
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   overflow: hidden;
+
   /* Fallback if color-mix() is unavailable */
   background: var(--rte-viewer-black);
-  background:     radial-gradient(       circle at 42% 38%,       color-mix(in srgb, var(--rte-glow-bright) 14%, transparent) 0%,       color-mix(in srgb, var(--rte-glow-bright) 7%, transparent) 24%,       transparent 57%     ),     radial-gradient(       circle at 65% 63%,       color-mix(in srgb, var(--rte-glow-ambient) 12%, transparent) 0%,       color-mix(in srgb, var(--rte-glow-ambient) 5%, transparent) 32%,       transparent 66%     ),     var(--rte-viewer-black);
+
+  background:
+    radial-gradient(
+      circle at 42% 38%,
+      color-mix(in srgb, var(--rte-glow-bright) 14%, transparent) 0%,
+      color-mix(in srgb, var(--rte-glow-bright) 7%, transparent) 24%,
+      transparent 57%
+    ),
+    radial-gradient(
+      circle at 65% 63%,
+      color-mix(in srgb, var(--rte-glow-ambient) 12%, transparent) 0%,
+      color-mix(in srgb, var(--rte-glow-ambient) 5%, transparent) 32%,
+      transparent 66%
+    ),
+    var(--rte-viewer-black);
+
   color: #fff;
   opacity: 0;
   visibility: hidden;
@@ -114,7 +70,8 @@
   pointer-events: auto;
 }
 
-.rte-image-viewer::before, .rte-image-viewer::after {
+.rte-image-viewer::before,
+.rte-image-viewer::after {
   content: "";
   position: absolute;
   z-index: 0;
@@ -185,7 +142,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding:     max(72px, env(safe-area-inset-top))     max(48px, env(safe-area-inset-right))     32px     max(48px, env(safe-area-inset-left));
+  padding:
+    max(72px, env(safe-area-inset-top))
+    max(48px, env(safe-area-inset-right))
+    32px
+    max(48px, env(safe-area-inset-left));
   cursor: default;
   touch-action: none;
   -webkit-user-select: none;
@@ -250,7 +211,10 @@
   backdrop-filter: blur(14px);
   transform: translateZ(0);
   -webkit-transform: translateZ(0);
-  transition:     background 120ms ease,     border-color 120ms ease,     transform 120ms ease;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    transform 120ms ease;
 }
 
 .rte-image-viewer__close:hover {
@@ -270,8 +234,18 @@
   align-items: center;
   gap: 12px;
   pointer-events: auto;
-  padding:     16px     max(20px, env(safe-area-inset-right))     max(20px, calc(env(safe-area-inset-bottom) + 8px))     max(20px, env(safe-area-inset-left));
-  background:     linear-gradient(       to bottom,       rgba(5, 5, 7, 0),       rgba(5, 5, 7, 0.76) 32%,       rgba(5, 5, 7, 0.97) 100%     );
+  padding:
+    16px
+    max(20px, env(safe-area-inset-right))
+    max(20px, calc(env(safe-area-inset-bottom) + 8px))
+    max(20px, env(safe-area-inset-left));
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(5, 5, 7, 0),
+      rgba(5, 5, 7, 0.76) 32%,
+      rgba(5, 5, 7, 0.97) 100%
+    );
   transform: translateZ(0);
 }
 
@@ -295,7 +269,10 @@
   line-height: 1;
   cursor: pointer;
   touch-action: manipulation;
-  transition:     background 120ms ease,     border-color 120ms ease,     transform 120ms ease;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    transform 120ms ease;
 }
 
 .rte-image-viewer__control:hover {
@@ -335,349 +312,67 @@
   display: none;
 }
 
-/* =========================================================
-   CASE STUDY CHAPTER NAVIGATION
-========================================================= */  #section1, #section2, #section3, #section4, #section5, #section6, #section7, #section8 {
-  scroll-margin-top: calc(var(--chapter-nav-top) + 76px);
-}
+/* ---------- Responsive ---------- */
 
-#section1 h2[tabindex="-1"]:focus, #section2 h2[tabindex="-1"]:focus, #section3 h2[tabindex="-1"]:focus, #section4 h2[tabindex="-1"]:focus, #section5 h2[tabindex="-1"]:focus, #section6 h2[tabindex="-1"]:focus, #section7 h2[tabindex="-1"]:focus, #section8 h2[tabindex="-1"]:focus {
-  outline: none;
-}
-
-/* Prevent inherited/global sizing from breaking the rail. */
-.chapter-nav, .chapter-nav * {
-  box-sizing: border-box;
-}
-
-.chapter-nav {
-  position: fixed;
-  top: calc(var(--chapter-nav-top) + env(safe-area-inset-top));
-  left: 50%;
-  z-index: 5000;
-  /*
-    Desktop: max 520px.
-    Narrow viewport: automatically use available viewport width,
-    accounting for horizontal safe areas.
-  */   width: min(     var(--chapter-nav-width),     calc(       100vw       - 24px       - env(safe-area-inset-left)       - env(safe-area-inset-right)     )   );
-  transform: translate3d(-50%, -8px, 0);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:     opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),     transform 420ms cubic-bezier(0.22, 1, 0.36, 1),     visibility 320ms;
-}
-
-.chapter-nav.is-visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translate3d(-50%, 0, 0);
-}
-
-.chapter-nav__surface {
-  position: relative;
-  padding: 11px 14px 10px;
-  border: 1px solid var(--chapter-nav-border);
-  border-radius: 999px;
-  background: var(--chapter-nav-bg);
-  -webkit-backdrop-filter: blur(18px) saturate(125%);
-  backdrop-filter: blur(18px) saturate(125%);
-  box-shadow:     0 8px 30px rgba(0, 0, 0, 0.14),     inset 0 1px 0 rgba(255, 255, 255, 0.035);
-}
-
-.chapter-nav__track-area {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  height: 28px;
-  display: flex;
-  align-items: center;
-}
-
-/*
-  Eight equal chapter cells means the center of the first dot
-  is 1/16 of the rail from the left, and the last dot is 1/16
-  from the right.
-*/ .chapter-nav__track {
-  position: absolute;
-  left: 6.25%;
-  right: 6.25%;
-  top: 50%;
-  height: 2px;
-  transform: translateY(-50%);
-  border-radius: 999px;
-  overflow: hidden;
-  background: var(--chapter-track);
-  pointer-events: none;
-}
-
-.chapter-nav__progress {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--chapter-accent);
-  transform: scaleX(var(--chapter-progress, 0));
-  transform-origin: left center;
-  opacity: 0.9;
-  will-change: transform;
-  transition: transform 90ms linear;
-}
-
-.chapter-nav__progress::after {
-  content: "";
-  position: absolute;
-  inset: -2px 0;
-  background: var(--chapter-accent-mid);
-  filter: blur(5px);
-  opacity: 0.18;
-}
-
-/* Every chapter receives exactly 1/8 of whatever width exists. */
-.chapter-nav__chapters {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chapter-nav__chapters > li {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  justify-content: center;
-  margin: 0;
-  padding: 0;
-}
-
-/*
-  44px when space permits; narrower automatically when the
-  viewport cannot physically accommodate eight 44px targets.
-*/ .chapter-nav__link {
-  -webkit-appearance: none;
-  appearance: none;
-  position: relative;
-  width: min(44px, 100%);
-  height: 36px;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  outline-offset: 3px;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.chapter-nav__dot {
-  position: relative;
-  width: 10px;
-  height: 10px;
-  border: 1.5px solid var(--chapter-dot-border);
-  border-radius: 50%;
-  background: var(--chapter-dot-bg);
-  transform: scale(1);
-  transition:     background 320ms cubic-bezier(0.22, 1, 0.36, 1),     border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),     transform 420ms cubic-bezier(0.16, 1, 0.3, 1),     box-shadow 420ms cubic-bezier(0.16, 1, 0.3, 1),     opacity 250ms ease;
-}
-
-.chapter-nav__link:not(.is-active):not(.is-past) .chapter-nav__dot {
-  opacity: 0.82;
-}
-
-.chapter-nav__link.is-past .chapter-nav__dot {
-  /*
-    First declaration is a fallback for browsers without
-    color-mix(); the second enhances it where supported.
-  */   border-color: var(--chapter-accent-mid);
-  border-color:     color-mix(       in srgb,       var(--chapter-accent-mid) 62%,       transparent     );
-  background: var(--chapter-accent-mid);
-  background:     color-mix(       in srgb,       var(--chapter-accent-mid) 52%,       #0a0b0d     );
-  opacity: 0.85;
-}
-
-.chapter-nav__link.is-active .chapter-nav__dot {
-  border-color: var(--chapter-accent);
-  background: var(--chapter-accent-mid);
-  transform: scale(1.22);
-  box-shadow:     0 0 0 4px       color-mix(         in srgb,         var(--chapter-accent-mid) 13%,         transparent       ),     0 0 14px       color-mix(         in srgb,         var(--chapter-accent) 28%,         transparent       );
-}
-
-.chapter-nav__link.is-active .chapter-nav__dot::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: 50%;
-  background: var(--chapter-dot-core);
-}
-
-.chapter-nav__link:hover .chapter-nav__dot, .chapter-nav__link:focus-visible .chapter-nav__dot {
-  transform: scale(1.34);
-}
-
-.chapter-nav__link.is-active:hover .chapter-nav__dot, .chapter-nav__link.is-active:focus-visible .chapter-nav__dot {
-  transform: scale(1.42);
-}
-
-.chapter-nav__tooltip {
-  position: absolute;
-  top: calc(100% + 13px);
-  left: 50%;
-  z-index: 10;
-  width: max-content;
-  max-width: 220px;
-  padding: 7px 10px;
-  border: 1px solid var(--chapter-nav-border);
-  border-radius: 8px;
-  background: var(--chapter-tooltip-bg);
-  color: var(--chapter-tooltip-text);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.25;
-  text-align: center;
-  white-space: normal;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate3d(-50%, -4px, 0) scale(0.97);
-  transform-origin: top center;
-  transition:     opacity 160ms ease,     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),     visibility 160ms;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-}
-
-.chapter-nav__tooltip::before {
-  content: "";
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  background: var(--chapter-tooltip-bg);
-  border-left: 1px solid rgba(255, 255, 255, 0.06);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  transform: translate(-50%, 50%) rotate(45deg);
-}
-
-.chapter-nav__link:hover .chapter-nav__tooltip, .chapter-nav__link:focus-visible .chapter-nav__tooltip {
-  opacity: 1;
-  visibility: visible;
-  transform: translate3d(-50%, 0, 0) scale(1);
-}
-
-.chapter-nav__active-label {
-  display: none;
-  padding: 3px 8px 1px;
-  color: var(--chapter-label-text);
-  font: inherit;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.25;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */  /*
-  Width-related changes belong here only.
-  Touch capability is handled separately below.
-*/ @media (max-width: 767px) {
-  :root {
-    --chapter-nav-top: 70px;
-  }
+@media (max-width: 767px) {
   .rte-image-viewer__stage {
-    padding:       max(64px, calc(env(safe-area-inset-top) + 48px))       16px       18px;
+    padding:
+      max(64px, calc(env(safe-area-inset-top) + 48px))
+      16px
+      18px;
   }
+
   .rte-image-viewer__close {
     width: 44px;
     height: 44px;
   }
+
   .rte-image-viewer__footer {
     gap: 10px;
   }
+
   .rte-image-viewer__controls {
     gap: 7px;
   }
+
   .rte-image-viewer__control {
     padding: 0 10px;
   }
+
   .rte-image-viewer__slider {
     width: min(31vw, 170px);
   }
+
   .rte-image-viewer__caption {
     width: 94vw;
     font-size: 13px;
   }
+
   .rte-image-viewer::before {
     width: 88vw;
     height: 88vw;
     filter: blur(72px);
   }
+
   .rte-image-viewer::after {
     width: 110vw;
     height: 110vw;
     filter: blur(96px);
   }
-  .chapter-nav__surface {
-    padding: 9px 10px 8px;
-  }
-  .chapter-nav__dot {
-    width: 9px;
-    height: 9px;
-  }
 }
 
-/*
-  Interaction-capability query: this does NOT alter component
-  width. It only substitutes an active label for hover tooltips.
-*/ @media (hover: none), (pointer: coarse) {
-  .chapter-nav__tooltip {
-    display: none;
-  }
-  .chapter-nav__active-label {
-    display: block;
-  }
-}
+/* ---------- Reduced motion ---------- */
 
-/* Give the eight equal cells increasingly more room on tiny viewports. */
-@media (max-width: 420px) {
-  .chapter-nav__surface {
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-}
-
-@media (max-width: 340px) {
-  .chapter-nav__surface {
-    padding-left: 4px;
-    padding-right: 4px;
-  }
-}
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */  @media (prefers-reduced-motion: reduce) {
-  .chapter-nav, .chapter-nav__dot, .chapter-nav__progress, .chapter-nav__tooltip {
-    transition-duration: 0.01ms;
-  }
+@media (prefers-reduced-motion: reduce) {
   .rte-image-viewer {
     transition: none;
   }
-  .rte-image-viewer::before, .rte-image-viewer::after {
+
+  .rte-image-viewer::before,
+  .rte-image-viewer::after {
     animation: none;
   }
+
   .rte-image-viewer__image {
     transition: none;
   }

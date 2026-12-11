@@ -48,7 +48,8 @@ public/                      the website: deploy this folder as-is
       lib/icons.js           inline SVG icons
       templates/             case card, case switcher, persona card, subnav, not found
       pages/                 one module per page: home, project, work-sample, design-system
-      ui/                    behaviours: theme, contact, subnav, lens filter, case switcher, toast
+      ui/                    behaviours: theme, contact, subnav, lens filter, case switcher, toast,
+                             image viewer (zoom mode), rich text (before/after, tables, embeds)
     fonts/ img/
 tools/
   serve.mjs                  local preview server with the same rewrites as _redirects

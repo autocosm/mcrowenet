@@ -43,11 +43,8 @@ URLs work on hosts without rewrites.
    inset illustration per scene (`cathlab`, `nightroad`, `dojang`, `hospital`,
    `cabin`, `faxdesk`) from `#mc-inset-library`. The CSS is ported
    (`components/case-card-insets.css`); the markup templates aren't yet.
-6. **JavaScript still to port** from `reference/webflow/`:
-   - hero carousel with controls (`case-template-e7.js`)
-   - image viewer and chapter nav (`case-template-page-footer.js`)
-   - before/after slider and data-table helpers (`system-script.js`)
-   - image-group detection inside rich text (`case-template-e3.js`)
+6. **JavaScript still to port** from `reference/webflow/`: the hero
+   carousel with controls (`case-template-e7.js`).
 7. **Work sample template.** Port the Webflow template's real markup.
 8. **Design system page.** Port the Webflow `/design-system` content.
 9. **CSS loading.** `main.css` uses `@import`, which the browser fetches as
@@ -62,6 +59,42 @@ URLs work on hosts without rewrites.
     file per case study holding just its `<head>` tags, or use the host's
     edge functions to inject them.
 
+## Webflow custom code
+
+Read from the Webflow project's Custom Code settings (site-wide and every
+page) on 2026-12-11. Only two places had any:
+
+| Where | What | Here |
+| --- | --- | --- |
+| Site settings, head | A 99-color legacy palette (`--gray-10` … `--magenta-90`) | End of `css/tokens.css`. Unused by the current design. |
+| Projects Template, head | Image viewer CSS, plus CSS for a chapter dot rail | `css/pages/case-study-chrome.css` (viewer). Original: `reference/webflow/case-template-page-head.css` |
+| Projects Template, footer | Image viewer script, plus a chapter dot rail script | `js/ui/image-viewer.js` (viewer). Original: `reference/webflow/case-template-page-footer.js` |
+
+Home, Design System, Work Samples, 404, password, search and the draft
+Template page have no custom code. No registered (hosted or inline)
+scripts exist.
+
+The image viewer ("zoom mode") also relied on code in page embeds, ported
+alongside it:
+
+- Image groups: Previous/Next, dots and swipe (`case-template-e3.js` →
+  `js/ui/image-viewer.js`)
+- Before/after sliders, which open each side in the viewer, plus data
+  tables (`system-script.js` → `js/ui/rich-text.js`)
+- Video aspect ratios and drag-to-resize iframe embeds
+  (`case-template-e3.js` → `js/ui/rich-text.js`)
+
+The page head's CMS color bindings (`--rte-glow-bright`,
+`--rte-glow-ambient`) are set by `js/pages/project.js` from the project's
+color tokens (`laser-shaft`, `laser-glow`).
+
+**Not ported: the chapter dot rail.** The footer script builds a floating
+rail of chapter dots, but it looks for `#section1`–`#section8`. The live
+template's chapters are `#problem`, `#insight` and so on, so on mcrowe.net
+the script stops with a console warning and the rail never appears. The
+sticky subnav covers the same need. To bring the rail back, port the first
+half of the footer script and its CSS with the current chapter IDs.
+
 ## Already ported
 
 - No build step: the Eleventy templates became HTML pages plus small ES
@@ -74,5 +107,7 @@ URLs work on hosts without rewrites.
   choice).
 - Contact dialog, subnav highlighting and reading progress, home page lens
   filter, case study switcher.
+- Case study image viewer with zoom, pan, pinch, keyboard and image
+  groups; before/after sliders; data tables; resizable embeds.
 - Rich text keeps Webflow's markup and classes (`w-richtext`, figure classes,
   `ba-compare`, `rt-table`), with compatible base styles in `reset.css`.

@@ -8,7 +8,7 @@
 // Webflow page script hid empty chapters.
 
 import { html, raw, render, swap } from "../lib/html.js";
-import { load, getSite, caseMeta, caseStudies, slugFromUrl, setHead } from "../lib/cms.js";
+import { load, getSite, bySlug, caseMeta, caseStudies, slugFromUrl, setHead } from "../lib/cms.js";
 import { icons } from "../lib/icons.js";
 import { subnav } from "../templates/subnav.js";
 import { caseCard, projectUrl } from "../templates/case-card.js";
@@ -17,6 +17,15 @@ import { personaCard } from "../templates/persona-card.js";
 import { notFound } from "../templates/not-found.js";
 import { initSubnav } from "../ui/subnav.js";
 import { initCaseSwitch } from "../ui/case-switch.js";
+import { initRichText } from "../ui/rich-text.js";
+import { initImageViewer } from "../ui/image-viewer.js";
+
+// Webflow bound these page-head CSS variables to the project's Semantic color
+// (Projects Template > Custom Code > head). Fallbacks: css/pages/case-study-chrome.css.
+const COLOR_VARS = {
+  "--rte-glow-bright": "laser-shaft",
+  "--rte-glow-ambient": "laser-glow",
+};
 
 const hasText = (s) => typeof s === "string" && s.trim() !== "";
 
@@ -238,6 +247,10 @@ async function main() {
     document.documentElement.style.setProperty("--hue", m.hue);
     document.querySelector(".page-wrapper")?.style.setProperty("--hue", m.hue);
   }
+  const tokens = bySlug(db.colors).get(p.color)?.tokens || {};
+  for (const [name, token] of Object.entries(COLOR_VARS)) {
+    if (tokens[token]) document.documentElement.style.setProperty(name, tokens[token]);
+  }
 
   if (slot) {
     swap(slot, subnav({
@@ -254,6 +267,8 @@ async function main() {
 
   initSubnav();
   initCaseSwitch();
+  initRichText(mount);
+  initImageViewer(mount);
   // Rendering happened after the browser tried to jump to #fragment.
   if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 }
