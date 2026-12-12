@@ -1,6 +1,8 @@
 # Writing (blog posts): plan and skeleton
 
-Branch `blog-posts`. Status: skeleton built with sample data; open decisions at the end.
+Status: merged to `main` (PR #14, December 2026) with three sample posts.
+Name decided: **Writing**, at `/writing/`. How to add a post is in the
+README (Editing content › A post); fields are in `docs/cms-model.md`.
 
 ## 1. Content model: `content/posts/<slug>/`
 
@@ -73,24 +75,18 @@ mistaken for real writing. Delete the folders before launch.
 
 ## 5. Preview
 
-GitHub Pages deploys only `main`, so preview the branch locally:
-
-```
-git fetch && git checkout blog-posts
-npm start        # http://localhost:8080/writing/
-```
+GitHub Pages deploys only `main`. Preview a branch locally with `npm start`
+(http://localhost:8080/writing/).
 
 ## 6. Open decisions
 
-1. Section name and URL: "Writing" at `/writing/` (built) vs "Blog" / `/blog/`.
-2. Keep Work and About as home sections, or give Work its own `/work/` page.
-3. RSS/Atom feed (`/writing/feed.xml`): cheap to add in the build, useful for readers.
-4. Featured post / pinned order, and whether posts need hero images and OG cards like case studies.
-5. Read time: hand-entered (now) or computed from word count.
-6. Home teaser placement: after Selected work (now) or lower on the page.
+1. Keep Work and About as home sections, or give Work its own `/work/` page.
+2. RSS/Atom feed (`/writing/feed.xml`): cheap to add in the build, useful for readers.
+3. Pinned order (now: newest is featured), and OG cards for posts like the case studies have.
+4. Read time: hand-entered (now) or computed from word count.
+5. Home teaser placement: after Selected work (now) or lower on the page.
 
-Not done in the skeleton: RSS, OG images for posts, design-system specimens for
-the new components, layout polish at tablet/phone widths, dark-mode review.
+Not done yet: RSS, OG images for posts, full-size hero images.
 
 ## 7. Visual treatment (round 2)
 

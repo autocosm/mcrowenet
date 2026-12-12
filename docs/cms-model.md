@@ -10,6 +10,8 @@ content/
     daysheet-app/                    an item with rich text is a folder:
       index.json                       its structured fields (JSON)
       0-overview.md  1-problem.md  …   one Markdown file per rich text field, in page order
+  posts/
+    tokens-first/                    Writing posts: index.json + body.md
   topics/
     ds.json                          an item with no rich text is one file
 ```
@@ -89,7 +91,34 @@ The position with no Webflow workplace (Personal Project) is under
 
 ## Topics → `content/topics/<slug>` (no pages)
 
-`name, fullName, sort, statement, lede [lede.md], icons{default, faded, large}`.
+`name, fullName, sort, hue, statement, lede [lede.md], icons{default, faded, large}`.
+
+`hue` (repo only, OKLCH degrees) is the topic's accent on Writing pages: a
+post without its own `hue` takes its first topic's, and topic tags in
+post-meta are tinted with their own.
+
+## Posts → `content/posts/<slug>/` (pages at `/writing/<slug>/`)
+
+Repo-only collection (the Webflow Posts collection held only template
+placeholders). Rendered by `src/ui/templates/post/post.mjs`; listed on
+`/writing/` and in the home page's Latest writing.
+
+| Field | Notes |
+| --- | --- |
+| `title`, `summary` | h1, card text, lede, meta description fallback |
+| `date`, `updated` | ISO dates; newest first; `article:published_time`, BlogPosting dates |
+| `readTime` | "5 min read" |
+| `status` | `published`, `draft` (page, noindex), `hidden` (no page) |
+| `sample` | placeholder post: Sample badge, noindex, out of the sitemap |
+| `topics[]` | topic slugs: tags, the /writing/ filter and the accent hue |
+| `projects[]` | project slugs: Related case studies |
+| `hue` | optional accent override (OKLCH degrees) |
+| `image{src, alt, credit}` | hero and card image, og:image |
+| `seo{title, description}` | optional overrides |
+| `body [body.md]` | the post; `##` headings become the contents bar |
+
+Helpers in `src/lib/cms.mjs`: `postUrl`, `publishedPosts`, `postHue`,
+`headingsOf`, `formatDate`.
 
 ## Derived at build time (`caseMeta()` in `src/lib/cms.mjs`)
 
@@ -109,7 +138,8 @@ The Webflow pages computed these in the browser from hidden nested lists;
 
 - **References**: contains private contact details; leave in Webflow or
   store outside the repo.
-- **Posts**: only placeholder posts existed.
+- **Posts**: only placeholder posts existed in Webflow. Posts are now a
+  repo-only collection (see Posts above).
 - **Dynamic colors**: unused by published pages.
 - **Work samples, Sample categories**: retired; the `/work-sample/` pages are gone.
   The last copy is in git history before this change.

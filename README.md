@@ -69,22 +69,24 @@ content/                       the CMS: one file per item, as JSON and Markdown
   site.json                    site-wide settings (LinkedIn, resume, form endpoint…)
   projects/<slug>/             case studies: index.json (with the case's color and
                                personas) + one .md per rich text field
+  posts/<slug>/                Writing: index.json + body.md, pages at /writing/<slug>/
   workplaces/<slug>            employers and schools, each with its positions
-  topics/                      skill tags
+  topics/                      skill tags, each with an accent hue for Writing
                                (one .json per item, or a folder when it has .md files)
 src/
   pages/                       hand-written pages: HTML with front matter
     index.html                 home page             -> /
+    writing/index.html         Writing index         -> /writing/
     design-system/index.html   design system         -> /design-system/
     404.html                   not found             -> /404.html
   ui/                          the components, by Atomic Design level (see src/ui/README.md)
     tokens/tokens.css          design tokens
     base/                      reset, element defaults, layout utilities
-    atoms/<name>/              button, badge, tag, icon, resume link…
-    molecules/<name>/          theme switch, fact list, persona card, case switcher…
-    organisms/<name>/          site header, case card, case hero, contact dialog…
+    atoms/<name>/              button, badge, tag, icon, resume link, aurora…
+    molecules/<name>/          theme switch, fact list, persona card, case switcher, post meta…
+    organisms/<name>/          site header, case card, case hero, post card, post header…
     templates/<name>/          layout (the <head>), case study (one page per project),
-                               home, design system
+                               post (one page per post), home, writing index, design system
                                each folder: <name>.json contract, .hbs markup,
                                .mjs view model, .css, .js
   lib/                         build-time helpers: html``, SEO head, joins between collections
@@ -112,9 +114,10 @@ reference/webflow/             the original Webflow scripts, kept for porting
    base, atoms, molecules, organisms, templates. The components' browser
    modules are copied to `assets/ui/`.
 3. **Builds pages.** Each HTML file in `src/pages/` becomes a page at the same
-   path. Each collection template (`src/ui/templates/case-study/case-study.mjs`)
-   makes one page per item in its collection (projects whose status is
-   `hidden` are skipped).
+   path. Each collection template makes one page per item in its collection:
+   `templates/case-study/case-study.mjs` for projects and
+   `templates/post/post.mjs` for posts (items whose status is `hidden` are
+   skipped).
 4. **Fills in components.** Tags like `<site-header></site-header>` are
    replaced by that component's HTML, and `{{ site.linkedin }}` by the value
    from `content/site.json`.
@@ -146,6 +149,40 @@ To **add a case study**, copy a project folder, rename it to the new slug,
 and edit its files. To **hide one**, set `"status": "hidden"` in its
 `index.json`; `"status": "under-construction"` shows it with a Draft badge.
 `"sort"` sets its place in the list.
+
+### A post (Writing)
+
+Each post is a folder in `content/posts/`, and the folder name is its URL
+(`content/posts/tokens-first/` → `/writing/tokens-first/`). It has an
+`index.json` and a `body.md`:
+
+```json
+{
+  "title": "Tokens before components",
+  "summary": "One or two sentences for the card, the lede and the meta description.",
+  "date": "2026-11-20",
+  "readTime": "5 min read",
+  "status": "published",
+  "topics": ["ds", "dev"],
+  "projects": ["saas-design-system"],
+  "image": { "src": "/assets/img/posts/tokens-first/hero.jpg", "alt": "…" },
+  "body": "body.md"
+}
+```
+
+- Posts are listed newest first by `date`; `updated` adds an Updated date.
+- `topics` reuse `content/topics/`. The first topic's `hue` colors the post
+  (links, rules, tags, aurora, progress bar); set `"hue"` on the post to
+  override it.
+- `projects` adds Related case studies at the end of the post.
+- `"status": "draft"` builds the page with a Draft badge, noindex and out
+  of the sitemap; `"hidden"` builds nothing. `"sample": true` marks
+  placeholder posts the same way, with a Sample badge.
+- Each `##` heading in `body.md` becomes a link in the post's "In this
+  post" bar. A blockquote at the very top is styled as an editor's note.
+- Hero images go in `src/assets/img/posts/<slug>/` (16:9, about 1600×900).
+
+The three `sample-*` posts are placeholders: delete them before launch.
 
 ### Writing Markdown
 
