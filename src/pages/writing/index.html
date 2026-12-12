@@ -1,0 +1,35 @@
+---
+# Writing index: every published post in content/posts/, newest first, with a
+# topic filter. Cards and chips come from <post-cards> (organisms/post-cards).
+title: Writing | Michael Crowe, Senior Product Designer
+description: Notes on design systems, enterprise UX and how I work, by Michael Crowe.
+scripts: /assets/ui/templates/writing-index/writing-index.js
+---
+<a class="visually-hidden" href="#main">Skip to content</a>
+<div class="page-wrapper writing-page" id="top">
+  <site-header></site-header>
+  <main class="main-wrapper" id="main">
+    <header class="writing-hero">
+      <!-- Three aurora layers in the hues of the topics I write about most. -->
+      <div class="aurora is-ruled is-drift" style="--aurora-hue: 195;" aria-hidden="true"></div>
+      <div class="aurora writing-hero_glow" style="--aurora-hue: 300;" aria-hidden="true"></div>
+      <div class="padding-global">
+        <div class="container-large writing-hero_container">
+          <p class="writing-hero_kicker">Writing</p>
+          <h1 class="writing-hero_title" id="writing-title">Notes from the space between design and code.</h1>
+          <p class="writing-hero_lede">Design systems, enterprise UX and how I work, written down so I can think more clearly and you can see how I think.</p>
+        </div>
+      </div>
+    </header>
+    <section class="section_writing" aria-labelledby="writing-title">
+      <div class="padding-global">
+        <div class="container-large">
+          <post-cards filter feature></post-cards>
+        </div>
+      </div>
+    </section>
+  </main>
+  <site-contact-cta></site-contact-cta>
+  <site-footer></site-footer>
+</div>
+<contact-dialog></contact-dialog>

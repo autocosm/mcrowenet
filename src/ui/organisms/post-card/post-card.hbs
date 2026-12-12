@@ -1,0 +1,16 @@
+<article class="post-card_component post-scope{{#if compact}} is-compact{{/if}}{{#if featured}} is-featured{{/if}}" data-card data-lenses="{{ lenses }}" style="--post-hue: {{ hue }};">
+  {{#unless compact}}
+  <div class="post-card_art" aria-hidden="true">
+    <div class="aurora is-soft" style="--aurora-hue: {{ hue }};"></div>
+    {{#if image}}<img class="post-card_img" src="{{ image }}" alt="" loading="lazy" decoding="async">{{/if}}
+  </div>
+  {{/unless}}
+  <div class="post-card_body">
+    {{#if kicker}}<div class="post-card_kicker">{{ kicker }}</div>{{/if}}
+    {{#if badge}}<span class="badge is-draft">{{ badge }}</span>{{/if}}
+    <h3 class="post-card_title"><a class="post-card_link" href="{{ href }}">{{ title }}</a></h3>
+    {{#unless compact}}{{#if summary}}<p class="post-card_summary">{{ summary }}</p>{{/if}}{{/unless}}
+    {{#if compact}}{{> molecules/post-meta post=post tags=false}}{{/if}}
+    {{#unless compact}}{{> molecules/post-meta post=post}}{{/unless}}
+  </div>
+</article>

@@ -1,0 +1,18 @@
+{
+  "title": "Sample post: write the reflection first",
+  "summary": "Placeholder post for previewing the Writing section. Replace with a real post before launch.",
+  "date": "2026-10-02",
+  "readTime": "3 min read",
+  "status": "draft",
+  "sample": true,
+  "topics": [
+    "process"
+  ],
+  "projects": [],
+  "body": "body.md",
+  "image": {
+    "src": "/assets/img/posts/sample-writing-the-reflection-first/hero.jpg",
+    "alt": "Abstract illustration: a glowing path loops back toward its start past floating notecards, in amber dusk light.",
+    "credit": "Placeholder generated with Figma AI"
+  }
+}

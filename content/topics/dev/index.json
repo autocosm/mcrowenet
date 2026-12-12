@@ -2,6 +2,7 @@
   "name": "Dev",
   "fullName": "Coding & development",
   "sort": 2,
+  "hue": 250,
   "statement": "The handoff is the most expensive step in design",
   "lede": "lede.md",
   "icons": {

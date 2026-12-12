@@ -2,6 +2,7 @@
   "name": "CMS",
   "fullName": "Data & CMS",
   "sort": 4,
+  "hue": 225,
   "statement": "Structure is the design decision that outlives every redesign",
   "lede": "lede.md",
   "icons": {

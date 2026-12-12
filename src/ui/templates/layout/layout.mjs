@@ -60,7 +60,9 @@ export default function layout(page, { site }) {
   ${ogType === "profile" && html`<meta property="profile:first_name" content="${person.givenName}">
   <meta property="profile:last_name" content="${person.familyName}">
   `}${ogType === "article" && html`<meta property="article:author" content="${site.url}/">
-  ${article.section && html`<meta property="article:section" content="${article.section}">
+  ${article.published && html`<meta property="article:published_time" content="${article.published}">
+  `}${article.modified && html`<meta property="article:modified_time" content="${article.modified}">
+  `}${article.section && html`<meta property="article:section" content="${article.section}">
   `}${(article.tags || []).map((t) => html`<meta property="article:tag" content="${t}">
   `)}`}<meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${ogTitle}">

@@ -2,6 +2,7 @@
   "name": "AI",
   "fullName": "Artificial Intelligence & Automation",
   "sort": 12,
+  "hue": 300,
   "statement": "Automate the routine so humans can do the remarkable",
   "lede": "lede.md",
   "icons": {

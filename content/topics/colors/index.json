@@ -2,6 +2,7 @@
   "name": "Color",
   "fullName": "Color science",
   "sort": 5,
+  "hue": 85,
   "statement": "An objective measure of subjective beauty",
   "lede": "lede.md",
   "icons": {

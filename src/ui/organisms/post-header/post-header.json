@@ -1,0 +1,9 @@
+{
+  "level": "organism",
+  "uses": ["molecules/post-meta"],
+  "description": "Post page hero: a ruled aurora band in the post's accent hue with back link, topics kicker, title, summary and post-meta, then the hero image overlapping the band's lower edge. The writing counterpart of organisms/case-hero (no switcher or carousel; light editorial surface instead of case art).",
+  "props": {
+    "post": { "type": "object", "required": true },
+    "hue": { "type": "number", "required": true }
+  }
+}

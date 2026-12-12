@@ -1,0 +1,14 @@
+{
+  "level": "atom",
+  "description": "Decorative aurora: soft OKLCH light from one hue (--aurora-hue, default the brand cyan) and its two neighbours, with film grain. CSS only; place inside a positioned element, before the content. is-ruled adds faint notebook rules (the Writing surface); is-drift animates slowly unless reduced motion is on.",
+  "classes": {
+    "aurora": "absolutely positioned light layer, aria-hidden",
+    "is-ruled": "notebook rules under the light",
+    "is-drift": "slow movement",
+    "is-soft": "quieter, for cards"
+  },
+  "examples": [
+    "<div class=\"aurora is-ruled\" style=\"--aurora-hue: 300\" aria-hidden=\"true\"></div>"
+  ],
+  "a11y": "Decoration only: always aria-hidden, and text above it keeps the page's own contrast."
+}

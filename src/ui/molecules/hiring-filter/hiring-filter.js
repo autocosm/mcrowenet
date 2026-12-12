@@ -24,13 +24,13 @@ export function initLens() {
         for (const card of cards) {
           const match = lens === "all" || (card.dataset.lenses || "").split(/\s+/).includes(lens);
           if (match) shown++;
-          (card.closest(".work_item") || card).classList.toggle("is-hidden", !match);
+          (card.closest(".work_item, [data-filter-item]") || card).classList.toggle("is-hidden", !match);
           card.querySelectorAll(".tag").forEach((t) => t.classList.toggle("is-match", t.dataset.lens === lens));
         }
         if (result) {
           result.textContent = lens === "all"
             ? ""
-            : `Showing ${shown} of ${cards.length} case studies with ${chip.textContent.trim().toLowerCase()} work.`;
+            : `Showing ${shown} of ${cards.length} ${result.dataset.noun || "case studies"} ${result.dataset.noun ? "about" : "with"} ${chip.textContent.trim().toLowerCase()}${result.dataset.noun ? "" : " work"}.`;
         }
       };
 

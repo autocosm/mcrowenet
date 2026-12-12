@@ -1,0 +1,6 @@
+.post-meta { display: grid; gap: var(--space-3); }
+.post-meta_line { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; color: var(--color-ink-soft); font-size: var(--step-small); }
+.post-meta_tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+/* Each topic tag carries its topic's hue (content/topics/<slug>/index.json). */
+.post-meta_tag { position: relative; z-index: 4; border-color: oklch(0.82 0.07 var(--tag-hue)); background: oklch(0.97 0.02 var(--tag-hue)); color: oklch(0.42 0.1 var(--tag-hue)); }
+.u-theme-dark .post-meta_tag { border-color: oklch(0.42 0.07 var(--tag-hue)); background: oklch(0.25 0.04 var(--tag-hue)); color: oklch(0.86 0.08 var(--tag-hue)); }
