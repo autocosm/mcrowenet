@@ -41,6 +41,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeItem } from "./lib/content.mjs";
+import { htmlToMarkdown } from "./lib/html-to-markdown.mjs";
 
 const exportDir = process.argv[2];
 if (!exportDir) {
@@ -53,7 +54,7 @@ const outRoot = fileURLToPath(new URL("../content", import.meta.url));
 const RICH_TEXT = {
   projects: ["sections.*", "gallery.*.content"],
   topics: ["lede"],
-  workplaces: ["positions.*.highlights", "positions.*.inDepth"],
+  workplaces: ["positions.*.inDepth"],
 };
 
 const load = (name) => {
@@ -104,6 +105,19 @@ const html = (s) =>
         .replace(/\n{2,}/g, "\n")
         .trim() + "\n"
     : null;
+
+/**
+ * Rich text -> an array of strings, one per bullet (or per paragraph when it
+ * has no bullets). Inline Markdown such as **bold** and links stays in the text.
+ */
+const listItems = (s) => {
+  if (typeof s !== "string" || !s.trim()) return [];
+  const md = htmlToMarkdown(s);
+  const bullet = /^\s*[-*+]\s+/;
+  const lines = md.split("\n");
+  if (lines.some((l) => bullet.test(l))) return lines.filter((l) => bullet.test(l)).map((l) => l.replace(bullet, "").trim());
+  return md.split(/\n\s*\n/).map((p) => p.replace(/<br>\s*$/, "").replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
+};
 
 const clean = (o) => {
   if (Array.isArray(o)) return o.map(clean);
@@ -243,7 +257,7 @@ const positionsOf = (workplaceId) =>
         end: f["date-end"],
         withinOneYear: f["range-within-1-year"] ?? false,
         hideWorkLinks: f["hide-work-links"] ?? false,
-        highlights: html(f.highlights),
+        highlights: listItems(f.highlights),
         inDepth: html(f["what-i-learned"]),
         webflowId: it.id,
       };

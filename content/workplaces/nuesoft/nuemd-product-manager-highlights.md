@@ -1,4 +1,0 @@
-- Groomed backlog, supervised assignments to 6-8 UI designers, prioritized features, and planned releases.
-- Wrote 20+ software requirement specifications (SRS) for feature enhancements.
-- Conducted interviews with internal and external clients to test and validate user experience (UX) designs.
-- Shipped 4 releases of internally-developed customer relationship management (CRM) tool.

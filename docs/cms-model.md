@@ -65,8 +65,8 @@ fall back to `oklch(0.57 0.195 <hue>)` and `oklch(0.85 0.16 <hue>)`.
 
 ## Workplaces → `content/workplaces/<slug>` (no pages)
 
-`name, location, description, startYear, positions[]`. A workplace with
-position rich text is a folder (`index.json` plus Markdown files); one
+`name, location, description, startYear, positions[]`. A workplace with a
+position `inDepth` is a folder (`index.json` plus Markdown files); one
 without is a single `<slug>.json`.
 
 Each workplace holds its **positions** (Webflow's Positions collection), most
@@ -81,7 +81,8 @@ don't list their projects:
 | `type` | `employer`, `client`, `school`, `volunteer`, `personal` |
 | `current, start, end, withinOneYear` | Dates; `years` is computed from `start`/`end` |
 | `hideWorkLinks` | Webflow flag, kept |
-| `highlights`, `inDepth` | Markdown files named `<position-slug>-highlights.md`, `<position-slug>-in-depth.md` |
+| `highlights[]` | Résumé bullets, one string each; inline Markdown (`**bold**`, links) allowed |
+| `inDepth` | Markdown file named `<position-slug>-in-depth.md` |
 
 The position with no Webflow workplace (Personal Project) is under
 `independent.json`.

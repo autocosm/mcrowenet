@@ -1,5 +1,0 @@
-- Built and documented first ever **design system** in 15+ years for mature SaaS product.
-- Migrated marketing website from no-code platform to in-house servers, reducing annual cost by 35%.
-- Shipped 4 major UI releases parallel to ongoing development priorities, reducing turnaround from 12 to 3 months.
-- Published 20+ token and Figma component specifications to Confluence for developer reusability.
-- Developed, refactored, and maintained 5,000+ lines of HTML & CSS within a C#/.NET framework.

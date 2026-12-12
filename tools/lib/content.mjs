@@ -122,7 +122,7 @@ function expand(item, pattern) {
 /**
  * File name for a rich text field: sections.problem -> problem.md,
  * gallery.0.content -> gallery-1.md, and for a list item that has a slug,
- * positions.0.highlights -> <slug>-highlights.md.
+ * positions.0.inDepth -> <slug>-in-depth.md.
  */
 function mdName(keys, data) {
   const named = keys.filter((k) => typeof k === "string");
