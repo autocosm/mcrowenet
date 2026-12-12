@@ -52,7 +52,7 @@ const outRoot = fileURLToPath(new URL("../content", import.meta.url));
 
 // Rich text fields per collection (after mapping), written as Markdown files.
 const RICH_TEXT = {
-  projects: ["sections.*", "gallery.*.content"],
+  projects: ["sections.*", "sections.gallery.*.content"],
   topics: ["lede"],
   workplaces: ["positions.*.inDepth"],
 };
@@ -137,8 +137,18 @@ const clean = (o) => {
 
 let written = 0;
 
+// Project chapter files are numbered in page order: 0-overview.md … 4a-gallery.md … 8-reflection.md.
+const PROJECT_MD = { overview: "0", problem: "1", insight: "2", decision: "3", delivery: "5", validation: "6", impact: "7", reflection: "8" };
+const MD_NAMES = {
+  projects: (keys) => {
+    if (keys[0] !== "sections") return null;
+    if (keys[1] === "gallery") return `4${"abcdefgh"[keys[2]]}-gallery.md`;
+    return PROJECT_MD[keys[1]] ? `${PROJECT_MD[keys[1]]}-${keys[1]}.md` : null;
+  },
+};
+
 function write(collection, item, data) {
-  written += writeItem(outRoot, collection, clean({ ...data, webflowId: item.id }), RICH_TEXT[collection]).length;
+  written += writeItem(outRoot, collection, clean({ ...data, webflowId: item.id }), RICH_TEXT[collection], MD_NAMES[collection]).length;
 }
 
 // ---------------------------------------------------------------- FIELD MAPS
@@ -208,18 +218,18 @@ for (const it of raw.projects) {
       problem: html(f["1-problem"]),
       insight: html(f["2-research-insight"]),
       decision: html(f["3-decisions"]),
+      gallery: [1, 2, 3, 4]
+        .map((n) => ({
+          eyebrow: f[`gallery-${n}-eyebrow`],
+          title: f[`gallery-${n}-title`],
+          content: html(f[`gallery-${n}-content`]),
+        }))
+        .filter((g) => g.title || g.content),
       delivery: html(f["4-build"]),
       validation: html(f["5-proof"]),
       impact: html(f["6-reflection"]),
       reflection: html(f.conclusion),
     },
-    gallery: [1, 2, 3, 4]
-      .map((n) => ({
-        eyebrow: f[`gallery-${n}-eyebrow`],
-        title: f[`gallery-${n}-title`],
-        content: html(f[`gallery-${n}-content`]),
-      }))
-      .filter((g) => g.title || g.content),
   });
 }
 

@@ -107,36 +107,36 @@
     }
   ],
   "sections": {
-    "overview": "overview.md",
-    "problem": "problem.md",
-    "insight": "insight.md",
-    "decision": "decision.md",
-    "delivery": "delivery.md",
-    "validation": "validation.md",
-    "impact": "impact.md",
-    "reflection": "reflection.md"
+    "overview": "0-overview.md",
+    "problem": "1-problem.md",
+    "insight": "2-insight.md",
+    "decision": "3-decision.md",
+    "gallery": [
+      {
+        "eyebrow": "Website",
+        "title": "I rebuilt the website to send each family to the right class",
+        "content": "4a-gallery.md"
+      },
+      {
+        "eyebrow": "Process Automation",
+        "title": "I mapped eight weeks of follow-up for every kind of lead",
+        "content": "4b-gallery.md"
+      },
+      {
+        "eyebrow": "Branding",
+        "title": "I put real students at the center of the brand",
+        "content": "4c-gallery.md"
+      },
+      {
+        "eyebrow": "Social Media",
+        "title": "I turned social posts into proof of the school's culture",
+        "content": "4d-gallery.md"
+      }
+    ],
+    "delivery": "5-delivery.md",
+    "validation": "6-validation.md",
+    "impact": "7-impact.md",
+    "reflection": "8-reflection.md"
   },
-  "gallery": [
-    {
-      "eyebrow": "Website",
-      "title": "I rebuilt the website to send each family to the right class",
-      "content": "gallery-1.md"
-    },
-    {
-      "eyebrow": "Process Automation",
-      "title": "I mapped eight weeks of follow-up for every kind of lead",
-      "content": "gallery-2.md"
-    },
-    {
-      "eyebrow": "Branding",
-      "title": "I put real students at the center of the brand",
-      "content": "gallery-3.md"
-    },
-    {
-      "eyebrow": "Social Media",
-      "title": "I turned social posts into proof of the school's culture",
-      "content": "gallery-4.md"
-    }
-  ],
   "webflowId": "687fff79a20a2006838eded2"
 }

@@ -106,36 +106,36 @@
     }
   ],
   "sections": {
-    "overview": "overview.md",
-    "problem": "problem.md",
-    "insight": "insight.md",
-    "decision": "decision.md",
-    "delivery": "delivery.md",
-    "validation": "validation.md",
-    "impact": "impact.md",
-    "reflection": "reflection.md"
+    "overview": "0-overview.md",
+    "problem": "1-problem.md",
+    "insight": "2-insight.md",
+    "decision": "3-decision.md",
+    "gallery": [
+      {
+        "eyebrow": "Brand",
+        "title": "I replaced scattered values and wording with shared tokens and rules",
+        "content": "4a-gallery.md"
+      },
+      {
+        "eyebrow": "Elements & Components",
+        "title": "I made semantic purpose, hierarchy, and state reusable",
+        "content": "4b-gallery.md"
+      },
+      {
+        "eyebrow": "Layouts",
+        "title": "I gave dense screens a repeatable layout",
+        "content": "4c-gallery.md"
+      },
+      {
+        "eyebrow": "Front-End Code",
+        "title": "I rebuilt the CSS and markup under the interface",
+        "content": "4d-gallery.md"
+      }
+    ],
+    "delivery": "5-delivery.md",
+    "validation": "6-validation.md",
+    "impact": "7-impact.md",
+    "reflection": "8-reflection.md"
   },
-  "gallery": [
-    {
-      "eyebrow": "Brand",
-      "title": "I replaced scattered values and wording with shared tokens and rules",
-      "content": "gallery-1.md"
-    },
-    {
-      "eyebrow": "Elements & Components",
-      "title": "I made semantic purpose, hierarchy, and state reusable",
-      "content": "gallery-2.md"
-    },
-    {
-      "eyebrow": "Layouts",
-      "title": "I gave dense screens a repeatable layout",
-      "content": "gallery-3.md"
-    },
-    {
-      "eyebrow": "Front-End Code",
-      "title": "I rebuilt the CSS and markup under the interface",
-      "content": "gallery-4.md"
-    }
-  ],
   "webflowId": "60585169590b8ccfb389a3d0"
 }

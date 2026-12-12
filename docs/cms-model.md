@@ -9,7 +9,7 @@ content/
   projects/
     daysheet-app/                    an item with rich text is a folder:
       index.json                       its structured fields (JSON)
-      overview.md  problem.md  …       one Markdown file per rich text field
+      0-overview.md  1-problem.md  …   one Markdown file per rich text field, in page order
   topics/
     ds.json                          an item with no rich text is one file
 ```
@@ -47,15 +47,15 @@ content/
 | `carousel[]` | hero carousel slides | `{src, alt, caption, orientation: mobile/desktop}` |
 | `outcomes[]` | outcome 1–2 | `{value, label, method}` metric cards |
 | `personas[]` | Personas (Case study project → this project), by sort | `{name, role, avatar{src}, problemShort, outcomeShort}`; Problem short shows after Insight, Outcome short after Impact |
-| `sections.overview` | stage-content | Rich text: `overview.md` |
-| `sections.problem` | 1-problem | `problem.md` |
-| `sections.insight` | 2-research-insight | `insight.md` |
-| `sections.decision` | 3-decisions | `decision.md` |
-| `sections.delivery` | 4-build | `delivery.md` |
-| `sections.validation` | 5-proof | `validation.md` |
-| `sections.impact` | 6-reflection | `impact.md` |
-| `sections.reflection` | conclusion | `reflection.md` |
-| `gallery[]` | gallery 1–4 | `{eyebrow, title, content: "gallery-1.md"}` → "Build" chapter |
+| `sections.overview` | stage-content | Rich text: `0-overview.md` |
+| `sections.problem` | 1-problem | `1-problem.md` |
+| `sections.insight` | 2-research-insight | `2-insight.md` |
+| `sections.decision` | 3-decisions | `3-decision.md` |
+| `sections.gallery[]` | gallery 1–4 | `{eyebrow, title, content: "4a-gallery.md"}` (`4a`…`4d`) → "Build" chapter |
+| `sections.delivery` | 4-build | `5-delivery.md` |
+| `sections.validation` | 5-proof | `6-validation.md` |
+| `sections.impact` | 6-reflection | `7-impact.md` |
+| `sections.reflection` | conclusion | `8-reflection.md` |
 
 Empty chapters are skipped and the rest renumbered, as on Webflow.
 

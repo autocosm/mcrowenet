@@ -35,7 +35,7 @@ const hasText = (s) => typeof s === "string" && s.trim() !== "";
 
 function chaptersOf(p) {
   const s = p.sections || {};
-  const gallery = (p.gallery || []).filter((g) => g.title || g.content);
+  const gallery = (s.gallery || []).filter((g) => g.title || g.content);
   return [
     { id: "problem", label: "Problem", html: s.problem },
     { id: "insight", label: "Insight", html: s.insight },
