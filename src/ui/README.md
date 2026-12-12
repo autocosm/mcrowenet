@@ -9,13 +9,14 @@ levels.
 | --- | --- | --- |
 | `tokens/` | Named decisions: color ramps and semantic colors, type, space, radius | `tokens.css` |
 | `base/` | Reset, element defaults, layout utilities (in file-name order) | `0-reset.css`, `1-base.css`, `2-layout.css` |
-| `atoms/` | One element | button, badge, chip, tag, text-link, status-pill, icon, resume-link |
-| `molecules/` | A few atoms doing one job | theme-switch, fact-list, metric-card, persona-card, artifact, artifact-index, case-switch, case-inset, color-ramp, hiring-filter, toast |
-| `organisms/` | A section of a page | site-header, subnav, site-contact-cta, site-footer, contact-dialog, case-card, case-cards, case-hero, case-summary, case-chapter, case-pager, rich-text, image-viewer |
-| `templates/` | Page skeletons and their glue | layout, case-study, home, design-system |
+| `atoms/` | One element | button, badge, chip, tag, text-link, status-pill, icon, resume-link, aurora |
+| `molecules/` | A few atoms doing one job | theme-switch, fact-list, metric-card, persona-card, artifact, artifact-index, case-switch, case-inset, color-ramp, hiring-filter, post-meta, toast |
+| `organisms/` | A section of a page | site-header, subnav, site-contact-cta, site-footer, contact-dialog, case-card, case-cards, case-hero, case-summary, case-chapter, case-pager, post-card, post-cards, post-header, rich-text, image-viewer |
+| `templates/` | Page skeletons and their glue | layout, case-study, post, home, writing-index, design-system |
 
 Pages themselves are `src/pages/*.html` (hand-written) and the items in
-`content/` (one page per project, through `templates/case-study`).
+`content/` (one page per project, through `templates/case-study`, and one
+per post, through `templates/post`).
 
 ## A component folder
 

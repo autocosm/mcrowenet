@@ -19,7 +19,8 @@ Webflow project through its API (site `5e9695a1cd7c08156b4c26a7`).
 | `/404` | `src/pages/404.html` | Placeholder wording |
 | `/401` password page, `/search` | — | Dropped (not needed on a static host) |
 | `/template` (draft) | — | Dropped |
-| Unpublished templates (Personas, Topics, Positions/experience, Workplaces, References, Posts/blog…) | — | Data only, no pages |
+| Unpublished templates (Personas, Topics, Positions/experience, Workplaces, References…) | — | Data only, no pages |
+| Posts/blog (placeholders only) | `content/posts/` + `src/ui/templates/post/`, `src/pages/writing/index.html` | New: Writing at `/writing/`, built in the repo |
 
 URLs now end in a slash (`/project/saas-design-system/`). Every case study
 is its own HTML file (`dist/project/<slug>/index.html`), so
