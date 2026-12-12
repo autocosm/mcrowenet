@@ -1,0 +1,23 @@
+{
+  "level": "molecule",
+  "description": "Inset illustration: a small UI panel per case study scene, drawn in HTML over a card's or hero's art. Ported from the Webflow illustration library. Nothing includes it today (the live cards show thumbnail images); include it inside .case-card_art to bring the panels back. A [data-ramp] inside is filled by molecules/color-ramp.",
+  "props": {
+    "scene": {
+      "type": "string",
+      "required": true,
+      "enum": [
+        "cathlab",
+        "dojang",
+        "nightroad",
+        "hospital",
+        "cabin",
+        "faxdesk"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "scene": "cathlab"
+    }
+  ]
+}

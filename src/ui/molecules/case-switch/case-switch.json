@@ -1,0 +1,33 @@
+{
+  "level": "molecule",
+  "description": "\"Switch case study\" menu with its toggle. The block passed in is the toggle's content. Behaviour: case-switch.js (initCaseSwitch).",
+  "props": {
+    "id": {
+      "type": "string",
+      "required": true,
+      "note": "menu id, referenced by aria-controls"
+    },
+    "where": {
+      "type": "string",
+      "required": true,
+      "enum": [
+        "hero",
+        "pager"
+      ]
+    },
+    "current": {
+      "type": "string",
+      "note": "slug of the page's case study (aria-current)"
+    },
+    "label": {
+      "type": "string",
+      "note": "aria-label for the toggle when its content isn't a full label"
+    },
+    "end": {
+      "type": "boolean",
+      "default": false,
+      "note": "align the menu to the end (pager)"
+    }
+  },
+  "a11y": "The toggle has aria-expanded and aria-controls; the current case has aria-current=page."
+}

@@ -1,0 +1,31 @@
+<article class="case-card_component{{#if wide}} is-wide{{/if}}" data-card data-lenses="{{ lenses }}"{{#if scene}} data-scene="{{ scene }}"{{/if}} style="{{ style }}">
+  <div class="case-card_art" aria-hidden="true">
+    {{#if thumbnail}}<img class="case-card_broll" src="{{ thumbnail }}" alt="" loading="lazy" decoding="async">{{/if}}
+    <div class="case-card_tone"></div>
+    <div class="case-card_shade"></div>
+    <div class="case-card_sheen"></div>
+    <div class="case-card_scrim"></div>
+    {{! No inset panel. To bring them back, include molecules/case-inset here with scene=scene and add it to "uses". }}
+    <a class="case-card_art-link" href="{{ href }}" tabindex="-1" aria-hidden="true"></a>
+  </div>
+  <div class="case-card_body">
+    {{#if kicker}}<div class="case-pager_kicker">{{ kicker }}</div>{{/if}}
+    <div class="case-card_meta">
+      {{#if badge}}<span class="badge is-draft">{{ badge }}</span>{{/if}}
+      <span class="case-card_client"><span class="case-card_marker"></span><span>{{ client }}</span></span>
+      {{#if years}}<span aria-hidden="true">/</span><span>{{ years }}</span>{{/if}}
+    </div>
+    <h3 class="case-card_title"><a class="case-card_title-link" href="{{ href }}">{{ headline }}</a></h3>
+    {{#if tldr}}<p class="case-card_problem">{{ tldr }}</p>{{/if}}
+    {{#unless compact}}
+    {{> molecules/fact-list accent=true rows=facts}}
+    <div class="case-card_tags">
+      {{#each lensTags}}<span class="tag" data-lens="{{ key }}">{{ label }}</span>{{/each}}
+    </div>
+    {{/unless}}
+    <div class="case-card_links">
+      <a class="button is-accent" href="{{ href }}">{{ cta }}</a>
+      {{#if readTime}}<div class="case-card_read-time">{{ readTime }}</div>{{/if}}
+    </div>
+  </div>
+</article>

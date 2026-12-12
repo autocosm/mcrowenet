@@ -1,0 +1,4 @@
+<dl class="fact-list{{#if accent}} is-accent{{/if}}">
+  {{#each rows}}<div class="fact-list_row{{#if compact}} is-compact{{/if}}"><dt class="fact-list_label">{{ label }}</dt><dd class="fact-list_value{{#if variant}} is-{{ variant }}{{/if}}">{{ value }}</dd></div>
+  {{/each}}
+</dl>

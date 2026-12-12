@@ -1,0 +1,18 @@
+<section class="case-pager_component" aria-labelledby="keep-reading">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="case-pager_head">
+        <h2 class="case-pager_title" id="keep-reading">Keep reading</h2>
+        {{#> molecules/case-switch id="case-switch-menu-pager" where="pager" end=true current=slug}}
+        <span>All case studies</span>{{> atoms/icon name="chevron"}}
+        {{/molecules/case-switch}}
+      </div>
+      <div class="case-pager_grid{{#if single}} is-single{{/if}}">
+        <div class="case-pager_item is-next">{{> organisms/case-card project=next kicker="Next case study" wide=true compact=true}}</div>
+        {{#if prev}}
+        <div class="case-pager_item is-prev">{{> organisms/case-card project=prev kicker="Previous case study" compact=true}}</div>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</section>

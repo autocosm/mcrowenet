@@ -1,0 +1,37 @@
+/* ui/atoms/tag/tag.css */
+
+.tag_icon {
+  width: 20px;
+  height: 20px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  opacity: 0.85;
+  object-fit: contain;
+}
+
+.tag {
+  display: inline-block;
+  font-weight: 500;
+  border: 1px solid var(--color-line);
+  font-size: var(--step-tiny);
+  color: var(--color-ink-soft);
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
+.tag.is-match {
+  font-weight: 600;
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent-line);
+}
+
+.tag.is-icon {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-surface-hi);
+  color: var(--color-ink);
+  font-size: var(--step-small);
+  column-gap: 6px;
+  padding: 3px var(--space-3) 3px 6px;
+}

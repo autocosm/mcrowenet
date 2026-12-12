@@ -1,0 +1,4 @@
+{
+  "level": "organism",
+  "description": "\"Zoom mode\" image viewer for rich text figures and image groups: Previous/Next, dots, swipe. Behaviour: image-viewer.js (initImageViewer, openImage)."
+}

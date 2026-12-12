@@ -1,0 +1,11 @@
+{
+  "level": "atom",
+  "description": "Short status label, e.g. the Draft badge on a case card.",
+  "classes": {
+    "badge": "base",
+    "is-draft": "draft case study"
+  },
+  "examples": [
+    "<span class=\"badge is-draft\">Draft</span>"
+  ]
+}

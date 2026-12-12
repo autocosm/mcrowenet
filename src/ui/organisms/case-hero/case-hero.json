@@ -1,0 +1,15 @@
+{
+  "level": "organism",
+  "uses": [
+    "molecules/case-switch",
+    "atoms/icon",
+    "organisms/case-summary"
+  ],
+  "description": "Case study hero: case switcher, headline, lede, art, optional screen carousel, and the summary. Behaviour: hero-carousel.js (initHeroCarousel).",
+  "props": {
+    "project": {
+      "type": "object",
+      "required": true
+    }
+  }
+}

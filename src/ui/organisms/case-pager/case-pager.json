@@ -1,0 +1,15 @@
+{
+  "level": "organism",
+  "uses": [
+    "molecules/case-switch",
+    "atoms/icon",
+    "organisms/case-card"
+  ],
+  "description": "\"Keep reading\": next (and previous) case study cards, plus the All case studies menu. Needs at least two published case studies.",
+  "props": {
+    "project": {
+      "type": "object",
+      "required": true
+    }
+  }
+}

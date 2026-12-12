@@ -1,0 +1,4 @@
+{
+  "level": "template",
+  "description": "The <html>/<head> shell every page shares (layout.mjs, written with html``), and site.js, the behaviour every page loads: theme switch and contact dialog."
+}

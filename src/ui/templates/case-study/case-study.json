@@ -1,0 +1,4 @@
+{
+  "level": "template",
+  "description": "One page per project at /project/<slug>/ (case-study.mjs, the collection template). Places subnav, case hero, chapters and pager; sets the case hue and the SEO head. Behaviour: case-study.js."
+}

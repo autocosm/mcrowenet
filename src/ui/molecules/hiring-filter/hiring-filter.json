@@ -1,0 +1,4 @@
+{
+  "level": "molecule",
+  "description": "The home page's hiring filter (\"lens\"): chips that dim case cards whose data-lenses don't match. Behaviour only (initLens); the markup is in src/pages/index.html and its styles in templates/home."
+}

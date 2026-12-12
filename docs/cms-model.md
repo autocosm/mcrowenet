@@ -91,7 +91,7 @@ The position with no Webflow workplace (Personal Project) is under
 
 `name, fullName, sort, statement, lede [lede.md], icons{default, faded, large}`.
 
-## Derived at build time (`caseMeta()` in `src/templates/lib/cms.mjs`)
+## Derived at build time (`caseMeta()` in `src/lib/cms.mjs`)
 
 The Webflow pages computed these in the browser from hidden nested lists;
 `caseMeta()` computes them from the content while the site builds.

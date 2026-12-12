@@ -1,0 +1,28 @@
+/* ui/organisms/site-footer/site-footer.css
+ * Ported from the Webflow site (mcrowe.net). Generated from Webflow class styles
+ * and custom-code embeds; tokens renamed to tokens.css names. Refine freely.
+ * Breakpoints match Webflow: 991px (tablet), 767px (phone landscape), 479px (phone).
+ */
+
+.footer_component {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: rgba(255,255,255,0.08);
+  background-color: #0C1420;
+  color: #A9B4BF;
+  font-size: var(--step-small);
+}
+
+.footer_row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  grid-row-gap: var(--space-3);
+  grid-column-gap: var(--space-6);
+}
+
+.footer_link {
+  color: var(--color-inverse-link);
+}

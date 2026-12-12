@@ -77,25 +77,24 @@ src/
     index.html                 home page             -> /
     design-system/index.html   design system         -> /design-system/
     404.html                   not found             -> /404.html
-  templates/                   run at build time only, never in the browser
-    layout.mjs                 the <html>/<head> shell every page shares
-    collections/               one page per CMS item
-      project.mjs              -> /project/<slug>/
-    components/                tags usable in pages: <site-header>, <site-footer>,
-                               <site-contact-cta>, <contact-dialog>, <case-cards>, <resume-link>
-    partials/                  pieces the templates share: case card, subnav, persona card…
-    lib/                       html`` helper, joins between collections, icons
-  assets/                      copied into dist/assets/
-    css/main.css               imports every stylesheet; the build bundles them into one file
-    js/site.js                 behaviour on every page: theme switch, contact dialog
-    js/pages/                  behaviour per page: home, project, design-system
-    js/ui/                     the behaviours themselves (subnav, filter, carousel, image viewer…)
-    img/ fonts/
+  ui/                          the components, by Atomic Design level (see src/ui/README.md)
+    tokens/tokens.css          design tokens
+    base/                      reset, element defaults, layout utilities
+    atoms/<name>/              button, badge, tag, icon, resume link…
+    molecules/<name>/          theme switch, fact list, persona card, case switcher…
+    organisms/<name>/          site header, case card, case hero, contact dialog…
+    templates/<name>/          layout (the <head>), case study (one page per project),
+                               home, design system
+                               each folder: <name>.json contract, .hbs markup,
+                               .mjs view model, .css, .js
+  lib/                         build-time helpers: html``, SEO head, joins between collections
+  assets/                      copied into dist/assets/ as they are: img/ fonts/ docs/
 tools/
   build.mjs                    the build
   serve.mjs                    local preview server with rebuild on save
   import-webflow-cms.mjs       Webflow CMS export -> content/
-  lib/                         Markdown renderer, HTML-to-Markdown converter, content loader
+  lib/                         content loader, Markdown renderer, HTML-to-Markdown,
+                               hbs.mjs (the template engine), ui.mjs (the component registry)
 dist/                          the built site (not committed; made by the build)
 docs/                          CMS model and migration notes
 reference/webflow/             the original Webflow scripts, kept for porting
@@ -106,17 +105,22 @@ reference/webflow/             the original Webflow scripts, kept for porting
 `tools/build.mjs`, in order:
 
 1. **Loads `content/`.** Every JSON file is read, and each `"field": "name.md"`
-   value is replaced by that Markdown file rendered to HTML.
-2. **Copies `src/assets/`** to `dist/assets/`. `main.css` and the stylesheets
-   it `@import`s become one file, so the browser makes one request for CSS.
+   value is replaced by that Markdown file rendered to HTML. **Loads
+   `src/ui/`** and checks every component's contract (see below).
+2. **Copies `src/assets/`** to `dist/assets/`. Every stylesheet in `src/ui/`
+   becomes one file, `assets/css/main.css`, in Atomic Design order: tokens,
+   base, atoms, molecules, organisms, templates. The components' browser
+   modules are copied to `assets/ui/`.
 3. **Builds pages.** Each HTML file in `src/pages/` becomes a page at the same
-   path. Each template in `src/templates/collections/` makes one page per
-   item in its collection (projects whose status is `hidden` are skipped).
+   path. Each collection template (`src/ui/templates/case-study/case-study.mjs`)
+   makes one page per item in its collection (projects whose status is
+   `hidden` are skipped).
 4. **Fills in components.** Tags like `<site-header></site-header>` are
-   replaced by their HTML from `src/templates/components/`, and
-   `{{ site.linkedin }}` by the value from `content/site.json`.
-5. **Writes** each page inside `src/templates/layout.mjs` to `dist/`, plus a
-   `sitemap.xml`, and warns about any link to a page that doesn't exist.
+   replaced by that component's HTML, and `{{ site.linkedin }}` by the value
+   from `content/site.json`.
+5. **Writes** each page inside `src/ui/templates/layout/layout.mjs` to `dist/`,
+   plus `sitemap.xml` and `llms.txt`, and warns about any link to a page that
+   doesn't exist.
 
 ## Editing content
 
@@ -186,7 +190,7 @@ block on top for its `<head>`:
 ---
 title: Design system | Michael Crowe
 description: Tokens, components, and build notes for the portfolio.
-scripts: /assets/js/pages/design-system.js
+scripts: /assets/ui/templates/design-system/design-system.js
 ---
 <a class="visually-hidden" href="#main">Skip to content</a>
 <div class="page-wrapper" id="top">
@@ -203,22 +207,42 @@ preview), `scripts` (page JavaScript), `noindex: true`. Lines starting with
 becomes `/about/`. Other files in `src/pages/` (a `robots.txt`, a favicon)
 are copied to the same place in `dist/` unchanged.
 
-### Templates and components
+### Components
 
-Templates are JavaScript template literals that run during the build. The
-`html` helper escapes values and joins lists:
+Everything visual is a component in `src/ui/`, sorted by
+[Atomic Design](https://atomicdesign.bradfrost.com/) level: **atoms** (one
+element), **molecules** (a few atoms doing one job), **organisms** (a section
+of a page) and **templates** (page skeletons). A component is a folder:
 
-```js
-html`<h3>${p.headline}</h3>
-     <ul>${p.topics.map((t) => html`<li>${t}</li>`)}</ul>`
+```
+src/ui/molecules/persona-card/
+  persona-card.json   contract: level, description, props, what it includes
+  persona-card.hbs    markup, with {{ holes }} for values
+  persona-card.mjs    view model: shapes the data for the markup (optional)
+  persona-card.css    styles (optional)
 ```
 
-To make a new component, add `src/templates/components/<name-with-hyphen>.mjs`
-(see the [README there](src/templates/components/README.md)). To give
-another collection its own pages, add a template to
-`src/templates/collections/`, modelled on `project.mjs`: it names the
-collection, which items get pages, each page's path, and returns the page's
-title, description and body.
+Markup uses a small handlebars-style syntax (`{{ value }}`, `{{#if}}`,
+`{{#each}}`, `{{> atoms/icon name="sun"}}` to include another component). It
+has no logic on purpose: anything that computes, joins or formats goes in the
+view model. Glue that decides what goes on a page (the `<head>`, which
+chapters a case study has) is JavaScript with `html` tagged template literals,
+in `src/ui/templates/`. Both escape values the same way.
+
+Use a component as a tag in a page or Markdown (`<site-footer></site-footer>`)
+when its contract says `"tag": true`, or from a template literal with
+`ui("organisms/case-hero", { project })`.
+
+The build checks the rules and stops with the file and the reason when one
+breaks: a component only includes its own level or lower, lists what it
+includes in `uses`, and gets only the props its contract names, with the
+right types. How to add one, the template syntax and every rule:
+[`src/ui/README.md`](src/ui/README.md).
+
+To give another collection its own pages, add
+`src/ui/templates/<name>/<name>.mjs` modelled on `case-study.mjs`: it names
+the collection, which items get pages, each page's path, and returns the
+page's title, description and body.
 
 ## Syncing from Webflow
 

@@ -1,0 +1,51 @@
+/* ui/molecules/metric-card/metric-card.css */
+
+.metric_card {
+  display: flex;
+  flex-direction: column;
+  grid-row-gap: var(--space-2);
+  grid-column-gap: var(--space-2);
+}
+
+.metric_value {
+  color: var(--accent-ink);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.75rem, 1.406rem + 3.44vw, 4.5rem);
+}
+
+.metric_label {
+  font-size: var(--step-0);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.metric_method {
+  margin-top: var(--space-2);
+  margin-bottom: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--step-small);
+  line-height: var(--leading-small);
+}
+
+.metric_card:has(.metric_value.w-dyn-bind-empty), .case-figure:has(.w-dyn-bind-empty), .case-chapter.is-empty, .subnav_item.is-empty {
+  display:none;
+}
+
+.case-page .metric_method.w-dyn-bind-empty, .case-page .tag.w-dyn-bind-empty, .case-page .artifact_eyebrow.w-dyn-bind-empty {
+  display:none;
+}
+
+.case-page .metric_method {
+  margin:var(--space-2) 0 0;
+  font-size:var(--step-tiny);
+  line-height:var(--leading-small);
+  font-weight:400;
+  color:var(--color-ink-soft);
+}
+
+.case-page .metric_method.w-dyn-bind-empty {
+  display:none;
+}

@@ -1,0 +1,23 @@
+{
+  "level": "atom",
+  "description": "Inline SVG icon from icons.mjs. Uses currentColor, so it follows the text color.",
+  "props": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "enum": [
+        "brandMark",
+        "sun",
+        "moon",
+        "close",
+        "chevron",
+        "download"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "name": "sun"
+    }
+  ]
+}

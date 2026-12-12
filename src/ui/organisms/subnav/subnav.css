@@ -1,0 +1,147 @@
+/* ui/organisms/subnav/subnav.css
+ * Ported from the Webflow site (mcrowe.net). Generated from Webflow class styles
+ * and custom-code embeds; tokens renamed to tokens.css names. Refine freely.
+ * Breakpoints match Webflow: 991px (tablet), 767px (phone landscape), 479px (phone).
+ */
+
+.subnav_component {
+  position: sticky;
+  top: 68px;
+  z-index: 39;
+  backdrop-filter: saturate(150%) blur(16px);
+  background-color: color-mix(in oklab,var(--color-paper) 84%,transparent);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.subnav_container {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  column-gap: var(--space-4);
+}
+
+.subnav_list {
+  display: flex;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  align-items: center;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: auto;
+  list-style-type: none;
+  column-gap: 2px;
+  min-width: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.subnav_item {
+  margin: 0;
+  padding: 0;
+}
+
+.subnav_link {
+  display: inline-flex;
+  align-items: baseline;
+  transition: color 200ms ease,background-color 200ms ease,box-shadow 200ms ease;
+  color: var(--color-ink-soft);
+  font-size: var(--step-small);
+  line-height: 1.3;
+  font-weight: 500;
+  text-decoration: none;
+  column-gap: 6px;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.subnav_link:hover {
+  color: var(--color-ink);
+  background-color: color-mix(in oklab,var(--color-ink) 5%,transparent);
+}
+
+.subnav_num {
+  font-size: 0.78rem;
+}
+
+.subnav_progress {
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+}
+
+.subnav_progress-bar {
+  width: 0%;
+  height: 100%;
+  background-color: var(--color-brand);
+}
+
+@media screen and (max-width: 767px) {
+  .subnav_container {
+    margin-right: -0.5rem;
+    margin-left: -0.5rem;
+  }
+}
+
+html:has(.subnav_component) {
+  scroll-padding-top: 128px;
+}
+
+/* ---------- Subnav ---------- */
+
+.subnav_list {
+  scrollbar-width: none;
+}
+
+.subnav_list::-webkit-scrollbar {
+  display: none;
+}
+
+.subnav_link.is-current {
+  color: var(--color-ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--accent, var(--color-brand));
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.subnav_link:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.subnav_num {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in oklab, var(--color-ink-soft) 80%, transparent);
+}
+
+.subnav_link.is-current .subnav_num {
+  color: var(--accent-ink, var(--color-brand-ink));
+}
+
+.subnav_progress-bar {
+  width: calc(var(--read, 0) * 100%);
+  background-color: var(--accent, var(--color-brand));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subnav_link {
+    transition: none;
+  }
+}
+
+@media print {
+  .subnav_component {
+    display: none !important;
+  }
+}
+
+[data-jump-target]:focus {
+  outline: none;
+}

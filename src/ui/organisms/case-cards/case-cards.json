@@ -1,0 +1,8 @@
+{
+  "level": "organism",
+  "tag": true,
+  "uses": [
+    "organisms/case-card"
+  ],
+  "description": "The home page's \"Selected work\" list: one case card per published case study, in sort order."
+}

@@ -1,0 +1,14 @@
+{
+  "level": "organism",
+  "uses": [
+    "molecules/fact-list",
+    "molecules/metric-card"
+  ],
+  "description": "The case hero's summary: my role, outcome metrics, what sets the work apart, and skills.",
+  "props": {
+    "project": {
+      "type": "object",
+      "required": true
+    }
+  }
+}

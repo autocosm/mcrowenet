@@ -1,0 +1,172 @@
+/* ui/molecules/case-switch/case-switch.css */
+
+/* ---- Rich text zoomable images, case selector dots (from case template embed 6) ---- */
+
+/* Case selector: brand-color bullet per case (2026-12-05) */
+.case-switch_link {
+  padding-left:30px;
+}
+
+.case-switch_link::before {
+  content:'';
+  position:absolute;
+  left:11px;
+  top:calc(8px + .65em - 5px);
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--case-dot,var(--color-line));
+  box-shadow:0 0 0 3px color-mix(in oklab,var(--case-dot,transparent) 18%,transparent);
+}
+
+html.u-theme-dark .case-switch_link::before {
+  background:var(--case-dot-hi,var(--case-dot,var(--color-line)));
+}
+
+.case-switch_menu.is-open {
+  display: block;
+}
+
+.case-switch_link {
+  position: relative;
+  display: grid;
+  color: var(--color-ink);
+  text-decoration: none;
+  row-gap: 2px;
+  /* Left padding leaves room for the case color bullet (::before in
+     components/rich-text.css) so the text hangs clear of it. */
+  padding: 8px 2.25rem 8px 30px;
+  border-radius: var(--radius-sm);
+}
+
+.case-switch.is-end {
+  margin-left: auto;
+}
+
+.case-switch {
+  position: relative;
+  display: inline-block;
+}
+
+.case-switch_title {
+  color: var(--color-ink-soft);
+  font-size: var(--step-tiny);
+  line-height: 1.35;
+}
+
+.case-switch_menu {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 30;
+  display: none;
+  width: 22rem;
+  max-width: calc(100vw - 2.5rem);
+  margin-top: 8px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface-hi);
+  padding: 8px;
+  border-radius: 14px;
+}
+
+.case-switch_label {
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: var(--step-tiny);
+  color: var(--color-ink-soft);
+  padding: 6px 10px 8px 10px;
+}
+
+.case-switch_name {
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.case-switch_list {
+  display: grid;
+  row-gap: 2px;
+}
+
+.case-switch_toggle {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:-6px 0 -6px -10px;
+  padding:6px 10px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:none;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  transition:background-color 200ms,border-color 200ms;
+}
+
+.case-switch_toggle:hover, .case-switch_toggle[aria-expanded=true] {
+  background:var(--color-surface-hi);
+  border-color:var(--color-line);
+}
+
+.case-switch_toggle:focus-visible, .case-switch_link:focus-visible {
+  outline:3px solid var(--color-brand);
+  outline-offset:2px;
+}
+
+.case-switch_chev {
+  width:12px;
+  height:12px;
+  flex:none;
+  color:var(--color-ink-soft);
+  transition:transform 200ms;
+}
+
+.case-switch_toggle[aria-expanded=true] .case-switch_chev {
+  transform:rotate(180deg);
+}
+
+.case-switch_menu {
+  box-shadow:0 2px 4px var(--shadow-soft),0 14px 28px -10px var(--shadow-deep),0 36px 72px -28px var(--shadow-deep);
+}
+
+.case-switch.is-end .case-switch_menu {
+  left:auto;
+  right:0;
+}
+
+.case-switch.is-end .case-switch_toggle {
+  margin-right:-10px;
+  font-weight:600;
+  color:var(--color-brand-ink);
+}
+
+.case-switch_link:hover {
+  background:color-mix(in oklab,var(--color-ink) 5%,transparent);
+}
+
+.case-switch_link[aria-current=page] {
+  background:var(--accent-soft,var(--color-well));
+}
+
+.case-switch_link[aria-current=page] .case-switch_name {
+  color:var(--accent-ink,var(--color-ink));
+}
+
+.case-switch_link[aria-current=page]::after {
+  content:'';
+  position:absolute;
+  right:12px;
+  top:50%;
+  width:14px;
+  height:14px;
+  margin-top:-7px;
+  background:var(--accent-ink,currentColor);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.4 5.8 10 11 4.4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.4 5.8 10 11 4.4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .case-switch_toggle, .case-switch_chev {
+    transition:none;
+  }
+}

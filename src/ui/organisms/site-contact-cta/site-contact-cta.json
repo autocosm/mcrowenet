@@ -1,0 +1,8 @@
+{
+  "level": "organism",
+  "tag": true,
+  "description": "The \"Hiring for…\" band above the footer: message, LinkedIn and résumé.",
+  "uses": [
+    "atoms/resume-link"
+  ]
+}

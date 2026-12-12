@@ -7,16 +7,22 @@
 //
 // What it does, in order:
 //
-//   1. Loads content/ (JSON items, Markdown rich text) into `db`.
-//   2. Copies src/assets/ to dist/assets/, bundling each stylesheet's local
-//      @imports into one file, so the browser makes one request for CSS.
+//   1. Loads content/ (JSON items, Markdown rich text) into `db`, and the
+//      components in src/ui/ (tools/lib/ui.mjs checks their contracts).
+//   2. Copies src/assets/ (images, fonts, documents) to dist/assets/. Bundles
+//      every stylesheet in src/ui/ into dist/assets/css/main.css in Atomic
+//      Design order (tokens, base, atoms, molecules, organisms, templates),
+//      so the browser makes one request for CSS, and copies the components'
+//      browser modules to dist/assets/ui/.
 //   3. Builds every page in src/pages/ (HTML with front matter; other files
-//      there are copied as they are) and one page per
-//      item for each collection template in src/templates/collections/.
-//   4. Replaces component tags (<site-header></site-header>…) with their HTML
-//      from src/templates/components/, and {{ site.x }} with values.
-//   5. Wraps each page in src/templates/layout.mjs and writes it out, plus
-//      sitemap.xml. With --base, root-relative URLs get the prefix.
+//      there are copied as they are) and one page per item for each
+//      collection template (a src/ui/templates/<name>/<name>.mjs that
+//      exports `collection`).
+//   4. Replaces component tags (<site-header></site-header>…) with the
+//      component's HTML, and {{ site.x }} with values.
+//   5. Wraps each page in src/ui/templates/layout/layout.mjs and writes it
+//      out, plus sitemap.xml and llms.txt. With --base, root-relative URLs
+//      get the prefix.
 //
 // Every page is complete HTML: nothing is rendered in the browser.
 
@@ -25,13 +31,14 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { performance } from "node:perf_hooks";
 import { loadContent } from "./lib/content.mjs";
+import { loadUi } from "./lib/ui.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIR = {
   content: path.join(ROOT, "content"),
   pages: path.join(ROOT, "src/pages"),
   assets: path.join(ROOT, "src/assets"),
-  templates: path.join(ROOT, "src/templates"),
+  ui: path.join(ROOT, "src/ui"),
 };
 
 // ---------------------------------------------------------------- helpers
@@ -70,64 +77,38 @@ function frontMatter(src, file) {
 
 const listOf = (v) => (Array.isArray(v) ? v : String(v || "").split(/[\s,]+/).filter(Boolean));
 
-// ---------------------------------------------------------------- CSS
+// ---------------------------------------------------------------- assets
 
-/** Inline local @imports, recursively, fixing relative url()s along the way. */
-function bundleCss(file, outFile, seen = new Set()) {
-  if (seen.has(file)) return "";
-  seen.add(file);
-  const css = fs.readFileSync(file, "utf8");
-  const rebased = css.replace(/url\(\s*(["']?)(?!data:|https?:|\/|#)([^"')]+)\1\s*\)/g, (all, q, rel) => {
-    const abs = path.resolve(path.dirname(file), rel);
-    const fromOut = path.relative(path.dirname(outFile), abs).split(path.sep).join("/");
-    return `url(${q}${fromOut}${q})`;
-  });
-  return rebased.replace(/@import\s+(?:url\(\s*)?(["'])([^"']+)\1\s*\)?\s*;/g, (all, q, href) => {
-    if (/^(https?:)?\/\//.test(href)) return all;
-    const target = path.resolve(path.dirname(file), href);
-    if (!fs.existsSync(target)) throw new Error(`${file}: @import "${href}" not found`);
-    return `/* ${path.relative(DIR.assets, target).split(path.sep).join("/")} */\n${bundleCss(target, outFile, seen)}`;
-  });
-}
-
+/** Copy src/assets/ (images, fonts, documents) as they are. */
 function copyAssets(out) {
-  const files = walk(DIR.assets);
-  const css = files.filter((f) => f.endsWith(".css"));
-  // Stylesheets pulled in by another stylesheet's @import are bundled into it.
-  const imported = new Set();
-  for (const f of css) {
-    const src = fs.readFileSync(path.join(DIR.assets, f), "utf8");
-    for (const m of src.matchAll(/@import\s+(?:url\(\s*)?["']([^"']+)["']/g)) {
-      imported.add(path.posix.normalize(path.posix.join(path.posix.dirname(f), m[1])));
-    }
-  }
   let count = 0;
-  for (const f of files) {
-    if (f.endsWith("README.md") || imported.has(f)) continue;
-    const from = path.join(DIR.assets, f);
+  for (const f of walk(DIR.assets)) {
+    if (f.endsWith("README.md")) continue;
     const to = path.join(out, "assets", f);
-    if (f.endsWith(".css")) write(to, bundleCss(from, to));
-    else {
-      fs.mkdirSync(path.dirname(to), { recursive: true });
-      fs.copyFileSync(from, to);
-    }
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.copyFileSync(path.join(DIR.assets, f), to);
     count++;
   }
   return count;
 }
 
-// ---------------------------------------------------------------- components
-
-async function loadComponents() {
-  const dir = path.join(DIR.templates, "components");
-  const components = new Map();
-  for (const f of walk(dir).filter((f) => f.endsWith(".mjs") && !f.includes("/"))) {
-    const name = f.slice(0, -4);
-    if (!name.includes("-")) throw new Error(`components/${f}: component names need a hyphen, like custom elements`);
-    components.set(name, (await importFresh(path.join(dir, f))).default);
+/** One stylesheet from every component, in cascade order, and the browser modules. */
+function writeUi(out, ui) {
+  const css = ui
+    .cssFiles()
+    .map((file) => `/* ${path.relative(DIR.ui, file).split(path.sep).join("/")} */\n${fs.readFileSync(file, "utf8").trim()}\n`)
+    .join("\n");
+  write(path.join(out, "assets/css/main.css"), css);
+  const js = ui.jsFiles();
+  for (const file of js) {
+    const to = path.join(out, "assets/ui", path.relative(DIR.ui, file));
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.copyFileSync(file, to);
   }
-  return components;
+  return 1 + js.length;
 }
+
+// ---------------------------------------------------------------- components
 
 const attrsOf = (s = "") => {
   const out = {};
@@ -220,11 +201,13 @@ export async function build({ base = "", out = path.join(ROOT, "dist") } = {}) {
   const site = db.site;
   if (!site) throw new Error("content/site.json is missing");
 
-  fs.rmSync(out, { recursive: true, force: true });
-  const assetCount = copyAssets(out);
+  const ui = await loadUi(DIR.ui);
 
-  const components = await loadComponents();
-  const layout = (await importFresh(path.join(DIR.templates, "layout.mjs"))).default;
+  fs.rmSync(out, { recursive: true, force: true });
+  const assetCount = copyAssets(out) + writeUi(out, ui);
+
+  const components = ui.tags();
+  const layout = (await importFresh(path.join(DIR.ui, "templates/layout/layout.mjs"))).default;
   const pages = [];
 
   // Hand-written pages. Other files there (robots.txt, CNAME…) are copied as they are.
@@ -241,19 +224,25 @@ export async function build({ base = "", out = path.join(ROOT, "dist") } = {}) {
     pages.push(page);
   }
 
-  // Collection pages: one per included item.
-  const colDir = path.join(DIR.templates, "collections");
-  for (const f of walk(colDir).filter((f) => f.endsWith(".mjs") && !f.includes("/"))) {
-    const tpl = await importFresh(path.join(colDir, f));
+  // Collection pages: one per included item. A collection template is a
+  // src/ui/templates/<name>/<name>.mjs that exports `collection`; it renders
+  // components with ui(name, props).
+  for (const c of [...ui.components.values()].filter((c) => c.level === "templates")) {
+    const file = path.join(c.folder, `${c.short}.mjs`);
+    if (!fs.existsSync(file) || c.short === "layout") continue;
+    const tpl = await importFresh(file);
+    if (!tpl.collection) continue;
+    const f = `src/ui/${c.name}/${c.short}.mjs`;
     const items = db[tpl.collection];
-    if (!items) throw new Error(`templates/collections/${f}: no collection "${tpl.collection}" in content/`);
+    if (!items) throw new Error(`${f}: no collection "${tpl.collection}" in content/`);
     for (const item of items.filter(tpl.include || (() => true))) {
       const source = `content/${tpl.collection}/${item.slug}`;
+      const render = (name, props) => ui.render(name, props, { site, db, page: { source } });
       try {
-        const result = tpl.default(item, { site, db });
+        const result = tpl.default(item, { site, db, ui: render });
         pages.push({ ...result, scripts: listOf(result.scripts), body: String(result.body), path: tpl.path(item), source });
       } catch (err) {
-        throw new Error(`templates/collections/${f} with ${source}: ${err.message}`);
+        throw new Error(`${f} with ${source}: ${err.message}`);
       }
     }
   }

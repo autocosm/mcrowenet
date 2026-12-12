@@ -13,9 +13,9 @@ Webflow project through its API (site `5e9695a1cd7c08156b4c26a7`).
 | Webflow | Here | Status |
 | --- | --- | --- |
 | `/` Home | `src/pages/index.html` | Markup and copy ported |
-| `/project/<slug>` Projects template | `src/templates/collections/project.mjs` | Ported |
+| `/project/<slug>` Projects template | `src/ui/templates/case-study/case-study.mjs` | Ported |
 | `/work-sample/<slug>` Work Samples template | — | Dropped with the Work samples collection |
-| `/design-system` | `src/pages/design-system/index.html` + `js/pages/design-system.js` | Ported (see below) |
+| `/design-system` | `src/pages/design-system/index.html` + `src/ui/templates/design-system/` | Ported (see below) |
 | `/404` | `src/pages/404.html` | Placeholder wording |
 | `/401` password page, `/search` | — | Dropped (not needed on a static host) |
 | `/template` (draft) | — | Dropped |
@@ -45,13 +45,14 @@ form without the slash.
 5. **Illustration library.** Cards and case heroes on Webflow layered an
    inset illustration per scene (`cathlab`, `nightroad`, `dojang`, `hospital`,
    `cabin`, `faxdesk`) from `#mc-inset-library`. CSS and markup are ported
-   (`components/case-card-insets.css`, `src/templates/partials/case-inset.mjs`),
+   as the `molecules/case-inset` component (`src/ui/molecules/case-inset/`),
    but the live Webflow cards and heroes no longer show insets, so nothing
-   renders them. Call `insetFor(scene)` inside `.case-card_art` in
-   `src/templates/partials/case-card.mjs` to bring them back.
+   renders them. Include `{{> molecules/case-inset scene=scene}}` inside
+   `.case-card_art` in `src/ui/organisms/case-card/case-card.hbs` (and add it
+   to `uses` in `case-card.json`) to bring them back.
    The b-roll SVG scenes were not ported: the Thumbnail Pic images replaced them.
 6. **JavaScript to port.** Done. The last piece, the case hero carousel
-   (`case-template-e7.js`), is `js/ui/hero-carousel.js`.
+   (`case-template-e7.js`), is `src/ui/organisms/case-hero/hero-carousel.js`.
 7. **Work sample template.** Dropped: Work samples are retired.
 8. **Design system page.** Ported. The Webflow handoff sections (variables,
    class map, CMS, custom code) are kept as written; they describe the
@@ -68,9 +69,9 @@ page) on 2026-12-11. Only two places had any:
 
 | Where | What | Here |
 | --- | --- | --- |
-| Site settings, head | A 99-color legacy palette (`--gray-10` … `--magenta-90`) | End of `css/tokens.css`. Unused by the current design. |
-| Projects Template, head | Image viewer CSS, plus CSS for a chapter dot rail | `css/pages/case-study-chrome.css` (viewer). Original: `reference/webflow/case-template-page-head.css` |
-| Projects Template, footer | Image viewer script, plus a chapter dot rail script | `js/ui/image-viewer.js` (viewer). Original: `reference/webflow/case-template-page-footer.js` |
+| Site settings, head | A 99-color legacy palette (`--gray-10` … `--magenta-90`) | End of `src/ui/tokens/tokens.css`. Unused by the current design. |
+| Projects Template, head | Image viewer CSS, plus CSS for a chapter dot rail | `src/ui/organisms/image-viewer/image-viewer.css`. Original: `reference/webflow/case-template-page-head.css` |
+| Projects Template, footer | Image viewer script, plus a chapter dot rail script | `src/ui/organisms/image-viewer/image-viewer.js`. Original: `reference/webflow/case-template-page-footer.js` |
 
 Home, Work Samples, 404, password, search and the draft Template page have
 no custom code. No registered (hosted or inline)
@@ -80,15 +81,15 @@ The image viewer ("zoom mode") also relied on code in page embeds, ported
 alongside it:
 
 - Image groups: Previous/Next, dots and swipe (`case-template-e3.js` →
-  `js/ui/image-viewer.js`)
+  `organisms/image-viewer/image-viewer.js`)
 - Before/after sliders, which open each side in the viewer, plus data
-  tables (`system-script.js` → `js/ui/rich-text.js`)
+  tables (`system-script.js` → `organisms/rich-text/rich-text.js`)
 - Video aspect ratios and drag-to-resize iframe embeds
-  (`case-template-e3.js` → `js/ui/rich-text.js`)
+  (`case-template-e3.js` → `organisms/rich-text/rich-text.js`)
 
 The page head's CMS color bindings (`--rte-glow-bright`,
 `--rte-glow-ambient`) are set on `<html>` at build time by
-`src/templates/collections/project.mjs`, from the project's color tokens
+`src/ui/templates/case-study/case-study.mjs`, from the project's color tokens
 (`laser-shaft`, `laser-glow`).
 
 **Not ported: the chapter dot rail.** The footer script builds a floating
@@ -131,14 +132,14 @@ component classes.
 | Webflow | Here |
 | --- | --- |
 | Page structure (`ds-shell`, `ds-nav`, sections) and section embeds | `src/pages/design-system/index.html` |
-| Style embeds 1–3 and the closing embed's CSS | `css/pages/design-system.css`, scoped under `.ds-page`. Originals: `reference/webflow/design-system-*.css` |
-| Closing embed script (copy chips, scrollspy, stacked tables, demos, hue demo) | `js/pages/design-system.js`. Original: `reference/webflow/design-system-footer.js` |
-| Short token names the embeds use (`--ink`, `--small`, `--dur-fast`…) | Aliases in `css/tokens.css` |
+| Style embeds 1–3 and the closing embed's CSS | `src/ui/templates/design-system/design-system.css`, scoped under `.ds-page`. Originals: `reference/webflow/design-system-*.css` |
+| Closing embed script (copy chips, scrollspy, stacked tables, demos, hue demo) | `src/ui/templates/design-system/design-system.js`. Original: `reference/webflow/design-system-footer.js` |
+| Short token names the embeds use (`--ink`, `--small`, `--dur-fast`…) | Aliases in `src/ui/tokens/tokens.css` |
 
 Components the page documents that weren't in the repo yet, now added:
-status pill (`components/status-pill.css`), artifact index
-(`components/artifact-index.css`), `case-hero_read` and `case-hero_note`
-(`pages/case-hero.css`), `avatar_img` (`pages/home.css`) and the inset
-templates (`src/templates/partials/case-inset.mjs`). Specimen images still load from
+status pill (`atoms/status-pill`), artifact index
+(`molecules/artifact-index`), `case-hero_read` and `case-hero_note`
+(`organisms/case-hero`), `avatar_img` (`templates/home`) and the inset
+templates (`molecules/case-inset`), all under `src/ui/`. Specimen images still load from
 Webflow's CDN (to-do 1).
 

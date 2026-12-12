@@ -1,0 +1,4 @@
+{
+  "level": "organism",
+  "description": "Case study prose (.case-prose / .w-richtext): typography, figures, data tables, before/after sliders, video and resizable embeds. The markup comes from Markdown; rich-text.js (initRichText) adds the interactive parts. Run it before the image viewer."
+}

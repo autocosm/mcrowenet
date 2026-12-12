@@ -1,0 +1,14 @@
+<section class="case-chapter{{#if overview}} is-overview{{/if}}" id="{{ id }}">
+  <header class="case-chapter_header">
+    {{#unless overview}}<span class="case-chapter_number">{{ num }}</span>{{/unless}}
+    <h2 class="case-chapter_label">{{ label }}</h2>
+  </header>
+  {{#if gallery}}{{#each gallery}}{{> molecules/artifact eyebrow=eyebrow title=title content=content}}
+  {{/each}}{{else}}<div class="case-prose w-richtext">{{{ html }}}</div>{{/if}}
+  {{#if personas}}
+  <div class="case-personas" data-personas="{{ personaKind }}">
+    <h3 class="case-subhead">{{ personaHeading }}</h3>
+    <div class="persona_list">{{#each personas}}{{> molecules/persona-card persona=persona outcome=outcome}}{{/each}}</div>
+  </div>
+  {{/if}}
+</section>

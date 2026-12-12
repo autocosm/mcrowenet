@@ -1,0 +1,16 @@
+<div class="case-switch{{#if end}} is-end{{/if}}" data-case-switch="{{ where }}">
+  <button class="case-switch_toggle" type="button" aria-expanded="false" aria-controls="{{ id }}"{{#if label}} aria-label="{{ label }}"{{/if}}>
+    {{{ @children }}}
+  </button>
+  <div class="case-switch_menu" id="{{ id }}">
+    <p class="case-switch_label">Switch case study</p>
+    <div class="case-switch_list">
+      {{#each entries}}
+      <a class="case-switch_link" href="{{ href }}"{{#if current}} aria-current="page"{{/if}} style="{{ style }}">
+        <div class="case-switch_name">{{ name }}</div>
+        <div class="case-switch_title">{{ title }}</div>
+      </a>
+      {{/each}}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,4 @@
+{
+  "level": "molecule",
+  "description": "Short status message that slides in and out (say()). Used by the design system page's copy buttons."
+}
