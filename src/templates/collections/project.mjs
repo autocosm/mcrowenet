@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import { html, raw } from "../lib/html.mjs";
 import { abs, ids } from "../lib/seo.mjs";
-import { bySlug, caseMeta, caseStudies } from "../lib/cms.mjs";
+import { caseMeta, caseStudies } from "../lib/cms.mjs";
 import { icons } from "../lib/icons.mjs";
 import { subnav } from "../partials/subnav.mjs";
 import { caseCard, projectUrl } from "../partials/case-card.mjs";
@@ -24,10 +24,11 @@ export const include = (p) => p.status !== "hidden";
 export const path = (p) => projectUrl(p.slug);
 
 // Webflow bound these page-head CSS variables to the project's Semantic color
-// (Projects Template > Custom Code > head). Fallbacks: css/pages/case-study-chrome.css.
-const COLOR_VARS = {
-  "--rte-glow-bright": "laser-shaft",
-  "--rte-glow-ambient": "laser-glow",
+// (Projects Template > Custom Code > head): laser-shaft and laser-glow, now
+// `color.accentHi` and `color.glow`. Fallbacks: css/pages/case-study-chrome.css.
+const GLOW_VARS = {
+  "--rte-glow-bright": (p) => p.color?.accentHi,
+  "--rte-glow-ambient": (p) => p.color?.glow,
 };
 
 const hasText = (s) => typeof s === "string" && s.trim() !== "";
@@ -221,12 +222,14 @@ export default function render(p, { db, site }) {
   const m = caseMeta(p, db);
   const ctx = { db, cases: caseStudies(db.projects) };
   const chapters = chaptersOf(p);
-  const personas = db.personas.filter((x) => x.project === p.slug);
+  const personas = p.personas || [];
 
   // The case hue and glow colors, set on <html> as the Webflow page did.
-  const tokens = bySlug(db.colors).get(p.color)?.tokens || {};
   const vars = [m.hue !== null && `--hue: ${m.hue};`];
-  for (const [name, token] of Object.entries(COLOR_VARS)) if (tokens[token]) vars.push(`${name}: ${tokens[token]};`);
+  for (const [name, get] of Object.entries(GLOW_VARS)) {
+    const value = get(p);
+    if (typeof value === "string" && /^#[0-9a-f]{3,8}$/i.test(value)) vars.push(`${name}: ${value};`);
+  }
 
   const url = abs(site, path(p));
   const ogFile = `/assets/img/og/${p.slug}.jpg`;

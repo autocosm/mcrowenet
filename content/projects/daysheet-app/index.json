@@ -14,7 +14,12 @@
       "label": "Self-initiated product concept"
     }
   },
-  "color": "327-magenta",
+  "color": {
+    "hue": 327.3,
+    "accent": "#AF40B0",
+    "accentHi": "#FFABFF",
+    "glow": "#EE84EE"
+  },
   "positions": [
     "google-ux-design-student"
   ],
@@ -72,6 +77,35 @@
       "value": "7",
       "label": "findings traced to design changes",
       "method": "Tracked from what was observed to the design decision, the prototype change, and whether a later round confirmed the fix."
+    }
+  ],
+  "personas": [
+    {
+      "name": "Evan",
+      "role": "Tour Manager",
+      "avatar": {
+        "src": "/assets/img/personas/evan.png"
+      },
+      "problemShort": "An experienced musician who absorbed planning because somebody had to. He needs to maintain the tour without becoming the human lookup table for everyone else.",
+      "outcomeShort": "Can scan which dates still need attention without manually auditing every record."
+    },
+    {
+      "name": "Riley",
+      "role": "Road-Seasoned Member",
+      "avatar": {
+        "src": "/assets/img/personas/riley.png"
+      },
+      "problemShort": "An experienced member who depends on the itinerary but doesn't maintain it. Reliable dates and changes matter because touring commitments intersect with work and family obligations.",
+      "outcomeShort": "Can retrieve current tour details without routing the question through the planner."
+    },
+    {
+      "name": "Theo",
+      "role": "First-Time Tourer",
+      "avatar": {
+        "src": "/assets/img/personas/theo.png"
+      },
+      "problemShort": "A musician booking an early tour without an experienced road manager's accumulated knowledge. He needs the product to expose what's missing rather than assume that expertise already exists.",
+      "outcomeShort": "Can see which information a show still requires instead of relying on experience they do not yet have."
     }
   ],
   "sections": {

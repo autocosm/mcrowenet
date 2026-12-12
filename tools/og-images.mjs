@@ -18,7 +18,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadContent } from "./lib/content.mjs";
-import { accentFor, bySlug, caseStudies } from "../src/templates/lib/cms.mjs";
+import { accentFor, caseStudies } from "../src/templates/lib/cms.mjs";
 import { escape } from "../src/templates/lib/html.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -157,9 +157,8 @@ const db = loadContent(path.join(ROOT, "content"));
 const only = process.argv[2];
 const chrome = findChrome();
 fs.mkdirSync(OUT, { recursive: true });
-const colors = bySlug(db.colors);
 const img = (src) => (src?.startsWith("/assets/") ? pathToFileURL(path.join(ASSETS, src.slice("/assets/".length))).href : src);
-const cases = caseStudies(db.projects).map((p) => ({ p, a: accentFor(colors.get(p.color)) }));
+const cases = caseStudies(db.projects).map((p) => ({ p, a: accentFor(p.color) }));
 
 for (const { p, a } of cases) {
   if (only && only !== p.slug) continue;

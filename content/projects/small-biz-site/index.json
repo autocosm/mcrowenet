@@ -14,7 +14,12 @@
       "label": "fewer steps on common paths"
     }
   },
-  "color": "84-amber",
+  "color": {
+    "hue": 84.5,
+    "accent": "#AA6600",
+    "accentHi": "#FFC844",
+    "glow": "#E8A500"
+  },
   "positions": [
     "atrcabins-web-designer"
   ],
@@ -74,6 +79,35 @@
       "value": "50%",
       "label": "fewer steps on common paths",
       "method": "Screens and taps needed to find, compare, and price a cabin on the old site and in the new design, counted across the three UX task flows."
+    }
+  ],
+  "personas": [
+    {
+      "name": "Jan",
+      "role": "Family Vacationer",
+      "avatar": {
+        "src": "/assets/img/personas/jan.png"
+      },
+      "problemShort": "Parent researching cabins, amenities, prices, and driving logistics; juggling seasonal availability and family needs.",
+      "outcomeShort": "New listing layouts show key differences clearly, even links to nearby amenities. Cabin search can filter by preferences."
+    },
+    {
+      "name": "Jordan",
+      "role": "Solo Escapist",
+      "avatar": {
+        "src": "/assets/img/personas/jordan.png"
+      },
+      "problemShort": "Individual wanting simplicity, clear booking flows, and trustworthy info; browses on mobile and books quickly.",
+      "outcomeShort": "Simplified steps and cleaner UI removed avoidable friction. Calendars and real-time status made booking state easier to understand."
+    },
+    {
+      "name": "Steve",
+      "role": "Property Manager",
+      "avatar": {
+        "src": "/assets/img/personas/steve.png"
+      },
+      "problemShort": "Internal user who needs consistent branding and a site within platform constraints without operational friction.",
+      "outcomeShort": "The CMS model made content edits easy and improved SEO. Less manual work is needed to book a guest."
     }
   ],
   "sections": {

@@ -88,7 +88,7 @@ if (lens) {
   );
 }
 
-$("[data-demo-toast]")?.addEventListener("click", () => say("Dark theme, matching your system"));
+$("[data-demo-toast]")?.addEventListener("click", () => say("Copied to clipboard"));
 
 fillRamps();
 initRichText($(".ds-main") || document);

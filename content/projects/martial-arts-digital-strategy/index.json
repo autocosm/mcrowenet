@@ -10,7 +10,12 @@
     "title": "Martial arts school enrollment UX case study | Michael Crowe",
     "description": "I joined a martial arts school's website, search, scheduling and follow-up into one enrollment journey. Twice as many qualified prospects reached intro class."
   },
-  "color": "28-scarlet",
+  "color": {
+    "hue": 28.75,
+    "accent": "#D1361C",
+    "accentHi": "#FFA88F",
+    "glow": "#FF7F65"
+  },
   "positions": [
     "ima-web-ux-designer-strategist"
   ],
@@ -70,6 +75,35 @@
       "value": "30%",
       "label": "lift in organic visibility",
       "method": "Google Search Console total impressions for non-branded queries to the primary site, comparing a 90-day pre-launch baseline to 90 days post-indexing."
+    }
+  ],
+  "personas": [
+    {
+      "name": "Laci",
+      "role": "Mom & Customer",
+      "avatar": {
+        "src": "/assets/img/personas/laci.png"
+      },
+      "problemShort": "Parent decision-makers comparing options, needing clarity, trust, and predictable next steps.",
+      "outcomeShort": "The site clarified programs and offered a transparent flow for onboarding. Messaging is now timely and consistent."
+    },
+    {
+      "name": "João",
+      "role": "Adult Student",
+      "avatar": {
+        "src": "/assets/img/personas/joao.png"
+      },
+      "problemShort": "An adult looking for fitness or self-protection training; often skeptical and needs assurance before committing.",
+      "outcomeShort": "Onboard sequences and ready content reduced anxiety by setting expectations with guided flows and clear next steps."
+    },
+    {
+      "name": "Ron",
+      "role": "Desk Staff",
+      "avatar": {
+        "src": "/assets/img/personas/ron.png"
+      },
+      "problemShort": "The internal user who relies on tried and true workflows, less chaos, and predictable communication.",
+      "outcomeShort": "The automated workflow eliminated repetitive outreach, improved reliability, and produced social media content faster."
     }
   ],
   "sections": {

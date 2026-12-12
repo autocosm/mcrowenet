@@ -1,0 +1,41 @@
+{
+  "name": "Medical Asset Management",
+  "location": "Atlanta, GA",
+  "description": "Coding and inventory SaaS for interventional and coronary hospital departments",
+  "startYear": 2017,
+  "positions": [
+    {
+      "slug": "mami-design-director",
+      "name": "MAMI-Design Director",
+      "jobTitle": "Product Designer / UI Developer",
+      "dek": "I led the only dedicated UI/UX design effort for an enterprise .NET medical SaaS product in 15 years",
+      "type": "employer",
+      "current": true,
+      "start": "2021-10-01T00:00:00.000Z",
+      "end": "2024-02-01T00:00:00.000Z",
+      "withinOneYear": false,
+      "hideWorkLinks": false,
+      "projects": [
+        "saas-design-system",
+        "ux-wireframe-relaunch"
+      ],
+      "highlights": "mami-design-director-highlights.md",
+      "webflowId": "655a7b93d628c3fb64f56c0e"
+    },
+    {
+      "slug": "mami-technical-writer-designer",
+      "name": "MAMI–Technical Writer and Designer",
+      "jobTitle": "Content Designer / Technical Writer",
+      "dek": "I maintained user-facing help, publications, and training material for hospital specialty software",
+      "type": "employer",
+      "current": false,
+      "start": "2017-08-01T00:00:00.000Z",
+      "end": "2020-11-01T00:00:00.000Z",
+      "withinOneYear": false,
+      "hideWorkLinks": false,
+      "highlights": "mami-technical-writer-designer-highlights.md",
+      "webflowId": "60585169590b8c4a4189a364"
+    }
+  ],
+  "webflowId": "60585169590b8c0fb489a34f"
+}
