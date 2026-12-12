@@ -1,0 +1,8 @@
+<article class="post-card_component{{#if compact}} is-compact{{/if}}" data-card data-lenses="{{ lenses }}">
+  {{#if kicker}}<div class="case-pager_kicker">{{ kicker }}</div>{{/if}}
+  {{#if badge}}<span class="badge is-draft">{{ badge }}</span>{{/if}}
+  <h3 class="post-card_title"><a class="post-card_link" href="{{ href }}">{{ title }}</a></h3>
+  {{#unless compact}}{{#if summary}}<p class="post-card_summary">{{ summary }}</p>{{/if}}{{/unless}}
+  {{#if compact}}{{> molecules/post-meta post=post tags=false}}{{/if}}
+  {{#unless compact}}{{> molecules/post-meta post=post}}{{/unless}}
+</article>

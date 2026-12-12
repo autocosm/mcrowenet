@@ -1,0 +1,3 @@
+.post-body_main { max-width: var(--layout-measure); padding-bottom: var(--space-8); }
+.post-related_component, .post-pager_component { padding-block: var(--space-6); border-top: 1px solid var(--color-line); }
+.post-related_list, .post-pager_list { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); margin-top: var(--space-4); }

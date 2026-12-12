@@ -1,0 +1,14 @@
+{{#if filter}}
+<div class="lens_component" role="group" aria-labelledby="post-filter-label">
+  <p class="lens_label" id="post-filter-label">{{ label }}</p>
+  <div class="lens_chips">
+    <button class="chip is-active" type="button" data-lens="all" aria-pressed="true">All posts</button>
+    {{#each chips}}<button class="chip" type="button" data-lens="{{ key }}" aria-pressed="false">{{ label }}</button>{{/each}}
+  </div>
+  <p class="lens_result" data-lens-result data-noun="posts" aria-live="polite"></p>
+</div>
+{{/if}}
+{{#if empty}}<p class="post-cards_empty">No posts yet.</p>{{/if}}
+<div class="post-cards_list">
+  {{#each posts}}<div class="post-cards_item" data-filter-item>{{> organisms/post-card post=this}}</div>{{/each}}
+</div>

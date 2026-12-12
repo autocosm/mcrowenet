@@ -1,0 +1,10 @@
+{
+  "level": "organism",
+  "uses": ["molecules/post-meta"],
+  "description": "Post card: title, summary and post-meta, linking to /writing/<slug>/. A lighter sibling of organisms/case-card (no art, no facts). Carries data-card and data-lenses (topic slugs) so the same filter script works on it.",
+  "props": {
+    "post": { "type": "object", "required": true },
+    "kicker": { "type": "string", "note": "line above the title (pager: \"Next post\")" },
+    "compact": { "type": "boolean", "default": false, "note": "drop the summary and tags" }
+  }
+}

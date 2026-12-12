@@ -1,0 +1,3 @@
+.post-cards_list { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.post-cards_item.is-hidden { display: none; }
+.post-cards_empty { color: var(--color-ink-soft); }

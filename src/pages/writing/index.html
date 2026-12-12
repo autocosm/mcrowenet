@@ -1,0 +1,27 @@
+---
+# Writing index: every published post in content/posts/, newest first, with a
+# topic filter. Cards and chips come from <post-cards> (organisms/post-cards).
+title: Writing | Michael Crowe, Senior Product Designer
+description: Notes on design systems, enterprise UX and how I work, by Michael Crowe.
+scripts: /assets/ui/templates/writing-index/writing-index.js
+---
+<a class="visually-hidden" href="#main">Skip to content</a>
+<div class="page-wrapper writing-page" id="top">
+  <site-header></site-header>
+  <main class="main-wrapper" id="main">
+    <section class="section_writing" aria-labelledby="writing-title">
+      <div class="padding-global">
+        <div class="container-large">
+          <div class="section_header">
+            <h1 class="heading-style-h2" id="writing-title">Writing</h1>
+            <p class="section_lede">Notes on design systems, enterprise UX and how I work.</p>
+          </div>
+          <post-cards filter></post-cards>
+        </div>
+      </div>
+    </section>
+  </main>
+  <site-contact-cta></site-contact-cta>
+  <site-footer></site-footer>
+</div>
+<contact-dialog></contact-dialog>

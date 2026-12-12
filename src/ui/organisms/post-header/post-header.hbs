@@ -1,0 +1,11 @@
+<header class="post-header_component">
+  <div class="padding-global">
+    <div class="container-large post-header_container">
+      <a class="text-link post-header_back" href="/writing/">← All writing</a>
+      {{#if badge}}<span class="badge is-draft">{{ badge }}</span>{{/if}}
+      <h1 class="heading-style-h1 post-header_title">{{ title }}</h1>
+      {{#if summary}}<p class="section_lede post-header_summary">{{ summary }}</p>{{/if}}
+      {{> molecules/post-meta post=post}}
+    </div>
+  </div>
+</header>

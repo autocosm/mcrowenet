@@ -134,3 +134,15 @@ export function caseMeta(project, db) {
     ...accentFor(project.color),
   };
 }
+
+// ---------------------------------------------------------------- posts
+
+export const postUrl = (slug) => `/writing/${slug}/`;
+
+/** Posts that get a page, newest first. */
+export const publishedPosts = (posts = []) =>
+  posts.filter((p) => p.status !== "hidden").sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+/** "2026-11-20" -> "Nov 20, 2026" (UTC, so the build machine's zone can't shift the day). */
+export const formatDate = (iso) =>
+  iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "";

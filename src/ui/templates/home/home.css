@@ -453,3 +453,6 @@
   overflow:visible;
   stroke-width:2.3;
 }
+
+/* Latest writing teaser (three newest posts; organisms/post-cards). */
+.section_writing-teaser { padding-block: var(--space-8); }

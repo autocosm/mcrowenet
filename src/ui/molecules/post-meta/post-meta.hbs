@@ -1,0 +1,8 @@
+<div class="post-meta">
+  <p class="post-meta_line">
+    <time datetime="{{ date }}">{{ dateLabel }}</time>
+    {{#if updated}}<span aria-hidden="true">·</span><span>Updated <time datetime="{{ updated }}">{{ updatedLabel }}</time></span>{{/if}}
+    {{#if readTime}}<span aria-hidden="true">·</span><span>{{ readTime }}</span>{{/if}}
+  </p>
+  {{#if tags}}<div class="post-meta_tags">{{#each tags}}<span class="tag" data-lens="{{ key }}">{{ label }}</span>{{/each}}</div>{{/if}}
+</div>

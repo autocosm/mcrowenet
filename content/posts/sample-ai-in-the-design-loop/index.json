@@ -1,0 +1,11 @@
+{
+  "title": "Sample post: where AI fits in the design loop",
+  "summary": "Placeholder post for previewing the Writing section. Replace with a real post before launch.",
+  "date": "2026-08-14",
+  "readTime": "7 min read",
+  "status": "draft",
+  "sample": true,
+  "topics": ["ai", "process"],
+  "projects": ["daysheet-app"],
+  "body": "body.md"
+}

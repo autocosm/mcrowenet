@@ -1,0 +1,6 @@
+.post-header_component { padding-block: var(--space-8) var(--space-6); }
+.post-header_container { display: grid; gap: var(--space-4); }
+.post-header_container > * { max-width: var(--layout-measure); }
+.post-header_container .badge { justify-self: start; }
+.post-header_title { margin: 0; }
+.post-header_summary { margin: 0; }

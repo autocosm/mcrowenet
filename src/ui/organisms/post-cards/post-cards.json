@@ -1,0 +1,11 @@
+{
+  "level": "organism",
+  "tag": true,
+  "uses": ["organisms/post-card"],
+  "description": "List of post cards, newest first, with an optional topic filter built from the topics the posts use. <post-cards limit=\"3\"></post-cards> on the home page; <post-cards filter></post-cards> on /writing/. The filter reuses molecules/hiring-filter (initLens) and atoms/chip.",
+  "props": {
+    "limit": { "type": "number", "note": "show only the newest N" },
+    "filter": { "type": "boolean", "default": false, "note": "topic chips above the list" },
+    "label": { "type": "string", "default": "Filter by topic" }
+  }
+}

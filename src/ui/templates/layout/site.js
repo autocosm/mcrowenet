@@ -9,3 +9,13 @@ import { initContact } from "../../organisms/contact-dialog/contact-dialog.js";
 
 initTheme();
 initContact();
+
+// Header links: mark the current section. /writing/ and its posts light up
+// "Writing"; the home page's links are in-page anchors, so none is current there.
+{
+  const here = location.pathname.replace(/\/index\.html$/, "/");
+  for (const a of document.querySelectorAll(".nav_link")) {
+    const target = new URL(a.href, location.href);
+    if (!target.hash && here.startsWith(target.pathname) && target.pathname !== "/") a.setAttribute("aria-current", "page");
+  }
+}

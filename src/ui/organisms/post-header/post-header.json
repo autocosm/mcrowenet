@@ -1,0 +1,6 @@
+{
+  "level": "organism",
+  "uses": ["molecules/post-meta"],
+  "description": "Post page header: back link to /writing/, title, summary and post-meta. The writing counterpart of organisms/case-hero, without the switcher or carousel.",
+  "props": { "post": { "type": "object", "required": true } }
+}

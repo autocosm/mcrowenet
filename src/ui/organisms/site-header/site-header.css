@@ -75,3 +75,10 @@
 .nav_component:has(+ .subnav_component) {
   border-bottom-color: transparent;
 }
+
+/* Primary links: sections of the home page plus /writing/. */
+.nav_links { display: flex; gap: var(--space-4); margin-inline: auto var(--space-5); }
+.nav_link { color: var(--color-ink-soft); text-decoration: none; font-size: var(--step-small); font-weight: 500; }
+.nav_link:hover, .nav_link[aria-current] { color: var(--color-ink); }
+.nav_link[aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
+@media (max-width: 479px) { .nav_links { gap: var(--space-3); margin-inline-end: var(--space-3); } }
