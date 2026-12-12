@@ -107,36 +107,36 @@
     }
   ],
   "sections": {
-    "overview": "overview.md",
-    "problem": "problem.md",
-    "insight": "insight.md",
-    "decision": "decision.md",
-    "delivery": "delivery.md",
-    "validation": "validation.md",
-    "impact": "impact.md",
-    "reflection": "reflection.md"
+    "overview": "0-overview.md",
+    "problem": "1-problem.md",
+    "insight": "2-insight.md",
+    "decision": "3-decision.md",
+    "gallery": [
+      {
+        "eyebrow": "WordPress (2017)",
+        "title": "I rewrote the content before the vendor themed it",
+        "content": "4a-gallery.md"
+      },
+      {
+        "eyebrow": "Webflow (2019)",
+        "title": "I rebuilt the site in a week after a security failure",
+        "content": "4b-gallery.md"
+      },
+      {
+        "eyebrow": "In-House (2021)",
+        "title": "I brought platform architecture and implementation in-house",
+        "content": "4c-gallery.md"
+      },
+      {
+        "eyebrow": "Academy & eCommerce",
+        "title": "I moved training online and prototyped a store",
+        "content": "4d-gallery.md"
+      }
+    ],
+    "delivery": "5-delivery.md",
+    "validation": "6-validation.md",
+    "impact": "7-impact.md",
+    "reflection": "8-reflection.md"
   },
-  "gallery": [
-    {
-      "eyebrow": "WordPress (2017)",
-      "title": "I rewrote the content before the vendor themed it",
-      "content": "gallery-1.md"
-    },
-    {
-      "eyebrow": "Webflow (2019)",
-      "title": "I rebuilt the site in a week after a security failure",
-      "content": "gallery-2.md"
-    },
-    {
-      "eyebrow": "In-House (2021)",
-      "title": "I brought platform architecture and implementation in-house",
-      "content": "gallery-3.md"
-    },
-    {
-      "eyebrow": "Academy & eCommerce",
-      "title": "I moved training online and prototyped a store",
-      "content": "gallery-4.md"
-    }
-  ],
   "webflowId": "611d8b2e70d32feb8a619103"
 }

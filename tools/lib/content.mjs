@@ -101,7 +101,7 @@ function setPath(obj, keys, value) {
   parent[last] = value;
 }
 
-/** Expand "sections.*" and "gallery.*.content" against an item into concrete key paths. */
+/** Expand "sections.*" and "sections.gallery.*.content" against an item into concrete key paths. */
 function expand(item, pattern) {
   let paths = [[]];
   for (const part of pattern.split(".")) {
@@ -120,7 +120,7 @@ function expand(item, pattern) {
 }
 
 /**
- * File name for a rich text field: sections.problem -> problem.md,
+ * Default file name for a rich text field: sections.problem -> problem.md,
  * gallery.0.content -> gallery-1.md, and for a list item that has a slug,
  * positions.0.inDepth -> <slug>-in-depth.md.
  */
@@ -138,9 +138,10 @@ function mdName(keys, data) {
 /**
  * Write one item into content/<collection>/. Fields matching `richText`
  * patterns (HTML strings) become Markdown files next to an index.json;
- * an item without rich text is a single <slug>.json. Returns the files written.
+ * an item without rich text is a single <slug>.json. `nameFor(keys)` may
+ * return a file name for a field (else mdName decides). Returns the files written.
  */
-export function writeItem(dir, collection, item, richText = []) {
+export function writeItem(dir, collection, item, richText = [], nameFor = () => null) {
   const { slug, ...data } = structuredClone(item);
   const colDir = path.join(dir, collection);
   const folder = path.join(colDir, slug);
@@ -149,7 +150,7 @@ export function writeItem(dir, collection, item, richText = []) {
   for (const pattern of richText) {
     for (const keys of expand(data, pattern)) {
       const html = getPath(data, keys);
-      const name = mdName(keys, data);
+      const name = nameFor(keys) || mdName(keys, data);
       md.set(name, htmlToMarkdown(html));
       setPath(data, keys, name);
     }

@@ -129,10 +129,12 @@ URL (`content/projects/daysheet-app/` → `/project/daysheet-app/`).
   outcomes, images, color (the Hue° and three swatches), personas (the
   case's three people, in order), topics, and the positions it came from. Field by field, see
   [`docs/cms-model.md`](docs/cms-model.md).
-- Each chapter's text is a Markdown file next to it: `overview.md`,
-  `problem.md`, `insight.md`, `decision.md`, `gallery-1.md`…`gallery-4.md`
-  (the Build chapter), `delivery.md`, `validation.md`, `impact.md`,
-  `reflection.md`. `index.json` names them (`"problem": "problem.md"`). A
+- Each chapter's text is a Markdown file next to it, numbered in page order:
+  `0-overview.md`, `1-problem.md`, `2-insight.md`, `3-decision.md`,
+  `4a-gallery.md`…`4d-gallery.md` (the Build chapter), `5-delivery.md`,
+  `6-validation.md`, `7-impact.md`, `8-reflection.md`. `index.json` names
+  them in its `sections` object, in the same order
+  (`"problem": "1-problem.md"`, `"gallery": [{…, "content": "4a-gallery.md"}]`). A
   chapter left out of `index.json`, or whose file is empty, is skipped, and
   the rest are renumbered.
 

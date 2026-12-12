@@ -111,36 +111,36 @@
     }
   ],
   "sections": {
-    "overview": "overview.md",
-    "problem": "problem.md",
-    "insight": "insight.md",
-    "decision": "decision.md",
-    "delivery": "delivery.md",
-    "validation": "validation.md",
-    "impact": "impact.md",
-    "reflection": "reflection.md"
+    "overview": "0-overview.md",
+    "problem": "1-problem.md",
+    "insight": "2-insight.md",
+    "decision": "3-decision.md",
+    "gallery": [
+      {
+        "eyebrow": "Visual Brand",
+        "title": "I turned a new identity into a flexible visual system",
+        "content": "4a-gallery.md"
+      },
+      {
+        "eyebrow": "Voice & Tone",
+        "title": "I changed the voice from expert to helpful host",
+        "content": "4b-gallery.md"
+      },
+      {
+        "eyebrow": "User Experience",
+        "title": "I rebuilt search, comparison, and booking around how guests choose",
+        "content": "4c-gallery.md"
+      },
+      {
+        "eyebrow": "User Interface",
+        "title": "I made stock vendor themes look custom with CSS",
+        "content": "4d-gallery.md"
+      }
+    ],
+    "delivery": "5-delivery.md",
+    "validation": "6-validation.md",
+    "impact": "7-impact.md",
+    "reflection": "8-reflection.md"
   },
-  "gallery": [
-    {
-      "eyebrow": "Visual Brand",
-      "title": "I turned a new identity into a flexible visual system",
-      "content": "gallery-1.md"
-    },
-    {
-      "eyebrow": "Voice & Tone",
-      "title": "I changed the voice from expert to helpful host",
-      "content": "gallery-2.md"
-    },
-    {
-      "eyebrow": "User Experience",
-      "title": "I rebuilt search, comparison, and booking around how guests choose",
-      "content": "gallery-3.md"
-    },
-    {
-      "eyebrow": "User Interface",
-      "title": "I made stock vendor themes look custom with CSS",
-      "content": "gallery-4.md"
-    }
-  ],
   "webflowId": "611c81661c6a7bb94529a8ea"
 }
