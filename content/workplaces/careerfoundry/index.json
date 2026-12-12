@@ -1,0 +1,23 @@
+{
+  "name": "CareerFoundry",
+  "location": "Online via Berlin, Germany",
+  "description": "Online certification course in user interface design",
+  "startYear": 2020,
+  "positions": [
+    {
+      "slug": "career-foundry-ui-design",
+      "name": "CF-UI Design Student",
+      "jobTitle": "UI Design Student",
+      "dek": "I sought formal UI education to stay current and build on my limited exposure to mobile",
+      "type": "school",
+      "current": false,
+      "start": "2021-01-01T00:00:00.000Z",
+      "end": "2021-03-01T00:00:00.000Z",
+      "withinOneYear": true,
+      "hideWorkLinks": false,
+      "highlights": "career-foundry-ui-design-highlights.md",
+      "webflowId": "60585169590b8c6d7089a3b1"
+    }
+  ],
+  "webflowId": "60585169590b8c869889a3b0"
+}

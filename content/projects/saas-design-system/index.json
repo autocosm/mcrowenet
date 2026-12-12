@@ -10,7 +10,12 @@
     "title": "iRCoder design system case study | Michael Crowe",
     "description": "How I designed, coded and shipped the first design system in a 15-year-old medical SaaS product. UI ticket cycle time fell 75% and UI debt fell 40%."
   },
-  "color": "213-azure",
+  "color": {
+    "hue": 212.9,
+    "accent": "#008EBA",
+    "accentHi": "#00ECFF",
+    "glow": "#00CDF7"
+  },
   "positions": [
     "mami-design-director"
   ],
@@ -69,6 +74,35 @@
       "value": "40%",
       "label": "reduction in UI debt",
       "method": "Redundant component variants and one-off CSS overrides removed, counted by source-code diff over 12 months. Hard-coded color references alone fell from about 390 to 7."
+    }
+  ],
+  "personas": [
+    {
+      "name": "Josef",
+      "role": "Power User",
+      "avatar": {
+        "src": "/assets/img/personas/josef.png"
+      },
+      "problemShort": "Long-time expert who knows the system deeply but struggles with UI drift and lack of standardization.",
+      "outcomeShort": "UI improvements did not require downtime nor slow or interfere with established, familiar user experience."
+    },
+    {
+      "name": "Priya",
+      "role": "Clinical Tech",
+      "avatar": {
+        "src": "/assets/img/personas/priya.png"
+      },
+      "problemShort": "Daily user entering procedure data, relying on clarity, consistency, and speed under time pressure.",
+      "outcomeShort": "Even with a new look-and-feel, everything was in its familiar place with no difficult renderings or legibility."
+    },
+    {
+      "name": "Scott",
+      "role": "Staff Developer",
+      "avatar": {
+        "src": "/assets/img/personas/scott.png"
+      },
+      "problemShort": "Spends too much time rebuilding redundant patterns and troubleshooting bugs caused by inconsistent markup.",
+      "outcomeShort": "Delegating front-end code ownership and reusing components from a single source of truth eliminated redundant effort."
     }
   ],
   "sections": {

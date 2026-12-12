@@ -67,10 +67,11 @@ folder. No rewrite rules are needed, since every page is its own file.
 ```
 content/                       the CMS: one file per item, as JSON and Markdown
   site.json                    site-wide settings (LinkedIn, resume, form endpoint…)
-  projects/<slug>/             case studies: index.json + one .md per rich text field
-  work-samples/<slug>/         work samples: index.json (+ embed.md)
-  personas/ topics/ positions/ workplaces/ colors/ sample-categories/
-                               data the pages draw on (one .json per item, or a folder)
+  projects/<slug>/             case studies: index.json (with the case's color and
+                               personas) + one .md per rich text field
+  workplaces/<slug>            employers and schools, each with its positions
+  topics/                      skill tags
+                               (one .json per item, or a folder when it has .md files)
 src/
   pages/                       hand-written pages: HTML with front matter
     index.html                 home page             -> /
@@ -80,7 +81,6 @@ src/
     layout.mjs                 the <html>/<head> shell every page shares
     collections/               one page per CMS item
       project.mjs              -> /project/<slug>/
-      work-sample.mjs          -> /work-sample/<slug>/
     components/                tags usable in pages: <site-header>, <site-footer>,
                                <site-contact-cta>, <contact-dialog>, <case-cards>, <resume-link>
     partials/                  pieces the templates share: case card, subnav, persona card…
@@ -126,7 +126,8 @@ Each case study is a folder in `content/projects/`, and the folder name is its
 URL (`content/projects/daysheet-app/` → `/project/daysheet-app/`).
 
 - `index.json` holds the structured fields: title, headline, card text,
-  outcomes, images, color, topics. Field by field, see
+  outcomes, images, color (the Hue° and three swatches), personas (the
+  case's three people, in order), topics, and the positions it came from. Field by field, see
   [`docs/cms-model.md`](docs/cms-model.md).
 - Each chapter's text is a Markdown file next to it: `overview.md`,
   `problem.md`, `insight.md`, `decision.md`, `gallery-1.md`…`gallery-4.md`
@@ -145,6 +146,20 @@ and edit its files. To **hide one**, set `"status": "hidden"` in its
 The usual Markdown works: `### Headings`, `**bold**`, `*italic*`,
 `[links](https://…)`, `- bullets`, `1. numbered lists`, `> quotes`,
 `` `code` ``, and `![images](src "title")`.
+
+Tables use the GitHub syntax that Obsidian also uses, and render as the
+site's data table:
+
+```markdown
+| Signal | Before | After |
+| :--- | ---: | ---: |
+| Hard-coded hex values | 71 | **7** |
+```
+
+The second row sets each column's alignment (`:---` left, `:---:` center,
+`---:` right). Outer pipes are optional; write `\|` for a pipe inside a cell.
+For a caption, sorting or the phone stack layout, write the table as HTML
+instead (see `saas-design-system/impact.md`).
 
 HTML works too, as in any Markdown. Start a line with a tag such as
 `<figure>`, `<div>` or `<table>`, and everything up to the next blank line is
@@ -199,7 +214,7 @@ html`<h3>${p.headline}</h3>
 To make a new component, add `src/templates/components/<name-with-hyphen>.mjs`
 (see the [README there](src/templates/components/README.md)). To give
 another collection its own pages, add a template to
-`src/templates/collections/`, modelled on `work-sample.mjs`: it names the
+`src/templates/collections/`, modelled on `project.mjs`: it names the
 collection, which items get pages, each page's path, and returns the page's
 title, description and body.
 
@@ -207,14 +222,18 @@ title, description and body.
 
 To pull the latest CMS items from Webflow, export each collection's items from
 the Webflow Data API (`GET /v2/collections/:id/items`, the `items` array) into
-a folder as `projects.json`, `work-samples.json` and so on, then:
+a folder as `projects.json`, `personas.json`, `positions.json`,
+`workplaces.json`, `semantic-colors.json` and `topics.json`, then:
 
 ```bash
 npm run import:webflow -- path/to/export-folder
 ```
 
 It writes each item into `content/` as JSON plus Markdown, converting rich text
-to Markdown and keeping HTML where Markdown can't express it. Items not in
+to Markdown and keeping HTML where Markdown can't express it. Colors and
+personas are folded into their project and positions into their workplace.
+A re-import overwrites the repo-only fields too (such as `seo`), so check
+the diff before committing. Items not in
 the export are left alone. Keep raw exports out of git: the `.gitignore`
 already skips `_webflow-export/`.
 

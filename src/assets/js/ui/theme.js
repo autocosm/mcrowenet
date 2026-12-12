@@ -1,7 +1,8 @@
 // Light/dark switch. The choice is stored only when it differs from the
 // system setting, so "follow the system" stays the default.
 // The inline script in each page's <head> applies the class before first paint.
-import { say } from "./toast.js";
+// No toast on change: the page visibly switching is the confirmation, and the
+// pressed state of the switch tells screen readers which theme is on.
 
 const KEY = "mc-theme";
 const root = document.documentElement;
@@ -42,7 +43,6 @@ export function initTheme(scope = document) {
         else localStorage.setItem(KEY, pick);
       } catch {}
       apply();
-      say(`${pick === "dark" ? "Dark theme" : "Light theme"}${pick === system() ? ", matching your system" : ""}`);
     });
   }
 

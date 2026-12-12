@@ -10,7 +10,12 @@
     "title": "Healthcare SaaS website relaunch case study | Michael Crowe",
     "description": "I led three generations of a healthcare SaaS company's website and moved it in-house. Search position on tracked keywords went from 30 to 10; costs fell 35%."
   },
-  "color": "283-violet",
+  "color": {
+    "hue": 283.67,
+    "accent": "#6D5DE5",
+    "accentHi": "#C5C3FF",
+    "glow": "#A59EFF"
+  },
   "positions": [
     "mami-design-director"
   ],
@@ -70,6 +75,35 @@
       "value": "35%",
       "label": "lower hosting and maintenance cost",
       "method": "Combined monthly hosting, CMS and plugin subscriptions, and external vendor hours for routine updates, comparing average cost before the rebuild to after."
+    }
+  ],
+  "personas": [
+    {
+      "name": "Andrew",
+      "role": "Hospital Prospect",
+      "avatar": {
+        "src": "/assets/img/personas/andrew.png"
+      },
+      "problemShort": "Buyer researching company online to assess credibility, clarity, and whether product answers their pain points.",
+      "outcomeShort": "Company web presence looks both mature and current. Clearer IA made product info easy to understand."
+    },
+    {
+      "name": "Claudia",
+      "role": "Existing Customer",
+      "avatar": {
+        "src": "/assets/img/personas/claudia.png"
+      },
+      "problemShort": "Hospital staff user seeking training, docs, or cert materials; needs stable content and clear navigation.",
+      "outcomeShort": "Training, docs, cert materials now live in stable locations. No more relearning how a site decided to rebuild itself."
+    },
+    {
+      "name": "Dan",
+      "role": "Technical Manager",
+      "avatar": {
+        "src": "/assets/img/personas/dan.png"
+      },
+      "problemShort": "Internal employee updating pages, syncing with devs, and needing stable IA and predictable site governance.",
+      "outcomeShort": "By delegating ownership, devs no longer bottleneck updates or releases for even small content updates."
     }
   ],
   "sections": {

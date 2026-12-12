@@ -126,6 +126,15 @@
   white-space:nowrap;
 }
 
+/* Column alignment from Markdown tables (| :---: | ---: |). */
+.rt-table .is-center {
+  text-align:center;
+}
+
+.rt-table .is-right {
+  text-align:right;
+}
+
 .rt-table tbody tr {
   transition:background-color .2s;
 }

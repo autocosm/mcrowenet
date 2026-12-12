@@ -18,7 +18,7 @@ content/
 - **Rich text** lives in `.md` files. In `index.json`, the field holds the file
   name (`"problem": "problem.md"`) and the build swaps in the rendered HTML.
   Rich text that plain Markdown can't express (figures with Webflow classes,
-  before/after sliders, embeds, tables) is kept as HTML inside the `.md`
+  before/after sliders, embeds, captioned tables) is kept as HTML inside the `.md`
   file, which Markdown allows.
 - **References** between collections are stored as **slugs** of the other
   collection's items.
@@ -36,13 +36,17 @@ content/
 | `headline`, `tldr` | H1 headline, subtitle | Hero title and lede; also used on cards |
 | `differentiator` | differentiator | "What sets this work apart" |
 | `seo.title`, `seo.description` | (repo only) | `<title>` and meta description; fall back to title + tldr. Optional `seo.metric` `{value, label}` (or `false`) replaces outcome 1 on the link-preview image. Re-running the Webflow import drops these, so re-add after an import |
-| `color` | Color → Semantic colors | Accent hue for the page and card |
-| `positions[]` | Which job? → Positions | Role, company, place, years |
+| `color.hue` | Color → Semantic colors › Hue° | Accent hue for the page and card (`--hue`) |
+| `color.accent` | Semantic colors › button | Card and page accent (`--accent`) |
+| `color.accentHi` | Semantic colors › laser-shaft | Highlight (`--accent-hi`, `--rte-glow-bright`) |
+| `color.glow` | Semantic colors › laser-glow | Ambient glow on rich text media (`--rte-glow-ambient`) |
+| `positions[]` | Which job? → Positions | Position slugs from `workplaces/*`: role, company, place, years |
 | `topics[]` | Topics → Topics | Skill tags and home page lenses |
 | `card.role`, `card.result`, `card.readTime` | card fields | Home page card |
 | `images.thumbnail/hero/screens` | images | `{src, alt}`; thumbnail is the card/hero art |
 | `carousel[]` | hero carousel slides | `{src, alt, caption, orientation: mobile/desktop}` |
 | `outcomes[]` | outcome 1–2 | `{value, label, method}` metric cards |
+| `personas[]` | Personas (Case study project → this project), by sort | `{name, role, avatar{src}, problemShort, outcomeShort}`; Problem short shows after Insight, Outcome short after Impact |
 | `sections.overview` | stage-content | Rich text: `overview.md` |
 | `sections.problem` | 1-problem | `problem.md` |
 | `sections.insight` | 2-research-insight | `insight.md` |
@@ -55,34 +59,50 @@ content/
 
 Empty chapters are skipped and the rest renumbered, as on Webflow.
 
-## Work samples → `content/work-samples/<slug>/` (pages at `/work-sample/<slug>/`)
+The 11 other Semantic colors swatches (nav-bg, grid-*, menu-link…) and the
+color's name were not used by any page and were dropped. Missing swatches
+fall back to `oklch(0.57 0.195 <hue>)` and `oklch(0.85 0.16 <hue>)`.
 
-`title, hidden, category (→ sample-categories), positions[], topics[],
-project (→ projects), summary, embedUrl, embed (embed.md)`.
+## Workplaces → `content/workplaces/<slug>` (no pages)
 
-## Data-only collections
+`name, location, description, startYear, positions[]`. A workplace with
+position rich text is a folder (`index.json` plus Markdown files); one
+without is a single `<slug>.json`.
 
-| Folder | Fields (rich text files in brackets) |
+Each workplace holds its **positions** (Webflow's Positions collection), most
+recent first, so one workplace can list several roles and a project can name
+any of them. The link lives only on the project (`positions[]`); positions
+don't list their projects:
+
+| Field | Notes |
 | --- | --- |
-| `personas/` | `name, project, sort, role, avatar{src}, problemShort, problemLong [problem-long.md], outcomeShort, outcomeLong [outcome-long.md], jobToBeDone` |
-| `topics/` | `name, fullName, sort, statement, lede [lede.md], icons{default, faded, large}` |
-| `positions/` | `name, jobTitle, dek, workplace, type, current, start, end, withinOneYear, hideWorkLinks, projects[], workSamples[], highlights [highlights.md], inDepth [in-depth.md]` |
-| `workplaces/` | `name, location, description, startYear, positions[]` |
-| `colors/` | `name, hue, tokens{button, laser-shaft, …}` |
-| `sample-categories/` | `name, defaultSample` |
+| `slug` | Unique across all workplaces; projects refer to it in `positions[]` |
+| `name, jobTitle, dek` | Internal name, title shown on the case page, one-line summary |
+| `type` | `employer`, `client`, `school`, `volunteer`, `personal` |
+| `current, start, end, withinOneYear` | Dates; `years` is computed from `start`/`end` |
+| `hideWorkLinks` | Webflow flag, kept |
+| `highlights`, `inDepth` | Markdown files named `<position-slug>-highlights.md`, `<position-slug>-in-depth.md` |
+
+The position with no Webflow workplace (Personal Project) is under
+`independent.json`.
+
+## Topics → `content/topics/<slug>` (no pages)
+
+`name, fullName, sort, statement, lede [lede.md], icons{default, faded, large}`.
 
 ## Derived at build time (`caseMeta()` in `src/templates/lib/cms.mjs`)
 
 The Webflow pages computed these in the browser from hidden nested lists;
 `caseMeta()` computes them from the content while the site builds.
 
-- **client**: workplace names of the project's positions
+- **client**: workplace names of the project's positions (`allPositions()`
+  flattens the workplaces' positions and errors on a duplicate slug)
 - **years**: earliest start to latest end; `2021–present` if any position is open
 - **lenses**: topic slugs mapped to the six hiring filters
   (`ds→systems, ux→research, service→service, dev→frontend,
   product/process→strategy, writing/seo→content`)
-- **accent / accentHi**: the color's `button` and `laser-shaft` tokens,
-  falling back to `oklch(0.57 0.195 <hue>)` / `oklch(0.85 0.16 <hue>)`
+- **accent / accentHi / glow**: `color.accent`, `color.accentHi` and
+  `color.glow`, falling back to `oklch(0.57 0.195 <hue>)` / `oklch(0.85 0.16 <hue>)`
 
 ## Not imported
 
@@ -90,3 +110,5 @@ The Webflow pages computed these in the browser from hidden nested lists;
   store outside the repo.
 - **Posts**: only placeholder posts existed.
 - **Dynamic colors**: unused by published pages.
+- **Work samples, Sample categories**: retired; the `/work-sample/` pages are gone.
+  The last copy is in git history before this change.

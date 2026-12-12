@@ -14,7 +14,7 @@ Webflow project through its API (site `5e9695a1cd7c08156b4c26a7`).
 | --- | --- | --- |
 | `/` Home | `src/pages/index.html` | Markup and copy ported |
 | `/project/<slug>` Projects template | `src/templates/collections/project.mjs` | Ported |
-| `/work-sample/<slug>` Work Samples template | `src/templates/collections/work-sample.mjs` | Bones only |
+| `/work-sample/<slug>` Work Samples template | — | Dropped with the Work samples collection |
 | `/design-system` | `src/pages/design-system/index.html` + `js/pages/design-system.js` | Ported (see below) |
 | `/404` | `src/pages/404.html` | Placeholder wording |
 | `/401` password page, `/search` | — | Dropped (not needed on a static host) |
@@ -22,7 +22,7 @@ Webflow project through its API (site `5e9695a1cd7c08156b4c26a7`).
 | Unpublished templates (Personas, Topics, Positions/experience, Workplaces, References, Posts/blog…) | — | Data only, no pages |
 
 URLs now end in a slash (`/project/saas-design-system/`). Every case study
-and work sample is its own HTML file (`dist/project/<slug>/index.html`), so
+is its own HTML file (`dist/project/<slug>/index.html`), so
 any static host serves it with no rewrite rules, and redirects the Webflow
 form without the slash.
 
@@ -52,7 +52,7 @@ form without the slash.
    The b-roll SVG scenes were not ported: the Thumbnail Pic images replaced them.
 6. **JavaScript to port.** Done. The last piece, the case hero carousel
    (`case-template-e7.js`), is `js/ui/hero-carousel.js`.
-7. **Work sample template.** Port the Webflow template's real markup.
+7. **Work sample template.** Dropped: Work samples are retired.
 8. **Design system page.** Ported. The Webflow handoff sections (variables,
    class map, CMS, custom code) are kept as written; they describe the
    Webflow build, so edit or drop them once Webflow is retired.

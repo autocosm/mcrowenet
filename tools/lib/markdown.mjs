@@ -7,6 +7,13 @@
 //     lists (nested by indent)  <br> or a trailing backslash for line breaks
 //   > blockquotes              ``` fenced code ```
 //   --- horizontal rules       \* backslash escapes
+//   | tables | (GFM, Obsidian)   \| for a pipe inside a cell
+//
+// Tables follow the GitHub syntax that Obsidian uses: a header row, a
+// delimiter row (| --- | :---: | ---: | sets left, center, right), then body
+// rows up to the next blank line. Outer pipes are optional; a row with fewer
+// cells than the header is padded, extra cells are dropped. They render as
+// the site's data table component (<figure class="rt-table" data-rt-table>).
 //
 // HTML is allowed anywhere, as in CommonMark. A line that starts with a block
 // tag (<figure>, <div>, <table>, <iframe>, <!-- ... -->) starts an HTML block
@@ -66,11 +73,74 @@ const listMarker = (line) => {
 // Lines that end a paragraph without a blank line before them. As in
 // CommonMark, a numbered list only does if it starts at 1, so a sentence that
 // wraps onto a line starting "2021." stays a sentence.
-const interrupts = (line) => {
+const interrupts = (line, next) => {
+  if (tableStart(line, next)) return true;
   if (RE.heading.test(line) || RE.hr.test(line) || RE.fence.test(line) || RE.quote.test(line) || htmlBlockStart(line)) return true;
   const m = listMarker(line);
   return !!m && (m.type === "ul" || m.start === 1);
 };
+
+// ---------------------------------------------------------------- tables
+
+/** Split a table row into raw cell strings. A \| is a pipe inside a cell, code spans included. */
+function splitRow(line) {
+  let s = line.trim();
+  if (s.startsWith("|")) s = s.slice(1);
+  if (s.endsWith("|") && !s.endsWith("\\|")) s = s.slice(0, -1);
+  const cells = [];
+  let cell = "";
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === "\\" && s[i + 1] === "|") {
+      cell += "|";
+      i++;
+    } else if (c === "|") {
+      cells.push(cell.trim());
+      cell = "";
+    } else cell += c;
+  }
+  cells.push(cell.trim());
+  return cells;
+}
+
+const DELIM_CELL = /^:?-+:?$/;
+
+/** The alignments of a delimiter row, or null if the line isn't one. */
+function delimiterRow(line) {
+  if (line == null || !/^[\s|:-]+$/.test(line) || !line.includes("-")) return null;
+  const cells = splitRow(line);
+  if (!cells.every((c) => DELIM_CELL.test(c))) return null;
+  return cells.map((c) => (c.startsWith(":") && c.endsWith(":") ? "center" : c.endsWith(":") ? "right" : c.startsWith(":") ? "left" : ""));
+}
+
+/** A table starts where a line with a pipe is followed by a matching delimiter row. */
+function tableStart(line, next) {
+  if (!line || !line.includes("|") || RE.fence.test(line) || indentOf(line) > 3) return false;
+  const align = delimiterRow(next);
+  if (!align) return false;
+  // A lone "---" under a line is a heading underline elsewhere; a table needs a pipe.
+  if (!next.includes("|")) return false;
+  return splitRow(line).length === align.length;
+}
+
+const ALIGN_CLASS = { center: ' class="is-center"', right: ' class="is-right"' };
+
+function parseTable(lines, i) {
+  const head = splitRow(lines[i]);
+  const align = delimiterRow(lines[i + 1]);
+  i += 2;
+  const rows = [];
+  while (i < lines.length && !isBlank(lines[i]) && !interrupts(lines[i], lines[i + 1])) rows.push(splitRow(lines[i++]));
+  const cell = (tag, text, col, scope) => `<${tag}${scope ? ` scope="${scope}"` : ""}${ALIGN_CLASS[align[col]] || ""}>${inline(text ?? "")}</${tag}>`;
+  const thead = `<thead>\n<tr>${head.map((t, c) => cell("th", t, c, "col")).join("")}</tr>\n</thead>`;
+  const tbody = rows.length ? `\n<tbody>\n${rows.map((r) => `<tr>${head.map((_, c) => cell("td", r[c], c)).join("")}</tr>`).join("\n")}\n</tbody>` : "";
+  return {
+    html: `<figure class="rt-table" data-rt-table><div class="rt-table_scroll"><table>\n${thead}${tbody}\n</table></div></figure>`,
+    next: i,
+  };
+}
+
+// ---------------------------------------------------------------- block parser
 
 function parseBlocks(lines) {
   const out = [];
@@ -120,6 +190,14 @@ function parseBlocks(lines) {
       continue;
     }
 
+    // Table
+    if (tableStart(line, lines[i + 1])) {
+      const { html, next } = parseTable(lines, i);
+      out.push(html);
+      i = next;
+      continue;
+    }
+
     // Heading
     m = line.match(RE.heading);
     if (m) {
@@ -161,7 +239,7 @@ function parseBlocks(lines) {
     // Paragraph
     const para = [line];
     i++;
-    while (i < lines.length && !isBlank(lines[i]) && !interrupts(lines[i])) para.push(lines[i++]);
+    while (i < lines.length && !isBlank(lines[i]) && !interrupts(lines[i], lines[i + 1])) para.push(lines[i++]);
     out.push(`<p>${inline(para.map((l) => l.trimStart()).join("\n").trimEnd())}</p>`);
   }
 

@@ -1,0 +1,39 @@
+{
+  "name": "Nuesoft Technologies",
+  "location": "Marietta, GA",
+  "description": "Practice management, scheduling, billing, and EMR SaaS for private medical practices",
+  "startYear": 2008,
+  "positions": [
+    {
+      "slug": "nuemd-technical-writing-manager",
+      "name": "NueMD-Technical Writing Manager",
+      "jobTitle": "Technical Writing Manager",
+      "dek": "I led a team of instructional writers and video producers overseeing the training curriculum for a medical SaaS product.",
+      "type": "employer",
+      "current": false,
+      "start": "2012-03-01T00:00:00.000Z",
+      "end": "2014-03-01T00:00:00.000Z",
+      "withinOneYear": false,
+      "hideWorkLinks": false,
+      "highlights": "nuemd-technical-writing-manager-highlights.md",
+      "inDepth": "nuemd-technical-writing-manager-in-depth.md",
+      "webflowId": "60585169590b8cfcf689a38b"
+    },
+    {
+      "slug": "nuemd-product-manager",
+      "name": "NueMD-Product Manager",
+      "jobTitle": "Product Manager / UX Designer",
+      "dek": "I designed UX/UI, oversaw release timelines, and wrote feature specs to support our medical SaaS product.",
+      "type": "employer",
+      "current": false,
+      "start": "2010-03-01T00:00:00.000Z",
+      "end": "2012-03-01T00:00:00.000Z",
+      "withinOneYear": false,
+      "hideWorkLinks": false,
+      "highlights": "nuemd-product-manager-highlights.md",
+      "inDepth": "nuemd-product-manager-in-depth.md",
+      "webflowId": "60585169590b8cae5f89a38d"
+    }
+  ],
+  "webflowId": "60585169590b8c5ead89a350"
+}

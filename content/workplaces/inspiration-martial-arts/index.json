@@ -1,0 +1,37 @@
+{
+  "name": "Inspiration Martial Arts",
+  "location": "Kennesaw, GA",
+  "description": "Family-first multi-location taekwondo school for all ages",
+  "startYear": 2024,
+  "positions": [
+    {
+      "slug": "ima-web-ux-designer-strategist",
+      "name": "IMA-Web UX Designer Strategist",
+      "jobTitle": "Web UX Design Strategist",
+      "dek": "Owned web strategy, UX design, and content for a multi-location martial arts business, bridging brand identity, CMS architecture, and parent-facing communication to drive organic lead generation.",
+      "type": "client",
+      "current": false,
+      "start": "2025-06-01T00:00:00.000Z",
+      "end": "2026-06-01T00:00:00.000Z",
+      "withinOneYear": false,
+      "hideWorkLinks": false,
+      "highlights": "ima-web-ux-designer-strategist-highlights.md",
+      "webflowId": "6af13c1b1f688606c0487a0a"
+    },
+    {
+      "slug": "ima-program-and-marketing-director",
+      "name": "IMA-Program and Marketing Director",
+      "jobTitle": "Program & Marketing Director",
+      "dek": "Primary office contact for lead acquisition and conversion strategy",
+      "type": "employer",
+      "current": false,
+      "start": "2024-07-15T00:00:00.000Z",
+      "end": "2025-06-09T00:00:00.000Z",
+      "withinOneYear": false,
+      "hideWorkLinks": false,
+      "highlights": "ima-program-and-marketing-director-highlights.md",
+      "webflowId": "687fc4cb548f69475848aa8a"
+    }
+  ],
+  "webflowId": "687fc44ebea90a1cc4452b25"
+}

@@ -73,35 +73,49 @@ export function yearRange(positions) {
   return end && end !== start ? `${start}–${end}` : String(start);
 }
 
+/**
+ * A project's `color` ({ hue, accent, accentHi, glow }) -> the accent values
+ * the templates use. A missing swatch falls back to the hue model.
+ */
 export function accentFor(color) {
-  if (!color) return { hue: null, accent: "", accentHi: "" };
+  if (!color) return { hue: null, accent: "", accentHi: "", glow: "" };
   const hue = Number(color.hue);
   const ok = Number.isFinite(hue);
-  const t = color.tokens || {};
+  const swatch = (v) => (COLOR.test(v || "") ? v : "");
   return {
     hue: ok ? hue : null,
-    accent: COLOR.test(t.button || "") ? t.button : ok ? `oklch(0.57 0.195 ${hue})` : "",
-    accentHi: COLOR.test(t["laser-shaft"] || "") ? t["laser-shaft"] : ok ? `oklch(0.85 0.16 ${hue})` : "",
+    accent: swatch(color.accent) || (ok ? `oklch(0.57 0.195 ${hue})` : ""),
+    accentHi: swatch(color.accentHi) || (ok ? `oklch(0.85 0.16 ${hue})` : ""),
+    glow: swatch(color.glow),
   };
 }
 
 /**
+ * Every position, flattened out of the workplaces that hold them, each with
+ * its workplace's slug, name and location. Position slugs are unique across
+ * workplaces, so a project's `positions: ["mami-design-director"]` finds one.
+ */
+export function allPositions(workplaces = []) {
+  const out = [];
+  const seen = new Set();
+  for (const w of workplaces) {
+    for (const p of w.positions || []) {
+      if (!p.slug) throw new Error(`content/workplaces/${w.slug}: a position has no "slug"`);
+      if (seen.has(p.slug)) throw new Error(`content/workplaces: two positions are named "${p.slug}"`);
+      seen.add(p.slug);
+      out.push({ ...p, workplace: w.slug, workplaceName: w.name || "", location: w.location || "" });
+    }
+  }
+  return out;
+}
+
+/**
  * Everything a case card or case page needs beyond the project's own
- * fields. `db` holds the loaded collections: positions, workplaces,
- * topics, colors.
+ * fields. `db` holds the loaded collections: workplaces (with their
+ * positions) and topics.
  */
 export function caseMeta(project, db) {
-  const workplaces = bySlug(db.workplaces);
-
-  const positions = pick(db.positions, project.positions).map((p) => {
-    const workplace = workplaces.get(p.workplace);
-    return {
-      ...p,
-      workplaceName: workplace?.name || "",
-      location: workplace?.location || "",
-      years: yearRange([p]),
-    };
-  });
+  const positions = pick(allPositions(db.workplaces), project.positions).map((p) => ({ ...p, years: yearRange([p]) }));
 
   const lenses = [...new Set((project.topics || []).map((s) => LENS_OF[s]).filter(Boolean))];
 
@@ -114,6 +128,6 @@ export function caseMeta(project, db) {
     lensTags: lenses.map((key) => ({ key, label: LENSES[key] })),
     scene: SCENE_OF[project.slug] || "",
     badge: project.status === "under-construction" ? "Draft" : "",
-    ...accentFor(bySlug(db.colors).get(project.color)),
+    ...accentFor(project.color),
   };
 }

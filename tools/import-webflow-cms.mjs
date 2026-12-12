@@ -9,9 +9,8 @@
  * CMS items exactly as the Webflow Data API returns them
  * (GET /v2/collections/:id/items → .items), named:
  *
- *   projects.json  work-samples.json  personas.json  topics.json
- *   positions.json workplaces.json    semantic-colors.json
- *   sample-categories.json
+ *   projects.json  personas.json  topics.json  positions.json
+ *   workplaces.json  semantic-colors.json
  *
  * Each item becomes a file in its collection's folder, named for its slug:
  *
@@ -25,6 +24,10 @@
  * inside the .md file. References between collections are rewritten from
  * Webflow item IDs to item slugs, so `"topics": ["ds", "ux"]` instead of IDs.
  *
+ * Some Webflow collections are folded into others, as in docs/cms-model.md:
+ * a project's Semantic color (Hue° and the swatches in use) and its personas
+ * are stored in the project; positions are stored in their workplace.
+ *
  * Re-running overwrites the items that are in the export and leaves every
  * other file alone, so hand-made items survive. No dependencies: Node 20+.
  *
@@ -32,6 +35,7 @@
  *   - References (contains private phone numbers and emails of real people)
  *   - Posts (Webflow template placeholder posts; template page unpublished)
  *   - Dynamic colors (legacy, superseded by Semantic colors)
+ *   - Work samples and Sample categories (retired)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -48,10 +52,8 @@ const outRoot = fileURLToPath(new URL("../content", import.meta.url));
 // Rich text fields per collection (after mapping), written as Markdown files.
 const RICH_TEXT = {
   projects: ["sections.*", "gallery.*.content"],
-  "work-samples": ["embed"],
-  personas: ["problemLong", "outcomeLong"],
   topics: ["lede"],
-  positions: ["highlights", "inDepth"],
+  workplaces: ["positions.*.highlights", "positions.*.inDepth"],
 };
 
 const load = (name) => {
@@ -61,13 +63,11 @@ const load = (name) => {
 
 const raw = {
   projects: load("projects"),
-  workSamples: load("work-samples"),
   personas: load("personas"),
   topics: load("topics"),
   positions: load("positions"),
   workplaces: load("workplaces"),
   colors: load("semantic-colors"),
-  sampleCategories: load("sample-categories"),
 };
 
 // Webflow item ID → slug, across every collection.
@@ -129,6 +129,32 @@ function write(collection, item, data) {
 
 // ---------------------------------------------------------------- FIELD MAPS
 
+// Semantic color item -> the Hue° and the swatches the pages use. Field slugs
+// look like "c-7-button": a hex-ish prefix, then the role name.
+const colorById = new Map(
+  raw.colors.map((it) => {
+    const f = it.fieldData;
+    const swatch = (role) => Object.entries(f).find(([k]) => k.replace(/^[0-9a-f]-[0-9a-f]-/, "") === role)?.[1];
+    return [it.id, { hue: f.huedeg, accent: swatch("button"), accentHi: swatch("laser-shaft"), glow: swatch("laser-glow") }];
+  }),
+);
+
+const personasOf = (projectId) =>
+  raw.personas
+    .filter((it) => it.fieldData["case-study-project"] === projectId)
+    .sort((a, b) => (a.fieldData.sort ?? 999) - (b.fieldData.sort ?? 999))
+    .map((it) => {
+      const f = it.fieldData;
+      return {
+        name: f.name,
+        role: f.role,
+        avatar: img(f.avatar),
+        problemShort: f["problem-short"],
+        outcomeShort: f["outcome-short"],
+        jobToBeDone: f["jobs-to-be-done-statement"],
+      };
+    });
+
 for (const it of raw.projects) {
   const f = it.fieldData;
   write("projects", it, {
@@ -140,7 +166,7 @@ for (const it of raw.projects) {
     headline: f["h1-headline"],
     tldr: f.subtitle,
     differentiator: f.differentiator,
-    color: ref(f["color-3"]),
+    color: colorById.get(f["color-3"]) ?? null,
     positions: refs(f["which-job-2-2"]),
     topics: refs(f.topics),
     card: {
@@ -162,6 +188,7 @@ for (const it of raw.projects) {
       { value: f["outcome-1-huge-numeric"], label: f["outcome-1-stated-metric"], method: f["outcome-1-methodology"] },
       { value: f["outcome-2-huge-numeric"], label: f["outcome-2-stated-metric"], method: f["outcome-2-methodology"] },
     ].filter((o) => o.value || o.label),
+    personas: personasOf(it.id),
     sections: {
       overview: html(f["stage-content"]),
       problem: html(f["1-problem"]),
@@ -182,39 +209,6 @@ for (const it of raw.projects) {
   });
 }
 
-for (const it of raw.workSamples) {
-  const f = it.fieldData;
-  write("work-samples", it, {
-    title: f.name,
-    slug: f.slug,
-    hidden: f.hide ?? false,
-    category: ref(f["work-category"]),
-    positions: refs(f["from-which-job"]),
-    topics: refs(f.topics),
-    project: ref(f["related-project"]),
-    summary: f.summary,
-    embedUrl: f["embed-url"],
-    embed: html(f.embed),
-  });
-}
-
-for (const it of raw.personas) {
-  const f = it.fieldData;
-  write("personas", it, {
-    name: f.name,
-    slug: f.slug,
-    project: ref(f["case-study-project"]),
-    sort: f.sort,
-    role: f.role,
-    avatar: img(f.avatar),
-    problemShort: f["problem-short"],
-    problemLong: html(f["problem-long"]),
-    outcomeShort: f["outcome-short"],
-    outcomeLong: html(f["outcome-long"]),
-    jobToBeDone: f["jobs-to-be-done-statement"],
-  });
-}
-
 for (const it of raw.topics) {
   const f = it.fieldData;
   write("topics", it, {
@@ -232,26 +226,28 @@ for (const it of raw.topics) {
   });
 }
 
-for (const it of raw.positions) {
-  const f = it.fieldData;
-  write("positions", it, {
-    name: f.name,
-    slug: f.slug,
-    jobTitle: f["job-title"],
-    dek: f.dek,
-    workplace: ref(f["workplace-2"]),
-    type: opt(f["type-of-work"]),
-    current: f.current ?? false,
-    start: f["date-start"],
-    end: f["date-end"],
-    withinOneYear: f["range-within-1-year"] ?? false,
-    hideWorkLinks: f["hide-work-links"] ?? false,
-    projects: refs(f.projects),
-    workSamples: refs(f["work-samples"]),
-    highlights: html(f.highlights),
-    inDepth: html(f["what-i-learned"]),
-  });
-}
+const positionsOf = (workplaceId) =>
+  raw.positions
+    .filter((it) => (it.fieldData["workplace-2"] ?? null) === workplaceId)
+    .sort((a, b) => String(b.fieldData["date-start"] ?? "").localeCompare(String(a.fieldData["date-start"] ?? "")))
+    .map((it) => {
+      const f = it.fieldData;
+      return {
+        slug: f.slug,
+        name: f.name,
+        jobTitle: f["job-title"],
+        dek: f.dek,
+        type: opt(f["type-of-work"]),
+        current: f.current ?? false,
+        start: f["date-start"],
+        end: f["date-end"],
+        withinOneYear: f["range-within-1-year"] ?? false,
+        hideWorkLinks: f["hide-work-links"] ?? false,
+        highlights: html(f.highlights),
+        inDepth: html(f["what-i-learned"]),
+        webflowId: it.id,
+      };
+    });
 
 for (const it of raw.workplaces) {
   const f = it.fieldData;
@@ -261,28 +257,14 @@ for (const it of raw.workplaces) {
     location: f["city-state"],
     description: f["company-description"],
     startYear: f["start-year"],
-    positions: refs(f.positions),
+    positions: positionsOf(it.id),
   });
 }
 
-for (const it of raw.colors) {
-  const f = it.fieldData;
-  // Field slugs look like "c-7-button": a hex-ish prefix, then the role name.
-  const tokens = {};
-  for (const [k, v] of Object.entries(f)) {
-    if (["name", "slug", "huedeg"].includes(k) || typeof v !== "string") continue;
-    tokens[k.replace(/^[0-9a-f]-[0-9a-f]-/, "")] = v;
-  }
-  write("colors", it, { name: f.name, slug: f.slug, hue: f.huedeg, tokens });
-}
-
-for (const it of raw.sampleCategories) {
-  const f = it.fieldData;
-  write("sample-categories", it, {
-    name: f.name,
-    slug: f.slug,
-    defaultSample: ref(f["default-landing-sample"]),
-  });
+// Positions with no workplace (personal projects) go under "Independent".
+const loose = positionsOf(null);
+if (loose.length) {
+  written += writeItem(outRoot, "workplaces", clean({ slug: "independent", name: "Independent", positions: loose }), RICH_TEXT.workplaces).length;
 }
 
 const counts = Object.entries(raw).map(([k, v]) => `${k}: ${v.length}`).join(", ");

@@ -61,7 +61,7 @@ function loadItem(file, slug) {
  * Load every collection and data file under `dir`.
  * Returns { site, ...data files, ...collections }, each collection sorted by
  * `sort` then title. Hyphenated names are also available camelCased:
- * db["work-samples"] === db.workSamples.
+ * db["case-notes"] === db.caseNotes.
  */
 export function loadContent(dir) {
   const db = {};
@@ -119,11 +119,19 @@ function expand(item, pattern) {
   return paths.filter((p) => typeof getPath(item, p) === "string");
 }
 
-/** File name for a rich text field: sections.problem -> problem.md, gallery.0.content -> gallery-1.md */
-function mdName(keys) {
+/**
+ * File name for a rich text field: sections.problem -> problem.md,
+ * gallery.0.content -> gallery-1.md, and for a list item that has a slug,
+ * positions.0.highlights -> <slug>-highlights.md.
+ */
+function mdName(keys, data) {
   const named = keys.filter((k) => typeof k === "string");
-  const index = keys.find((k) => typeof k === "number");
-  if (index != null) return `${kebab(String(keys[keys.indexOf(index) - 1]))}-${index + 1}.md`;
+  const at = keys.findIndex((k) => typeof k === "number");
+  if (at !== -1) {
+    const slug = getPath(data, keys.slice(0, at + 1))?.slug;
+    if (typeof slug === "string" && slug) return `${slug}-${kebab(named.at(-1))}.md`;
+    return `${kebab(String(keys[at - 1]))}-${keys[at] + 1}.md`;
+  }
   return `${kebab(named.at(-1))}.md`;
 }
 
@@ -141,7 +149,7 @@ export function writeItem(dir, collection, item, richText = []) {
   for (const pattern of richText) {
     for (const keys of expand(data, pattern)) {
       const html = getPath(data, keys);
-      const name = mdName(keys);
+      const name = mdName(keys, data);
       md.set(name, htmlToMarkdown(html));
       setPath(data, keys, name);
     }
