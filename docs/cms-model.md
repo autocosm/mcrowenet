@@ -71,7 +71,8 @@ without is a single `<slug>.json`.
 
 Each workplace holds its **positions** (Webflow's Positions collection), most
 recent first, so one workplace can list several roles and a project can name
-any of them:
+any of them. The link lives only on the project (`positions[]`); positions
+don't list their projects:
 
 | Field | Notes |
 | --- | --- |
@@ -80,7 +81,6 @@ any of them:
 | `type` | `employer`, `client`, `school`, `volunteer`, `personal` |
 | `current, start, end, withinOneYear` | Dates; `years` is computed from `start`/`end` |
 | `hideWorkLinks` | Webflow flag, kept |
-| `projects[]` | Project slugs (Webflow's reverse reference, informational) |
 | `highlights`, `inDepth` | Markdown files named `<position-slug>-highlights.md`, `<position-slug>-in-depth.md` |
 
 The position with no Webflow workplace (Personal Project) is under

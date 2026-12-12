@@ -243,7 +243,6 @@ const positionsOf = (workplaceId) =>
         end: f["date-end"],
         withinOneYear: f["range-within-1-year"] ?? false,
         hideWorkLinks: f["hide-work-links"] ?? false,
-        projects: refs(f.projects),
         highlights: html(f.highlights),
         inDepth: html(f["what-i-learned"]),
         webflowId: it.id,
