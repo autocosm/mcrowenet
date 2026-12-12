@@ -266,6 +266,11 @@ view model. Glue that decides what goes on a page (the `<head>`, which
 chapters a case study has) is JavaScript with `html` tagged template literals,
 in `src/ui/templates/`. Both escape values the same way.
 
+Indent templates the way they read: block tags on their own lines vanish
+from the output and their content lines up at the tag's indent, so the built
+HTML is as legible as the source (rules in
+[src/ui/README.md](src/ui/README.md#whitespace-indent-the-source-the-way-it-reads)).
+
 Use a component as a tag in a page or Markdown (`<site-footer></site-footer>`)
 when its contract says `"tag": true`, or from a template literal with
 `ui("organisms/case-hero", { project })`.
