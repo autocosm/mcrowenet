@@ -3,11 +3,13 @@
     {{#if roles}}
     <div class="case-summary_cell is-role">
       <p class="case-summary_label">My role</p>
-      {{#each roles}}{{> molecules/fact-list rows=this}}
+      {{#each roles}}
+        {{> molecules/fact-list rows=this}}
       {{/each}}
     </div>
     {{/if}}
-    {{#each outcomes}}{{> molecules/metric-card class="case-summary_cell" value=value label=label method=method}}
+    {{#each outcomes}}
+      {{> molecules/metric-card class="case-summary_cell" value=value label=label method=method}}
     {{/each}}
   </div>
   <div class="case-summary_foot{{#unless topics}} is-single{{/unless}}">

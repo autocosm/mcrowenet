@@ -86,6 +86,37 @@ That's the whole language. There are no helpers, expressions or parent paths
 - An included component sees its own props, `site`, and `@children`, never
   the caller's variables.
 
+#### Whitespace: indent the source the way it reads
+
+Put block tags on their own lines and indent what's inside them. The built
+HTML comes out lined up as if the tags were never there:
+
+```handlebars
+<ul class="subnav_list">                  <ul class="subnav_list">
+  {{#each items}}                           <li><a href="#a">A</a></li>
+    <li><a href="{{ href }}">…</a></li>     <li><a href="#b">B</a></li>
+  {{/each}}                               </ul>
+</ul>
+```
+
+- A line holding only a block tag (`{{#if}}`, `{{else}}`, `{{/each}}`,
+  `{{#> …}}`, `{{/…}}`) or a comment is removed, newline and all. An empty
+  block leaves no blank line.
+- When a block's tags each stand on their own line, its content moves out to
+  the block tag's indent, however far it's indented in the source.
+- An include (`{{> …}}`), a `{{{ value }}}`, a component tag (`<post-cards>`)
+  or an `html` value that starts its own line is indented, every line, to
+  that column. So a component's markup can be written flush left in its own
+  file and still land at the right depth in the page.
+- Tags in the middle of a line are left exactly as written. Keep inline
+  elements (chips, tags, links in a sentence) on one line so no whitespace
+  appears between them.
+- Lines inside `<pre>`, `<textarea>`, `<script>` and `<style>` are never
+  re-indented.
+
+This only changes whitespace between block-level lines, which the browser
+ignores. The site's rendering is identical either way.
+
 ### The view model (`<name>.mjs`)
 
 Shapes data for the markup. It gets the component's props (checked and with

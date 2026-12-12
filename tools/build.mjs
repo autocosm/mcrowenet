@@ -32,6 +32,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { performance } from "node:perf_hooks";
 import { loadContent } from "./lib/content.mjs";
 import { loadUi } from "./lib/ui.mjs";
+import { indent } from "../src/lib/html.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIR = {
@@ -122,15 +123,20 @@ const attrsOf = (s = "") => {
 function expandComponents(htmlText, components, ctx, where) {
   if (!components.size) return htmlText;
   const names = [...components.keys()].map((n) => n.replace(/[-]/g, "\\-")).join("|");
-  const re = new RegExp(`<(${names})(\\s[^>]*?)?(?:\\/>|>([\\s\\S]*?)<\\/\\1\\s*>)`, "g");
+  // A tag alone on its line takes that line's indent (every line of its HTML
+  // lines up under it), and a tag that renders nothing leaves no blank line.
+  const re = new RegExp(`([ \\t]*)<(${names})(\\s[^>]*?)?(?:\\/>|>([\\s\\S]*?)<\\/\\2\\s*>)([ \\t]*\\r?\\n)?`, "g");
   let out = htmlText;
   for (let depth = 0; depth < 10; depth++) {
     let changed = false;
-    out = out.replace(re, (all, name, attrs, children) => {
+    out = out.replace(re, (all, pad, name, attrs, children, eol, offset, text) => {
       changed = true;
       try {
         const result = components.get(name)({ ...attrsOf(attrs), children: children ?? "" }, ctx);
-        return result == null || result === false ? "" : (Array.isArray(result) ? result.join("") : String(result)).trim();
+        const html = result == null || result === false ? "" : (Array.isArray(result) ? result.join("") : String(result)).trim();
+        const alone = (offset === 0 || text[offset - 1] === "\n") && (eol || offset + all.length === text.length);
+        if (alone) return html ? `${pad}${indent(html, pad)}${eol || ""}` : "";
+        return `${pad}${html}${eol || ""}`;
       } catch (err) {
         throw new Error(`${where}: <${name}>: ${err.message}`);
       }

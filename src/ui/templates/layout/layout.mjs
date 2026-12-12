@@ -89,7 +89,7 @@ export default function layout(page, { site }) {
   ${scripts.map((src, i) => html`${i ? raw("\n  ") : ""}<script type="module" src="${src}"></script>`)}
 </head>
 <body>
-  ${raw(String(page.body).trim())}
+  ${raw(page.body)}
 </body>
 </html>
 `;
