@@ -1,5 +1,0 @@
-- Managed and launched two website rebuilds: first alongside Wordpress developer, then later solo in Webflow.
-- Designed monthly C-suite dashboard that consolidated 5 smaller reports in one.
-- Formatted, edited, and maintained a 400-page workbook for annual national certification.
-- Reduced verbose marketing papers 75% by consolidating to a single uniform packet.
-- Formalized standards for visual brand, tone, and content strategy, enhancing aesthetic appeal and consistency.

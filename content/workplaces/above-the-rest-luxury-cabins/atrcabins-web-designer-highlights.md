@@ -1,3 +1,0 @@
-- Facilitated transition from custom-coded website to industry-standard platform, increasing leads 20%.
-- Audited HTML and content for on-site technical SEO, improving Google Search ranking to Page 1 of results.
-- Designed visual branding, including modular logo, custom CSS to augment Bootstrap, and UI color palette.

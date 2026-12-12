@@ -15,7 +15,13 @@
       "end": "2014-03-01T00:00:00.000Z",
       "withinOneYear": false,
       "hideWorkLinks": false,
-      "highlights": "nuemd-technical-writing-manager-highlights.md",
+      "highlights": [
+        "Led and edited 4-6 writers and video producers of instructional, reference, and support content.",
+        "Managed design systems for document stylesheets, content strategy, publications, and video standards.",
+        "Adapted a 300-page text-based client training course to 6 LMS-ready videos.",
+        "Architected a cross-department process that reduced client onboarding by 2 weeks or 50%.",
+        "Published 10 user guides and 8 release notes for company’s medical B2B SaaS product."
+      ],
       "inDepth": "nuemd-technical-writing-manager-in-depth.md",
       "webflowId": "60585169590b8cfcf689a38b"
     },
@@ -30,7 +36,12 @@
       "end": "2012-03-01T00:00:00.000Z",
       "withinOneYear": false,
       "hideWorkLinks": false,
-      "highlights": "nuemd-product-manager-highlights.md",
+      "highlights": [
+        "Groomed backlog, supervised assignments to 6-8 UI designers, prioritized features, and planned releases.",
+        "Wrote 20+ software requirement specifications (SRS) for feature enhancements.",
+        "Conducted interviews with internal and external clients to test and validate user experience (UX) designs.",
+        "Shipped 4 releases of internally-developed customer relationship management (CRM) tool."
+      ],
       "inDepth": "nuemd-product-manager-in-depth.md",
       "webflowId": "60585169590b8cae5f89a38d"
     }
