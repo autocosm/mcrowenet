@@ -1,0 +1,29 @@
+{
+  "level": "molecule",
+  "description": "Label/value pairs as a <dl>: role facts in the case summary, role and result on case cards.",
+  "props": {
+    "rows": {
+      "type": "array",
+      "required": true,
+      "note": "[{ label, value, compact?, variant? }]; variant adds is-<variant> to the value (plain, result)"
+    },
+    "accent": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "examples": [
+    {
+      "rows": [
+        {
+          "label": "Role",
+          "value": "Senior product designer"
+        },
+        {
+          "label": "Timeline",
+          "value": "2021–2024"
+        }
+      ]
+    }
+  ]
+}

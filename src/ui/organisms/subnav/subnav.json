@@ -1,0 +1,33 @@
+{
+  "level": "organism",
+  "description": "\"On this page\" sticky subnav with reading progress. Behaviour: subnav.js (initSubnav: current-section highlight and progress bar).",
+  "props": {
+    "items": {
+      "type": "array",
+      "required": true,
+      "note": "[{ href, label, num? }]"
+    },
+    "label": {
+      "type": "string",
+      "default": "On this page"
+    },
+    "ordered": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "examples": [
+    {
+      "items": [
+        {
+          "href": "#work",
+          "label": "Work"
+        },
+        {
+          "href": "#about",
+          "label": "About"
+        }
+      ]
+    }
+  ]
+}

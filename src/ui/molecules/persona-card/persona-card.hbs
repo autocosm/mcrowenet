@@ -1,0 +1,13 @@
+<div class="persona_card{{#if outcome}} is-outcome{{/if}}">
+  <div class="persona_header">
+    <div class="persona_portrait">
+      {{#if avatar}}<img class="persona_avatar" src="{{ avatar }}" alt="" loading="lazy" decoding="async">{{/if}}
+      {{#if outcome}}<div class="persona_check" role="img" aria-label="Outcome achieved"></div>{{/if}}
+    </div>
+    <div>
+      <h4 class="persona_name">{{ name }}</h4>
+      <div class="persona_role">{{ role }}</div>
+    </div>
+  </div>
+  <p class="persona_text">{{ text }}</p>
+</div>

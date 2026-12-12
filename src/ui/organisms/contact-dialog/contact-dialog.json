@@ -1,0 +1,9 @@
+{
+  "level": "organism",
+  "tag": true,
+  "uses": [
+    "atoms/icon"
+  ],
+  "description": "The contact form <dialog> (was a Webflow Modal + native form). Opened by any [data-contact-open]. Posts to contactFormAction in content/site.json; until that's set, submitting shows the error message. Behaviour: contact-dialog.js (initContact).",
+  "a11y": "Labelled by its title; focus returns to the opener on close; errors are role=alert."
+}

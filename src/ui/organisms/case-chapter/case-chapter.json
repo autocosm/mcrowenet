@@ -1,0 +1,19 @@
+{
+  "level": "organism",
+  "uses": [
+    "molecules/artifact",
+    "molecules/persona-card"
+  ],
+  "description": "One case study chapter: number, label, rich text (or the Build chapter's gallery items), and the personas after Insight and Impact.",
+  "props": {
+    "chapter": {
+      "type": "object",
+      "required": true,
+      "note": "{ id, label, num?, html?, gallery? }; id \"overview\" gets the unnumbered overview header"
+    },
+    "personas": {
+      "type": "array",
+      "default": []
+    }
+  }
+}

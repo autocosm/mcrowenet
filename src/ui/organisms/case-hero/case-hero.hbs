@@ -1,0 +1,49 @@
+<section class="case-hero_component" data-hero="band">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="case-hero_grid">
+        <div>
+          <div class="case-hero_meta">
+            {{#> molecules/case-switch id="case-switch-menu" where="hero" current=slug label=switchLabel}}
+            <span class="case-card_client"><span class="case-card_marker"></span><span class="case-hero_eyebrow">{{ eyebrow }}</span></span>
+            {{> atoms/icon name="chevron"}}
+            {{/molecules/case-switch}}
+          </div>
+          <h1 class="case-hero_title">{{ headline }}</h1>
+          <p class="case-hero_lede">{{ tldr }}</p>
+          <div class="case-hero_actions">
+            <a class="text-link is-accent" href="#impact">Skip to the results</a>
+          </div>
+        </div>
+
+        <div class="case-hero_art is-entering" aria-hidden="true">
+          {{#if thumbnail}}<img class="case-card_broll" src="{{ thumbnail }}" alt="">{{/if}}
+          <div class="case-card_tone"></div>
+          <div class="case-card_shade"></div>
+          <div class="case-card_sheen"></div>
+          <div class="case-card_scrim"></div>
+        </div>
+
+        {{#if slides}}
+        <div class="case-stage" data-hero-carousel aria-label="Product screens" role="region">
+          <div class="case-stage_viewport">
+            {{#each slides}}
+            <figure class="case-slide" data-orient="{{ orient }}">
+              <div class="case-device">
+                <div class="case-device_bar"></div>
+                <div class="case-device_screen">
+                  <img class="case-device_img" src="{{ src }}" alt="{{ alt }}" decoding="async">
+                </div>
+              </div>
+              {{#if caption}}<figcaption class="case-slide_caption">{{ caption }}</figcaption>{{/if}}
+            </figure>
+            {{/each}}
+          </div>
+        </div>
+        {{/if}}
+      </div>
+
+      {{> organisms/case-summary project=project}}
+    </div>
+  </div>
+</section>

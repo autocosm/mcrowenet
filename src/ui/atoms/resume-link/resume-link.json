@@ -1,0 +1,14 @@
+{
+  "level": "atom",
+  "tag": true,
+  "description": "A \"View resume\" link to resumeUrl in content/site.json. Renders nothing until resumeUrl is set. The text between the tags replaces the label.",
+  "props": {
+    "class": {
+      "type": "string",
+      "default": "button is-ghost-dark"
+    }
+  },
+  "examples": [
+    "<resume-link class=\"button is-secondary\"></resume-link>"
+  ]
+}

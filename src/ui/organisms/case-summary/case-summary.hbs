@@ -1,0 +1,32 @@
+<div class="case-summary_component">
+  <div class="case-summary_grid{{#unless roles}} is-no-role{{/unless}}" style="--metrics: {{ metricCount }};">
+    {{#if roles}}
+    <div class="case-summary_cell is-role">
+      <p class="case-summary_label">My role</p>
+      {{#each roles}}{{> molecules/fact-list rows=this}}
+      {{/each}}
+    </div>
+    {{/if}}
+    {{#each outcomes}}{{> molecules/metric-card class="case-summary_cell" value=value label=label method=method}}
+    {{/each}}
+  </div>
+  <div class="case-summary_foot{{#unless topics}} is-single{{/unless}}">
+    <div>
+      <p class="case-summary_label">What sets this work apart</p>
+      <p class="case-summary_note">{{ differentiator }}</p>
+    </div>
+    {{#if topics}}
+    <div class="case-summary_skills">
+      <p class="case-summary_label">Skills in this case</p>
+      <div class="case-summary_topics">
+        {{#each topics}}
+        <div class="tag is-icon">
+          {{#if icon}}<img class="tag_icon" src="{{ icon }}" alt="" loading="lazy">{{/if}}
+          <div>{{ name }}</div>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+  </div>
+</div>

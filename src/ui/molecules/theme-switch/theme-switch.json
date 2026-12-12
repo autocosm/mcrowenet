@@ -1,0 +1,8 @@
+{
+  "level": "molecule",
+  "description": "Light/dark switch: two pressed-state buttons and a sliding thumb. Behaviour: theme-switch.js (initTheme), run on every page by templates/layout/site.js.",
+  "uses": [
+    "atoms/icon"
+  ],
+  "a11y": "role=group with a label; aria-pressed on each button reflects the active theme."
+}

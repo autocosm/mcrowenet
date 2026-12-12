@@ -1,0 +1,28 @@
+{
+  "level": "molecule",
+  "description": "One outcome metric: value, label and how it was measured.",
+  "props": {
+    "value": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "method": {
+      "type": "string"
+    },
+    "class": {
+      "type": "string",
+      "note": "extra classes before metric_card (the case summary passes case-summary_cell)"
+    }
+  },
+  "examples": [
+    {
+      "value": "71 → 7",
+      "label": "Hard-coded hex values",
+      "method": "Counted in the codebase before and after"
+    }
+  ]
+}

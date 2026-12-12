@@ -18,8 +18,8 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadContent } from "./lib/content.mjs";
-import { accentFor, caseStudies } from "../src/templates/lib/cms.mjs";
-import { escape } from "../src/templates/lib/html.mjs";
+import { accentFor, caseStudies } from "../src/lib/cms.mjs";
+import { escape } from "../src/lib/html.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const OUT = path.join(ROOT, "src/assets/img/og");

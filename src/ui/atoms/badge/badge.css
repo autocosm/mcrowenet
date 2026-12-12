@@ -1,0 +1,17 @@
+/* ui/atoms/badge/badge.css */
+
+.badge {
+  display: inline-block;
+  color: #152332;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: var(--color-signal);
+  padding: 1px var(--space-2);
+  border-radius: 6px;
+}
+
+.badge.is-draft {
+  background-color: var(--color-well);
+  color: var(--color-ink-soft);
+  border: 1px dashed var(--color-line);
+}
