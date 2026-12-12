@@ -1,0 +1,7 @@
+{
+  "level": "atom",
+  "description": "Availability pill with a live dot (home hero).",
+  "examples": [
+    "<span class=\"status-pill\"><span class=\"status-pill_dot\"></span>Open to work</span>"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "level": "atom",
+  "description": "Skill or lens tag; is-icon adds a topic icon.",
+  "classes": {
+    "tag": "text tag",
+    "is-icon": "with a .tag_icon image"
+  },
+  "examples": [
+    "<span class=\"tag\" data-lens=\"systems\">Design systems</span>"
+  ]
+}

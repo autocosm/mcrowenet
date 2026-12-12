@@ -1,0 +1,25 @@
+{
+  "level": "molecule",
+  "description": "One persona: portrait, name, role, and their problem (or, with outcome, what changed for them).",
+  "props": {
+    "persona": {
+      "type": "object",
+      "required": true,
+      "note": "{ name, role, avatar{src}, problemShort, outcomeShort }"
+    },
+    "outcome": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "examples": [
+    {
+      "persona": {
+        "name": "Priya",
+        "role": "Coding specialist",
+        "problemShort": "Re-keys the same codes in three screens.",
+        "outcomeShort": "Codes once."
+      }
+    }
+  ]
+}

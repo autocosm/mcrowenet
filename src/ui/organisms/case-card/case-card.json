@@ -1,0 +1,27 @@
+{
+  "level": "organism",
+  "uses": [
+    "molecules/fact-list"
+  ],
+  "description": "Case study card: one project, with its accent, client, years, role, result and lens tags. Used on the home page (organisms/case-cards) and in the case pager. The hiring filter reads data-lenses.",
+  "props": {
+    "project": {
+      "type": "object",
+      "required": true
+    },
+    "kicker": {
+      "type": "string",
+      "note": "line above the meta (pager: \"Next case study\")"
+    },
+    "wide": {
+      "type": "boolean",
+      "default": false,
+      "note": "the large pager card"
+    },
+    "compact": {
+      "type": "boolean",
+      "default": false,
+      "note": "drop the role/result list and lens tags"
+    }
+  }
+}

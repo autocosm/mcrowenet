@@ -1,0 +1,8 @@
+{
+  "level": "atom",
+  "description": "Toggle chip used by filters (the hiring filter on the home page).",
+  "examples": [
+    "<button class=\"chip\" type=\"button\" aria-pressed=\"false\">Design systems</button>"
+  ],
+  "a11y": "aria-pressed carries the on state, not color alone."
+}

@@ -1,0 +1,13 @@
+<nav class="subnav_component" aria-label="{{ label }}">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="subnav_container">
+        {{#if ordered}}<ol class="subnav_list" data-subnav>{{else}}<ul class="subnav_list" data-subnav>{{/if}}
+          {{#each items}}<li class="subnav_item"><a class="subnav_link" href="{{ href }}">{{#if num}}<span class="subnav_num">{{ num }}</span>{{/if}}<span>{{ label }}</span></a></li>
+          {{/each}}
+        {{#if ordered}}</ol>{{else}}</ul>{{/if}}
+      </div>
+    </div>
+  </div>
+  <div class="subnav_progress" aria-hidden="true"><div class="subnav_progress-bar"></div></div>
+</nav>

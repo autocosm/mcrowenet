@@ -1,0 +1,51 @@
+/* ui/organisms/site-contact-cta/site-contact-cta.css */
+
+.contact_actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-row-gap: var(--space-3);
+  grid-column-gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.section_contact {
+  position: relative;
+  background-image: radial-gradient(900px 420px at 88% -10%,rgba(40,140,175,0.45),transparent 65%), radial-gradient(600px 360px at 8% 120%,rgba(120,70,170,0.28),transparent 70%), linear-gradient(165deg,#172434,#0C1420);
+  color: #F4F7FA;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  padding-top: var(--space-9);
+  padding-bottom: var(--space-9);
+  background-color: var(--color-contact-surface);
+}
+
+.contact_heading {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: var(--step-4);
+  line-height: 1.03;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.contact_text {
+  margin-top: var(--space-5);
+  margin-bottom: 0;
+  color: #C3CCD6;
+  font-size: var(--step-1);
+  line-height: var(--leading-lede);
+}
+
+@media screen and (max-width: 991px) {
+  .contact_heading {
+    font-size: 2.75rem;
+  }
+}
+
+@media screen and (max-width: 767px) {
+
+  .section_contact {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+}

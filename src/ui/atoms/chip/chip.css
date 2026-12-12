@@ -1,0 +1,31 @@
+/* ui/atoms/chip/chip.css */
+
+.chip {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  background-image: linear-gradient(180deg,var(--color-surface-hi),var(--color-surface));
+  box-shadow: 0 1px 1px var(--shadow-soft),0 2px 6px -2px var(--shadow-soft),inset 0 1px 0 var(--shadow-highlight);
+  font-size: 0.93rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  transition: background-color 200ms,color 200ms,border-color 200ms,box-shadow 200ms;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+}
+
+.chip:hover {
+  border-color: color-mix(in oklab,var(--color-ink-soft) 60%,var(--color-line));
+}
+
+.chip.is-active {
+  background-image: none;
+  box-shadow: 0 1px 2px var(--shadow-soft),0 6px 16px -6px var(--shadow-soft),0 18px 40px -20px var(--shadow-deep);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}

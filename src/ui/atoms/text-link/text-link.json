@@ -1,0 +1,10 @@
+{
+  "level": "atom",
+  "description": "Inline text link with an arrow, used for in-page jumps.",
+  "classes": {
+    "is-accent": "case study accent"
+  },
+  "examples": [
+    "<a class=\"text-link is-accent\" href=\"#impact\">Skip to the results</a>"
+  ]
+}

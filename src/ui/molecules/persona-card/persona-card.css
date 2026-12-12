@@ -1,0 +1,119 @@
+/* ui/molecules/persona-card/persona-card.css */
+
+.persona_name {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.25rem, 1.0357rem + 0.4464vw, 1.4375rem);
+}
+
+.persona_header {
+  display: flex;
+  align-items: center;
+  column-gap: var(--space-4);
+}
+
+.persona_portrait {
+  position: relative;
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+.persona_card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border-top: 1px solid @var_variable-639adef7-a214-7c2d-1d07-ab0edd2051d7;
+  border-right: 1px solid @var_variable-639adef7-a214-7c2d-1d07-ab0edd2051d7;
+  border-bottom: 1px solid @var_variable-639adef7-a214-7c2d-1d07-ab0edd2051d7;
+  border-left: 1px solid @var_variable-639adef7-a214-7c2d-1d07-ab0edd2051d7;
+  row-gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-6) var(--space-5);
+  border-radius: var(--radius-md);
+}
+
+.persona_card.is-outcome {
+  border-color: var(--accent-line);
+}
+
+.case-personas {
+  margin-top: var(--space-7);
+}
+
+.persona_role {
+  margin-top: 2px;
+  color: var(--color-ink-soft);
+  font-size: var(--step-small);
+}
+
+.persona_text {
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--step-0);
+  line-height: var(--leading-body);
+}
+
+.persona_avatar {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  background-color: var(--accent-soft);
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.persona_list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(15rem,1fr));
+  column-gap: var(--space-4);
+  row-gap: var(--space-4);
+}
+
+.persona_check {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  width: 1.625rem;
+  height: 1.625rem;
+  justify-items: center;
+  align-items: center;
+  color: #fff;
+  border-radius: 50%;
+}
+
+.persona_card {
+  background:linear-gradient(180deg,var(--color-surface-hi),var(--color-surface));
+  box-shadow:0 1px 2px var(--shadow-soft),0 6px 16px -6px var(--shadow-soft),inset 0 1px 0 var(--shadow-highlight);
+}
+
+.persona_card.is-outcome {
+  background:linear-gradient(180deg,var(--color-surface-hi),var(--accent-soft));
+}
+
+.persona_avatar {
+  box-shadow:0 0 0 3px var(--color-surface-hi),0 0 0 4px var(--accent-line);
+}
+
+.persona_check {
+  background:color-mix(in oklab,var(--color-live) 80%,black);
+  box-shadow:0 0 0 3px var(--color-surface-hi);
+}
+
+.persona_check::after {
+  content:'';
+  width:14px;
+  height:14px;
+  background:#fff;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.4 5.8 10 11 4.4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.4 5.8 10 11 4.4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.case-page .case-personas.is-empty, .case-page .case-figure.is-empty {
+  display:none;
+}

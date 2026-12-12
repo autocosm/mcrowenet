@@ -1,0 +1,69 @@
+/* ui/templates/case-study/case-study.css
+ * Ported from the Webflow site (mcrowe.net). Generated from Webflow class styles
+ * and custom-code embeds; tokens renamed to tokens.css names. Refine freely.
+ * Breakpoints match Webflow: 991px (tablet), 767px (phone landscape), 479px (phone).
+ */
+
+.case-body_component {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.case-body_main {
+  max-width: 920px;
+  margin-right: auto;
+  margin-left: auto;
+  min-width: 0;
+}
+
+/* ---- Hue scope, empty states, figures (from case template embed 1) ---- */
+
+.case-page {
+  --hue:230;
+}
+
+.hue-scope {
+  --accent: oklch(0.57 0.195 var(--hue));
+  --accent-hi: oklch(0.85 0.16 var(--hue));
+  --accent-ink: oklch(0.47 0.12 var(--hue));
+  --accent-soft: oklch(0.965 0.022 var(--hue));
+  --accent-line: oklch(0.83 0.07 var(--hue));
+  --accent-glow: oklch(0.57 0.195 var(--hue) / 0.55);
+  --tone-hi: oklch(0.9 0.12 var(--hue));
+  --tone-mid: oklch(0.62 0.17 var(--hue));
+  --tone-deep: oklch(0.2 0.06 var(--hue));
+  --tone-sheen: oklch(0.97 0.09 var(--hue) / 0.6);
+}
+
+html.u-theme-dark .hue-scope {
+  --accent-ink: oklch(0.85 0.11 var(--hue));
+  --accent-soft: oklch(0.25 0.04 var(--hue));
+  --accent-line: oklch(0.43 0.09 var(--hue));
+  --accent-glow: oklch(0.5 0.17 var(--hue) / 0.45);
+  --tone-hi: oklch(0.8 0.13 var(--hue));
+  --tone-mid: oklch(0.52 0.15 var(--hue));
+  --tone-deep: oklch(0.15 0.045 var(--hue));
+  --tone-sheen: oklch(0.9 0.1 var(--hue) / 0.45);
+}
+
+.case-page .w-richtext iframe {
+  box-shadow:none;
+}
+
+.case-page {
+  --rt-radius:18px;
+}
+
+@media (max-width:479px) {
+  .case-page {
+    --rt-radius:14px;
+  }
+}
+
+.case-page .fact-list_row.is-empty {
+  display:none;
+}
+
+html.u-theme-dark .tag_icon {
+  filter:invert(1);
+}

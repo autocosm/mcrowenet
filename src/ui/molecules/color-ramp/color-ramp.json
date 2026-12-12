@@ -1,0 +1,4 @@
+{
+  "level": "molecule",
+  "description": "Fills a [data-ramp=\"<hue>\"] element with OKLCH swatches in the browser (fillRamps). Used by case insets and the design system page. Behaviour only."
+}

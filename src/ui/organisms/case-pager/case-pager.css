@@ -1,0 +1,116 @@
+/* ui/organisms/case-pager/case-pager.css */
+
+.case-pager_grid {
+  display: grid;
+  align-items: stretch;
+  column-gap: var(--space-5);
+  grid-template-columns: minmax(0,1.9fr) minmax(0,1fr);
+  row-gap: var(--space-5);
+}
+
+.case-pager_component {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-9);
+}
+
+.case-pager_kicker {
+  font-size: var(--step-small);
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.case-pager_title {
+  font-size: var(--step-3);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.case-pager_head {
+  display: flex;
+  margin-bottom: var(--space-5);
+  padding-top: var(--space-7);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  row-gap: var(--space-3);
+}
+
+@media screen and (max-width: 991px) {
+
+  .case-pager_grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
+.case-pager_head {
+  border-top:1px solid var(--color-line);
+}
+
+.case-pager_grid>.case-pager_item {
+  display:none;
+}
+
+.case-pager_grid>.case-pager_item.is-next {
+  display:block;
+  order:-1;
+}
+
+.case-pager_grid>.case-pager_item.is-prev {
+  display:block;
+}
+
+.case-pager_grid>.case-pager_item>.case-card_component {
+  height:100%;
+}
+
+.case-pager_grid.is-single {
+  grid-template-columns:minmax(0,1fr);
+}
+
+.case-pager_component.is-empty .case-pager_grid {
+  display:none;
+}
+
+.case-pager_grid .case-card_component.is-wide .case-card_art {
+  min-height:300px;
+  flex-basis:44%;
+}
+
+.case-pager_grid .case-card_component.is-wide .case-card_body {
+  flex-basis:56%;
+  padding:var(--space-6);
+  justify-content:flex-start;
+}
+
+.case-pager_grid .case-card_component:not(.is-wide) .case-card_art {
+  height:190px;
+}
+
+.case-pager_grid .case-card_component:not(.is-wide) .case-card_body {
+  padding:var(--space-5);
+  row-gap:var(--space-3);
+}
+
+.case-pager_grid .case-card_component:not(.is-wide) .case-card_title {
+  font-size:clamp(1.15rem, 0.9786rem + 0.357vw, 1.3rem);
+  line-height:1.25;
+}
+
+@media (max-width:991px) {
+  .case-pager_grid .case-card_component.is-wide .case-card_art {
+    flex:0 0 auto;
+    height:clamp(200px,42vw,280px);
+    min-height:0;
+  }
+  .case-pager_grid .case-card_component.is-wide .case-card_body {
+    flex:1 1 auto;
+  }
+  .case-pager_grid .case-card_component .case-card_links {
+    flex-wrap:wrap;
+    row-gap:var(--space-3);
+  }
+}

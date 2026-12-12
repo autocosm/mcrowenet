@@ -1,0 +1,16 @@
+{
+  "level": "molecule",
+  "description": "One Build-chapter gallery item: eyebrow, title and its rich text.",
+  "props": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "content": {
+      "type": "html",
+      "note": "rendered Markdown"
+    }
+  }
+}

@@ -1,0 +1,136 @@
+// Joins between collections: what the Webflow pages used to do with hidden
+// nested lists. Runs at build time; `db` is the loaded content/ folder
+// (tools/lib/content.mjs), with collections sorted by `sort`.
+//
+// Items refer to each other by slug (a project's `topics: ["ds", "ux"]`),
+// as described in docs/cms-model.md.
+
+/** slug -> item lookup for one collection. */
+export const bySlug = (items = []) => new Map(items.map((item) => [item.slug, item]));
+
+/** Multi-reference field: slugs -> items, in field order. */
+export const pick = (items, slugs = []) => {
+  const map = bySlug(items);
+  return (slugs || []).map((slug) => map.get(slug)).filter(Boolean);
+};
+
+/** A case study's URL. */
+export const projectUrl = (slug) => `/project/${slug}/`;
+
+/** Projects that appear on the site (Webflow "Portfolio status" != Hidden). */
+export const caseStudies = (projects) => projects.filter((p) => p.status !== "hidden");
+
+// ------------------------------------------------------------------ joins
+
+// Topic slug -> "lens" (the hiring filter on the home page).
+export const LENS_OF = {
+  ds: "systems",
+  ux: "research",
+  service: "service",
+  dev: "frontend",
+  product: "strategy",
+  process: "strategy",
+  writing: "content",
+  seo: "content",
+};
+
+export const LENSES = {
+  systems: "Design systems",
+  research: "User experience",
+  service: "Service design",
+  frontend: "Front-end",
+  strategy: "Product strategy",
+  content: "Content design",
+};
+
+// Illustration scene per case study (b-roll and inset art on cards/heroes).
+export const SCENE_OF = {
+  "saas-design-system": "cathlab",
+  "daysheet-app": "nightroad",
+  "martial-arts-digital-strategy": "dojang",
+  "ux-wireframe-relaunch": "hospital",
+  "small-biz-site": "cabin",
+  "onboarding-training": "faxdesk",
+};
+
+const COLOR = /^(#[0-9a-f]{3,8}|rgba?\(|hsla?\(|oklch\()/i;
+
+function year(value) {
+  const m = String(value ?? "").match(/\b(19|20)\d{2}\b/);
+  return m ? Number(m[0]) : 0;
+}
+
+export function yearRange(positions) {
+  let start = 0;
+  let end = 0;
+  let open = false;
+  for (const p of positions) {
+    const a = year(p.start);
+    const b = year(p.end);
+    if (a && (!start || a < start)) start = a;
+    if (b && b > end) end = b;
+    if (a && !b) open = true;
+  }
+  if (!start) return "";
+  if (open) return `${start}–present`;
+  return end && end !== start ? `${start}–${end}` : String(start);
+}
+
+/**
+ * A project's `color` ({ hue, accent, accentHi, glow }) -> the accent values
+ * the templates use. A missing swatch falls back to the hue model.
+ */
+export function accentFor(color) {
+  if (!color) return { hue: null, accent: "", accentHi: "", glow: "" };
+  const hue = Number(color.hue);
+  const ok = Number.isFinite(hue);
+  const swatch = (v) => (COLOR.test(v || "") ? v : "");
+  return {
+    hue: ok ? hue : null,
+    accent: swatch(color.accent) || (ok ? `oklch(0.57 0.195 ${hue})` : ""),
+    accentHi: swatch(color.accentHi) || (ok ? `oklch(0.85 0.16 ${hue})` : ""),
+    glow: swatch(color.glow),
+  };
+}
+
+/**
+ * Every position, flattened out of the workplaces that hold them, each with
+ * its workplace's slug, name and location. Position slugs are unique across
+ * workplaces, so a project's `positions: ["mami-design-director"]` finds one.
+ */
+export function allPositions(workplaces = []) {
+  const out = [];
+  const seen = new Set();
+  for (const w of workplaces) {
+    for (const p of w.positions || []) {
+      if (!p.slug) throw new Error(`content/workplaces/${w.slug}: a position has no "slug"`);
+      if (seen.has(p.slug)) throw new Error(`content/workplaces: two positions are named "${p.slug}"`);
+      seen.add(p.slug);
+      out.push({ ...p, workplace: w.slug, workplaceName: w.name || "", location: w.location || "" });
+    }
+  }
+  return out;
+}
+
+/**
+ * Everything a case card or case page needs beyond the project's own
+ * fields. `db` holds the loaded collections: workplaces (with their
+ * positions) and topics.
+ */
+export function caseMeta(project, db) {
+  const positions = pick(allPositions(db.workplaces), project.positions).map((p) => ({ ...p, years: yearRange([p]) }));
+
+  const lenses = [...new Set((project.topics || []).map((s) => LENS_OF[s]).filter(Boolean))];
+
+  return {
+    client: [...new Set(positions.map((p) => p.workplaceName).filter(Boolean))].join(", "),
+    years: yearRange(positions),
+    positions,
+    topics: pick(db.topics, project.topics),
+    lenses,
+    lensTags: lenses.map((key) => ({ key, label: LENSES[key] })),
+    scene: SCENE_OF[project.slug] || "",
+    badge: project.status === "under-construction" ? "Draft" : "",
+    ...accentFor(project.color),
+  };
+}

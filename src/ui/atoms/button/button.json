@@ -1,0 +1,17 @@
+{
+  "level": "atom",
+  "description": "Action button or button-styled link. Variants are classes on .button.",
+  "classes": {
+    "button": "primary (default)",
+    "is-secondary": "outlined",
+    "is-small": "header size",
+    "is-accent": "case study accent (--card-accent)",
+    "is-on-dark": "on dark bands",
+    "is-ghost-dark": "outlined, on dark bands"
+  },
+  "examples": [
+    "<button class=\"button\" type=\"button\">Send message</button>",
+    "<a class=\"button is-secondary\" href=\"#\">LinkedIn</a>"
+  ],
+  "a11y": "Use <button> for actions and <a> for navigation. Focus ring comes from base styles."
+}

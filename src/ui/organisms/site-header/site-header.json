@@ -1,0 +1,9 @@
+{
+  "level": "organism",
+  "tag": true,
+  "description": "The sticky site header (Webflow \"System / Header\"): brand, theme switch and Contact button.",
+  "uses": [
+    "atoms/icon",
+    "molecules/theme-switch"
+  ]
+}
