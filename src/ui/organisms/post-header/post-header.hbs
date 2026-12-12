@@ -1,11 +1,25 @@
-<header class="post-header_component">
-  <div class="padding-global">
-    <div class="container-large post-header_container">
-      <a class="text-link post-header_back" href="/writing/">← All writing</a>
-      {{#if badge}}<span class="badge is-draft">{{ badge }}</span>{{/if}}
-      <h1 class="heading-style-h1 post-header_title">{{ title }}</h1>
-      {{#if summary}}<p class="section_lede post-header_summary">{{ summary }}</p>{{/if}}
-      {{> molecules/post-meta post=post}}
+<header class="post-header_component{{#if image}} has-image{{/if}}">
+  <div class="post-header_band">
+    <div class="aurora is-ruled is-drift" style="--aurora-hue: {{ hue }};" aria-hidden="true"></div>
+    <div class="padding-global">
+      <div class="container-large post-header_container">
+        <a class="post-header_back" href="/writing/"><span aria-hidden="true">←</span> All writing</a>
+        <div class="post-header_kicker">
+          {{#if badge}}<span class="badge is-draft">{{ badge }}</span>{{/if}}
+          {{#if kicker}}<span>{{ kicker }}</span>{{/if}}
+        </div>
+        <h1 class="post-header_title">{{ title }}</h1>
+        {{#if summary}}<p class="post-header_summary">{{ summary }}</p>{{/if}}
+        {{> molecules/post-meta post=post}}
+      </div>
     </div>
   </div>
+  {{#if image}}
+  <div class="padding-global">
+    <figure class="container-large post-header_figure">
+      <img class="post-header_img" src="{{ image.src }}" alt="{{ image.alt }}" width="1536" height="864" fetchpriority="high">
+      {{#if image.credit}}<figcaption class="post-header_credit">{{ image.credit }}</figcaption>{{/if}}
+    </figure>
+  </div>
+  {{/if}}
 </header>

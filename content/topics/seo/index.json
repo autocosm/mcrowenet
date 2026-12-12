@@ -2,6 +2,7 @@
   "name": "SEO",
   "fullName": "Content Optimization",
   "sort": 6,
+  "hue": 125,
   "statement": "Search ranking is user experience measured from the outside",
   "lede": "lede.md",
   "icons": {

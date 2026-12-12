@@ -2,6 +2,7 @@
   "name": "AV",
   "fullName": "Audio+Video",
   "sort": 3,
+  "hue": 340,
   "statement": "Some things should be shown, not told",
   "lede": "lede.md",
   "icons": {

@@ -91,3 +91,27 @@ npm start        # http://localhost:8080/writing/
 
 Not done in the skeleton: RSS, OG images for posts, design-system specimens for
 the new components, layout polish at tablet/phone widths, dark-mode review.
+
+## 7. Visual treatment (round 2)
+
+- **Accent per post:** `topics/<slug>/index.json` now carry an OKLCH `hue`.
+  A post's accent is its own `hue`, else its first topic's (`postHue()` in
+  `src/lib/cms.mjs`). `.post-scope` (organisms/post-card) turns `--post-hue`
+  into `--post-accent`, `-hi`, `-soft` and `-line` for light and dark.
+  Topic tags are tinted with their own topic's hue.
+- **Surface:** writing pages are a light, ruled "notebook" surface with an
+  aurora band (new CSS-only atom `atoms/aurora`: three OKLCH glows from one
+  hue, film grain, optional rules and slow drift that honours reduced
+  motion). Case studies keep their dark art-led hero, so the two read as
+  different kinds of page.
+- **Post page:** aurora hero band, hero image overlapping its edge,
+  "In this post" contents with reading progress (organisms/subnav, built
+  from the body's h2s), 42rem measure, drop cap, accent h2 rules and links,
+  serif pull quotes, an opening blockquote styled as an editor's note, and
+  an author sign-off card.
+- **Index:** two-hue aurora hero, newest post as a wide featured card
+  (`<post-cards feature>`), then the grid.
+- **Images:** placeholders generated in Figma (file "mcrowe.net Writing
+  hero placeholders"). Only 256px previews are in the repo because this
+  environment can't download from figma.com; swap in the full-size exports
+  at `src/assets/img/posts/<slug>/hero.jpg`.

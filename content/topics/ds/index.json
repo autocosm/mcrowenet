@@ -2,6 +2,7 @@
   "name": "Design System",
   "fullName": "Design Systems",
   "sort": 13,
+  "hue": 195,
   "statement": "A design system is a promise the product keeps to itself",
   "lede": "lede.md",
   "icons": {

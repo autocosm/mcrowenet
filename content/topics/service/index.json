@@ -2,6 +2,7 @@
   "name": "Service",
   "fullName": "Service Design & Customer Experience",
   "sort": 14,
+  "hue": 25,
   "statement": "Products fail at the seams, not the screens",
   "lede": "lede.md",
   "icons": {

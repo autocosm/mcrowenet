@@ -146,3 +146,29 @@ export const publishedPosts = (posts = []) =>
 /** "2026-11-20" -> "Nov 20, 2026" (UTC, so the build machine's zone can't shift the day). */
 export const formatDate = (iso) =>
   iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "";
+
+/**
+ * A post's accent hue (OKLCH degrees): its own `hue`, else its first topic's
+ * `hue` (content/topics/<slug>/index.json), else the brand cyan.
+ */
+export function postHue(post, db) {
+  if (Number.isFinite(post.hue)) return post.hue;
+  const first = pick(db.topics, post.topics)[0];
+  return Number.isFinite(first?.hue) ? first.hue : 215;
+}
+
+/** "Showing h2s as a contents list": give each <h2> an id and list them. */
+export function headingsOf(htmlText = "") {
+  const seen = new Map();
+  const items = [];
+  const out = String(htmlText).replace(/<h2>([\s\S]*?)<\/h2>/g, (all, inner) => {
+    const label = inner.replace(/<[^>]+>/g, "").trim();
+    let id = label.toLowerCase().replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
+    const n = seen.get(id) || 0;
+    seen.set(id, n + 1);
+    if (n) id += `-${n + 1}`;
+    items.push({ href: `#${id}`, label });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  return { html: out, items };
+}

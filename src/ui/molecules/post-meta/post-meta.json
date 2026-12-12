@@ -1,7 +1,7 @@
 {
   "level": "molecule",
   "uses": [],
-  "description": "Date, read time and topic tags for a post. Used on post cards and the post header. Tags are atoms/tag (CSS only); data-lens lets the topic filter highlight them.",
+  "description": "Date, read time and topic tags for a post. Used on post cards and the post header. Tags are atoms/tag (CSS only), tinted by each topic's hue; data-lens lets the topic filter highlight them.",
   "props": {
     "post": { "type": "object", "required": true },
     "tags": { "type": "boolean", "default": true }

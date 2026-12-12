@@ -2,6 +2,7 @@
   "name": "Product",
   "fullName": "Product management",
   "sort": 8,
+  "hue": 155,
   "statement": "Design is a business decision made visible",
   "lede": "lede.md",
   "icons": {

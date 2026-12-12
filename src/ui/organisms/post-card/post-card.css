@@ -1,21 +1,63 @@
+/* Accent tokens for anything about one post. Set --post-hue on the element. */
+.post-scope {
+  --post-accent: oklch(0.52 0.15 var(--post-hue, 215));
+  --post-accent-hi: oklch(0.72 0.15 var(--post-hue, 215));
+  --post-accent-soft: oklch(0.96 0.025 var(--post-hue, 215));
+  --post-accent-line: oklch(0.85 0.06 var(--post-hue, 215));
+}
+.u-theme-dark .post-scope {
+  --post-accent: oklch(0.8 0.12 var(--post-hue, 215));
+  --post-accent-hi: oklch(0.7 0.15 var(--post-hue, 215));
+  --post-accent-soft: oklch(0.26 0.04 var(--post-hue, 215));
+  --post-accent-line: oklch(0.4 0.07 var(--post-hue, 215));
+}
+
 .post-card_component {
   position: relative;
   display: grid;
-  align-content: start;
-  gap: var(--space-3);
-  padding: var(--space-5);
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-1);
-  transition: box-shadow var(--dur-fast) var(--ease-out);
+  transition: box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
 }
-.post-card_component:hover { box-shadow: var(--shadow-2); }
-.post-card_component .badge { justify-self: start; }
-.post-card_title { margin: 0; font-size: var(--step-2); line-height: var(--leading-tight); }
+.post-card_component:hover { box-shadow: var(--shadow-3); transform: translateY(-2px); border-color: var(--post-accent-line); }
+@media (prefers-reduced-motion: reduce) { .post-card_component:hover { transform: none; } }
+
+.post-card_art { position: relative; aspect-ratio: 16 / 9; background: var(--post-accent-soft); overflow: hidden; }
+.post-card_img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
+.post-card_component:hover .post-card_img { transform: scale(1.03); }
+/* Accent wash and a hairline in the post's hue where art meets text. */
+.post-card_art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(to top, oklch(0.6 0.15 var(--post-hue) / 0.35), transparent 45%);
+  box-shadow: inset 0 -3px 0 var(--post-accent-hi);
+  mix-blend-mode: multiply;
+}
+.u-theme-dark .post-card_art::after { mix-blend-mode: normal; background: linear-gradient(to top, oklch(0.2 0.05 var(--post-hue) / 0.5), transparent 50%); }
+
+.post-card_body { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-5); }
+.post-card_body .badge { justify-self: start; }
+.post-card_kicker { color: var(--post-accent); font-size: var(--step-tiny); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.post-card_title { margin: 0; font-size: var(--step-2); line-height: var(--leading-tight); text-wrap: balance; }
 .post-card_link { color: inherit; text-decoration: none; }
-/* Whole card is clickable; tags stay above the link layer. */
-.post-card_link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.post-card_link:hover { color: var(--post-accent); }
+/* Whole card is the link target. */
+.post-card_link::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
 .post-card_link:focus-visible { outline: none; }
-.post-card_component:has(.post-card_link:focus-visible) { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.post-card_component:has(.post-card_link:focus-visible) { outline: 2px solid var(--post-accent); outline-offset: 3px; }
 .post-card_summary { margin: 0; color: var(--color-ink-soft); }
+
+.post-card_component.is-compact { grid-template-rows: 1fr; border-left: 3px solid var(--post-accent-hi); }
+
+@media (min-width: 768px) {
+  .post-card_component.is-featured { grid-column: 1 / -1; grid-template-rows: none; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .post-card_component.is-featured .post-card_art { aspect-ratio: auto; min-height: 20rem; }
+  .post-card_component.is-featured .post-card_body { align-content: center; padding: var(--space-7); }
+  .post-card_component.is-featured .post-card_title { font-size: var(--step-3); }
+}

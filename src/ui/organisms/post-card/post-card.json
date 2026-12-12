@@ -1,10 +1,11 @@
 {
   "level": "organism",
   "uses": ["molecules/post-meta"],
-  "description": "Post card: title, summary and post-meta, linking to /writing/<slug>/. A lighter sibling of organisms/case-card (no art, no facts). Carries data-card and data-lenses (topic slugs) so the same filter script works on it.",
+  "description": "Post card: hero image (or aurora alone) tinted by the post's accent hue, title, summary and post-meta, linking to /writing/<slug>/. A lighter sibling of organisms/case-card. Carries data-card and data-lenses (topic slugs) so the hiring-filter script works unchanged. Defines .post-scope, the accent tokens shared by every writing component.",
   "props": {
     "post": { "type": "object", "required": true },
     "kicker": { "type": "string", "note": "line above the title (pager: \"Next post\")" },
-    "compact": { "type": "boolean", "default": false, "note": "drop the summary and tags" }
+    "compact": { "type": "boolean", "default": false, "note": "no art, summary or tags (pager)" },
+    "featured": { "type": "boolean", "default": false, "note": "wide card, image beside the text" }
   }
 }

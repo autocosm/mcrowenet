@@ -7,5 +7,5 @@ export default ({ post: p, tags = true }, { db }) => ({
   updated: p.updated,
   updatedLabel: formatDate(p.updated),
   readTime: p.readTime,
-  tags: tags ? pick(db.topics, p.topics).map((t) => ({ key: t.slug, label: t.fullName || t.name })) : [],
+  tags: tags ? pick(db.topics, p.topics).map((t) => ({ key: t.slug, label: t.fullName || t.name, hue: t.hue ?? 215 })) : [],
 });

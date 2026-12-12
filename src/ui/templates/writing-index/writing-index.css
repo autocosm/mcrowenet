@@ -1,2 +1,13 @@
-.section_writing { padding-block: var(--space-8); }
-.section_writing .lens_component { margin-block: var(--space-5); }
+/* /writing/: an editorial surface, distinct from the case study pages.
+   Ruled aurora hero in two topic hues, then the featured post and the grid. */
+.writing-page { background: var(--color-paper); }
+.writing-hero { position: relative; isolation: isolate; overflow: hidden; padding-block: var(--space-9) var(--space-8); border-bottom: 1px solid var(--color-line); }
+.writing-hero_glow { opacity: 0.55; transform: scaleX(-1); }
+.writing-hero_container { position: relative; z-index: 1; display: grid; gap: var(--space-4); }
+.writing-hero_container > * { max-width: 44rem; margin: 0; }
+.writing-hero_kicker { color: var(--color-brand-ink); font-size: var(--step-tiny); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.writing-hero_title { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+.writing-hero_lede { color: var(--color-ink-soft); font-size: var(--step-1); line-height: var(--leading-lede); }
+
+.section_writing { padding-block: var(--space-7) var(--space-9); }
+.section_writing .lens_component { margin-bottom: var(--space-6); }

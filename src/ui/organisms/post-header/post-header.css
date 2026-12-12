@@ -1,6 +1,23 @@
-.post-header_component { padding-block: var(--space-8) var(--space-6); }
-.post-header_container { display: grid; gap: var(--space-4); }
-.post-header_container > * { max-width: var(--layout-measure); }
-.post-header_container .badge { justify-self: start; }
-.post-header_title { margin: 0; }
-.post-header_summary { margin: 0; }
+.post-header_band { position: relative; isolation: isolate; padding-block: var(--space-8) var(--space-7); border-bottom: 1px solid var(--post-accent-line); background: var(--post-accent-soft); }
+.post-header_component.has-image .post-header_band { padding-bottom: calc(var(--space-9) + var(--space-8)); }
+.post-header_container { position: relative; z-index: 1; display: grid; gap: var(--space-4); }
+.post-header_container > * { max-width: 46rem; }
+.post-header_back { justify-self: start; color: var(--post-accent); font-size: var(--step-small); font-weight: 600; text-decoration: none; }
+.post-header_back:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.post-header_kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); color: var(--post-accent); font-size: var(--step-tiny); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.post-header_title { margin: 0; font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+.post-header_summary { margin: 0; color: var(--color-ink-soft); font-size: var(--step-1); line-height: var(--leading-lede); text-wrap: pretty; }
+
+.post-header_figure { position: relative; z-index: 1; margin-top: calc(-1 * (var(--space-9) + var(--space-6))); margin-bottom: 0; }
+.post-header_img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 34rem;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 80px -30px oklch(0.45 0.15 var(--post-hue) / 0.55), var(--shadow-2);
+  outline: 1px solid oklch(1 0 0 / 0.15);
+  outline-offset: -1px;
+}
+.post-header_credit { margin-top: var(--space-2); color: var(--color-ink-soft); font-size: var(--step-tiny); text-align: right; }
