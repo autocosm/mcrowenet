@@ -9,9 +9,7 @@
     "ds",
     "dev"
   ],
-  "projects": [
-    "saas-design-system"
-  ],
+  "project": "saas-design-system",
   "body": "body.md",
   "image": {
     "src": "/assets/img/posts/sample-tokens-before-components/hero.jpg",

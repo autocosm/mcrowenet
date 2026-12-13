@@ -3,7 +3,7 @@
   "uses": [
     "molecules/post-meta"
   ],
-  "description": "Post card: hero image tinted by the post's accent hue (no art slot when the post has no image: is-text, with an accent top rule), title, summary and post-meta, linking to /writing/<slug>/. A lighter sibling of organisms/case-card. Carries data-card and data-lenses (topic slugs) so the hiring-filter script works unchanged. Defines .post-scope, the accent tokens shared by every writing component.",
+  "description": "Post card: hero image tinted by the post's accent hue (posts with no image show /assets/img/posts/placeholder.png, tinted to the post's hue), title, summary and post-meta, linking to /writing/<slug>/. A lighter sibling of organisms/case-card. Carries data-card and data-lenses (topic slugs) so the hiring-filter script works unchanged. Defines .post-scope, the accent tokens shared by every writing component.",
   "props": {
     "post": {
       "type": "object",

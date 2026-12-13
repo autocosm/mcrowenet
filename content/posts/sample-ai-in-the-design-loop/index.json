@@ -9,9 +9,7 @@
     "ai",
     "process"
   ],
-  "projects": [
-    "daysheet-app"
-  ],
+  "project": "daysheet-app",
   "body": "body.md",
   "image": {
     "src": "/assets/img/posts/sample-ai-in-the-design-loop/hero.jpg",

@@ -1,0 +1,24 @@
+{
+  "level": "organism",
+  "description": "One case study as a full-width row: art on one side, client, years, headline, summary and a link on the other; stacks on phones. Used for a post's related case study (templates/post). Takes the case's accent like organisms/case-card. Usable as a tag with slug=\"<project>\".",
+  "props": {
+    "project": {
+      "type": "object",
+      "note": "the project item (from templates)"
+    },
+    "slug": {
+      "type": "string",
+      "note": "or a project slug (as a tag: <case-row slug=\"\u2026\">)"
+    },
+    "kicker": {
+      "type": "string",
+      "default": "Related case study"
+    },
+    "headingLevel": {
+      "type": "string",
+      "default": "h2",
+      "note": "h2 or h3 for the headline"
+    }
+  },
+  "tag": true
+}
