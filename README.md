@@ -183,7 +183,8 @@ Each post is a folder in `content/posts/`, and the folder name is its URL
 - Each `##` heading in `body.md` becomes a link in the post's "In this
   post" bar. A blockquote at the very top is styled as an editor's note.
 - Hero images go in `src/assets/img/posts/<slug>/` (16:9, about 1600×900).
-  `image` is optional; without it the card and header show the aurora only.
+  `image` is optional; without it the card has no image slot (an accent
+  rule along its top instead) and the post page keeps its aurora header.
 - **Images in the body:** put a Markdown image on its own line, with the
   caption as its title:
   `![Alt text describing the image](/assets/img/posts/<slug>/name.jpg "Caption")`.
