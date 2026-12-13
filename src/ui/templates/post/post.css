@@ -5,7 +5,8 @@
 .post-page .subnav_progress-bar { background: var(--post-accent-hi); }
 
 .post-body_component { padding-block: var(--space-8) var(--space-7); }
-.post-body_main { max-width: 42rem; margin-inline: auto; font-size: var(--step-1); line-height: 1.7; }
+/* Same body size and leading as case study prose (.case-prose in organisms/rich-text). */
+.post-body_main { max-width: 42rem; margin-inline: auto; font-size: var(--step-0); line-height: var(--leading-prose); }
 .post-body_main > p:first-of-type::first-letter {
   float: left;
   margin: 0.08em 0.12em 0 0;
