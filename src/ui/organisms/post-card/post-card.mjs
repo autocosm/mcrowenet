@@ -8,7 +8,8 @@ export default ({ post: p, kicker, compact, featured }, { db }) => ({
   featured,
   hue: postHue(p, db),
   href: postUrl(p.slug),
-  lenses: (p.topics || []).join(" "),
+  // Posts with no topic filter under "Other" (organisms/post-cards).
+  lenses: p.topics?.length ? p.topics.join(" ") : "other",
   title: p.title,
   summary: p.summary,
   image: p.image?.src,

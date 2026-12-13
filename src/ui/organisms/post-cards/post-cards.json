@@ -4,7 +4,7 @@
   "uses": [
     "organisms/post-card"
   ],
-  "description": "List of post cards, newest first, with an optional topic filter built from the topics the posts use. <post-cards limit=\"3\"></post-cards> on the home page; <post-cards filter></post-cards> on /writing/. The filter reuses molecules/hiring-filter (initLens) and atoms/chip. <post-cards filter feature> on /writing/ leads with the newest post as a featured card.",
+  "description": "List of post cards, newest first, with an optional topic filter built from the topics the posts use. <post-cards limit=\"3\"></post-cards> on the home page; <post-cards filter></post-cards> on /writing/. The filter reuses molecules/hiring-filter (initLens) and atoms/chip. <post-cards filter feature> on /writing/ leads with the newest post as a featured card. Posts with no topic get an \"Other\" chip (data-lenses=\"other\").",
   "props": {
     "limit": {
       "type": "number",

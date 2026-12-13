@@ -1,4 +1,4 @@
 {
   "level": "template",
-  "description": "One page per post at /writing/<slug>/ (post.mjs, the collection template). Places the post header, the body as rich text, related case studies and next/previous posts; sets the SEO head (BlogPosting). Sample and draft posts are noindex. Behaviour: post.js."
+  "description": "One page per post at /writing/<slug>/ (post.mjs, the collection template). Places the post header, the body as rich text, related case studies and next/previous posts; sets the SEO head (BlogPosting). Sample and draft posts are noindex. Standalone Markdown images become numbered, captioned figures (figuresOf); no image viewer. Topics and related projects are optional. Behaviour: post.js."
 }

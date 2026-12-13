@@ -72,3 +72,40 @@
 
 .post-related_component, .post-pager_component { padding-block: var(--space-7); border-top: 1px solid var(--color-line); }
 .post-related_list, .post-pager_list { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); margin-top: var(--space-4); }
+
+/* Captioned images (figuresOf in src/lib/cms.mjs). A little wider than the
+   text on desktop, numbered, no zoom. */
+.post-body_main { counter-reset: post-figure; }
+.post-body_main figure.post-figure {
+  counter-increment: post-figure;
+  max-width: none;
+  width: auto;
+  margin: 2.25em 0;
+}
+@media (min-width: 992px) {
+  .post-body_main figure.post-figure { margin-inline: -4rem; }
+}
+.post-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--post-accent-soft);
+  box-shadow: 0 24px 60px -32px oklch(0.45 0.12 var(--post-hue) / 0.5), var(--shadow-1);
+}
+.post-figure figcaption {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  color: var(--color-ink-soft);
+  font-size: var(--step-small);
+  line-height: var(--leading-small);
+}
+.post-figure figcaption::before {
+  content: "Fig. " counter(post-figure);
+  flex: none;
+  color: var(--post-accent);
+  font-weight: 600;
+}

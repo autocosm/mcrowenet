@@ -19,6 +19,8 @@ I open a blank document and answer four questions, quickly and without editing:
 3. What didn't we measure, and why?
 4. If I had the same team and the same deadline again, what would I change first?
 
+![An index card with four short handwritten lines beside a pencil, with a stack of polished pages pushed aside.](/assets/img/posts/sample-writing-the-reflection-first/index-card.jpg "Four questions, half a page, before anything else gets written.")
+
 Those answers usually fit on half a page. Then I write the rest of the case study *toward* them. The problem section sets up the wrong belief. The decision section shows where the uncertainty came from. The impact section is honest about what's missing.
 
 > The reflection isn't a closing paragraph. It's the thesis, and the rest of the case study is the evidence.
@@ -32,6 +34,8 @@ That single sentence reorganized the whole write-up. The problem section stopped
 ## It works on projects too
 
 The same move works before a project ends. Halfway through, I'll write a draft reflection as if we'd already shipped. It's a cheap pre-mortem:
+
+![A person at the midpoint of a flagged timeline looks through binoculars toward the finish.](/assets/img/posts/sample-writing-the-reflection-first/midpoint.jpg "Halfway through, write the reflection as if you had already shipped.")
 
 - If the reflection says "we never tested with real data," that's a task for next week.
 - If it says "the team didn't trust the prototype," that's a conversation to have now.

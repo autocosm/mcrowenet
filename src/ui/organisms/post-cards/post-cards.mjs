@@ -8,9 +8,13 @@ export default ({ limit, filter, feature, label = "Filter by topic" }, { db }) =
   const used = [...new Set(posts.flatMap((p) => p.topics || []))];
   return {
     items: posts.map((post, i) => ({ post, featured: Boolean(feature && i === 0 && posts.length > 2) })),
-    filter: filter && used.length > 1,
+    filter: filter && posts.length > 1,
     label,
-    chips: pick(db.topics, used).map((t) => ({ key: t.slug, label: t.fullName || t.name })),
+    chips: [
+      ...pick(db.topics, used).map((t) => ({ key: t.slug, label: t.fullName || t.name })),
+      // Posts with no topic (personal, not about work) get their own chip.
+      ...(posts.some((p) => !p.topics?.length) ? [{ key: "other", label: "Other" }] : []),
+    ],
     empty: posts.length === 0,
   };
 };
