@@ -61,3 +61,12 @@
   .post-card_component.is-featured .post-card_body { align-content: center; padding: var(--space-7); }
   .post-card_component.is-featured .post-card_title { font-size: var(--step-3); }
 }
+
+/* No hero image: no art slot. The post's accent runs along the top instead,
+   and a featured text card stays one column. */
+.post-card_component.is-text { grid-template-rows: 1fr; border-top: 3px solid var(--post-accent-hi); }
+.post-card_component.is-compact.is-text { border-top-width: 1px; border-top-color: var(--color-line); }
+@media (min-width: 768px) {
+  .post-card_component.is-featured.is-text { grid-template-columns: 1fr; }
+  .post-card_component.is-featured.is-text .post-card_body { max-width: 46rem; }
+}
