@@ -1,11 +1,27 @@
 {
   "level": "organism",
-  "uses": ["molecules/post-meta"],
-  "description": "Post card: hero image (or aurora alone) tinted by the post's accent hue, title, summary and post-meta, linking to /writing/<slug>/. A lighter sibling of organisms/case-card. Carries data-card and data-lenses (topic slugs) so the hiring-filter script works unchanged. Defines .post-scope, the accent tokens shared by every writing component.",
+  "uses": [
+    "molecules/post-meta"
+  ],
+  "description": "Post card: hero image tinted by the post's accent hue (no art slot when the post has no image: is-text, with an accent top rule), title, summary and post-meta, linking to /writing/<slug>/. A lighter sibling of organisms/case-card. Carries data-card and data-lenses (topic slugs) so the hiring-filter script works unchanged. Defines .post-scope, the accent tokens shared by every writing component.",
   "props": {
-    "post": { "type": "object", "required": true },
-    "kicker": { "type": "string", "note": "line above the title (pager: \"Next post\")" },
-    "compact": { "type": "boolean", "default": false, "note": "no art, summary or tags (pager)" },
-    "featured": { "type": "boolean", "default": false, "note": "wide card, image beside the text" }
+    "post": {
+      "type": "object",
+      "required": true
+    },
+    "kicker": {
+      "type": "string",
+      "note": "line above the title (pager: \"Next post\")"
+    },
+    "compact": {
+      "type": "boolean",
+      "default": false,
+      "note": "no art, summary or tags (pager)"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "note": "wide card, image beside the text"
+    }
   }
 }
