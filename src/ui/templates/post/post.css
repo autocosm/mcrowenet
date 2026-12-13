@@ -72,7 +72,7 @@
 .post-signoff_links button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
 
 .post-related_component, .post-pager_component { padding-block: var(--space-7); border-top: 1px solid var(--color-line); }
-.post-related_list, .post-pager_list { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); margin-top: var(--space-4); }
+.post-pager_list { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); margin-top: var(--space-4); }
 
 /* Captioned images (figuresOf in src/lib/cms.mjs). A little wider than the
    text on desktop, numbered, no zoom. */

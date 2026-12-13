@@ -55,18 +55,15 @@
 
 .post-card_component.is-compact { grid-template-rows: 1fr; border-left: 3px solid var(--post-accent-hi); }
 
-@media (min-width: 768px) {
+/* Side by side only where the text column has room; below that a featured
+   card is a full-width stacked card. */
+@media (min-width: 1024px) {
   .post-card_component.is-featured { grid-column: 1 / -1; grid-template-rows: none; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
   .post-card_component.is-featured .post-card_art { aspect-ratio: auto; min-height: 20rem; }
   .post-card_component.is-featured .post-card_body { align-content: center; padding: var(--space-7); }
   .post-card_component.is-featured .post-card_title { font-size: var(--step-3); }
 }
 
-/* No hero image: no art slot. The post's accent runs along the top instead,
-   and a featured text card stays one column. */
-.post-card_component.is-text { grid-template-rows: 1fr; border-top: 3px solid var(--post-accent-hi); }
-.post-card_component.is-compact.is-text { border-top-width: 1px; border-top-color: var(--color-line); }
-@media (min-width: 768px) {
-  .post-card_component.is-featured.is-text { grid-template-columns: 1fr; }
-  .post-card_component.is-featured.is-text .post-card_body { max-width: 46rem; }
-}
+/* Default art for posts with no hero image: the neutral placeholder takes
+   the post's hue from the aurora and the accent wash underneath. */
+.post-card_img.is-placeholder { mix-blend-mode: luminosity; opacity: 0.92; }

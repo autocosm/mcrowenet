@@ -1,11 +1,11 @@
-<article class="post-card_component post-scope{{ compact ? ' is-compact' }}{{ featured ? ' is-featured' }}{{ image ? '' : ' is-text' }}" data-card data-lenses="{{ lenses }}" style="--post-hue: {{ hue }};">
-  {{! Art only when the post has a hero image; text-only cards get an accent top rule instead. }}
-  {{#unless compact}}{{#if image}}
+<article class="post-card_component post-scope{{ compact ? ' is-compact' }}{{ featured ? ' is-featured' }}" data-card data-lenses="{{ lenses }}" style="--post-hue: {{ hue }};">
+  {{! Every card has art: the post's hero image, or the default image tinted with the post's hue. }}
+  {{#unless compact}}
   <div class="post-card_art" aria-hidden="true">
     <div class="aurora is-soft" style="--aurora-hue: {{ hue }};"></div>
-    <img class="post-card_img" src="{{ image }}" alt="" loading="lazy" decoding="async">
+    <img class="post-card_img{{ placeholder ? ' is-placeholder' }}" src="{{ image }}" alt="" loading="lazy" decoding="async">
   </div>
-  {{/if}}{{/unless}}
+  {{/unless}}
   <div class="post-card_body">
     {{#if kicker}}<div class="post-card_kicker">{{ kicker }}</div>{{/if}}
     {{#if badge}}<span class="badge is-draft">{{ badge }}</span>{{/if}}

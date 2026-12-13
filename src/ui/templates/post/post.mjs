@@ -7,12 +7,12 @@
 //   organisms/subnav        "In this post" contents (h2s) with reading progress
 //   organisms/post-header   aurora band, title, summary, post-meta, hero image
 //   organisms/rich-text     the body (styles + behaviour; markup is Markdown)
-//   organisms/case-card     related case studies (compact)
+//   organisms/case-row      the post's related case study, full width
 //   organisms/post-card     next / previous post (compact)
 
 import { html, raw } from "../../../lib/html.mjs";
 import { abs, ids } from "../../../lib/seo.mjs";
-import { figuresOf, headingsOf, pick, postHue, postUrl, publishedPosts } from "../../../lib/cms.mjs";
+import { figuresOf, headingsOf, pick, postProject, postHue, postUrl, publishedPosts } from "../../../lib/cms.mjs";
 
 export const collection = "posts";
 export const include = (p) => p.status !== "hidden";
@@ -21,7 +21,7 @@ export const path = (p) => postUrl(p.slug);
 export default function render(p, { db, site, ui }) {
   const url = abs(site, path(p));
   const tags = pick(db.topics, p.topics).map((t) => t.fullName || t.name).filter(Boolean);
-  const related = pick(db.projects, p.projects).filter((x) => x.status !== "hidden");
+  const related = postProject(p, db);
   const list = publishedPosts(db.posts);
   const i = list.findIndex((x) => x.slug === p.slug);
   const newer = list[i - 1];
@@ -91,11 +91,10 @@ export default function render(p, { db, site, ui }) {
           </div>
         </div>
       </section>
-      ${related.length > 0 && html`
-      <section class="post-related_component" aria-labelledby="related-title">
+      ${related && html`
+      <section class="post-related_component" aria-label="Related case study">
         <div class="padding-global"><div class="container-large">
-          <h2 class="heading-style-h3" id="related-title">Related case studies</h2>
-          <div class="post-related_list">${related.map((x) => ui("organisms/case-card", { project: x, compact: true }))}</div>
+          ${ui("organisms/case-row", { project: related })}
         </div></div>
       </section>`}
       ${(newer || older) && html`

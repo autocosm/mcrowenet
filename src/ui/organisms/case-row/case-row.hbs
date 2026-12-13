@@ -1,0 +1,19 @@
+<article class="case-row_component" style="{{ style }}">
+  <a class="case-row_art" href="{{ href }}" tabindex="-1" aria-hidden="true">
+    {{#if thumbnail}}<img class="case-row_img" src="{{ thumbnail }}" alt="" loading="lazy" decoding="async">{{/if}}
+  </a>
+  <div class="case-row_body">
+    <p class="case-row_kicker">{{ kicker }}</p>
+    <div class="case-row_meta">
+      <span class="case-row_marker" aria-hidden="true"></span><span>{{ client }}</span>
+      {{#if years}}<span aria-hidden="true">/</span><span>{{ years }}</span>{{/if}}
+    </div>
+    {{#if h2}}<h2 class="case-row_title"><a class="case-row_link" href="{{ href }}">{{ headline }}</a></h2>{{/if}}
+    {{#unless h2}}<h3 class="case-row_title"><a class="case-row_link" href="{{ href }}">{{ headline }}</a></h3>{{/unless}}
+    {{#if tldr}}<p class="case-row_summary">{{ tldr }}</p>{{/if}}
+    <div class="case-row_links">
+      <a class="button is-accent" href="{{ href }}">{{ cta }}</a>
+      {{#if readTime}}<span class="case-row_read-time">{{ readTime }}</span>{{/if}}
+    </div>
+  </div>
+</article>

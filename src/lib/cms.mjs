@@ -184,3 +184,15 @@ export const figuresOf = (htmlText = "") =>
     (all, src, alt, caption) =>
       `<figure class="post-figure"><img src="${src}" alt="${alt}" loading="lazy" decoding="async">${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`,
   );
+
+/** Card art for posts with no hero image (tinted per post in post-card.css). */
+export const POST_PLACEHOLDER = "/assets/img/posts/placeholder.png";
+
+/** A post's one related case study (`project`, a slug), or null. */
+export function postProject(post, db) {
+  if (Array.isArray(post.projects)) throw new Error(`content/posts/${post.slug}: "projects" is now "project", one slug`);
+  if (!post.project) return null;
+  const p = bySlug(db.projects).get(post.project);
+  if (!p) throw new Error(`content/posts/${post.slug}: no project "${post.project}"`);
+  return p.status === "hidden" ? null : p;
+}

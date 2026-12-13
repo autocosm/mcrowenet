@@ -1,5 +1,5 @@
 // View model for organisms/post-card.
-import { postHue, postUrl } from "../../../lib/cms.mjs";
+import { POST_PLACEHOLDER, postHue, postUrl } from "../../../lib/cms.mjs";
 
 export default ({ post: p, kicker, compact, featured }, { db }) => ({
   post: p,
@@ -12,6 +12,7 @@ export default ({ post: p, kicker, compact, featured }, { db }) => ({
   lenses: p.topics?.length ? p.topics.join(" ") : "other",
   title: p.title,
   summary: p.summary,
-  image: p.image?.src,
+  image: p.image?.src || POST_PLACEHOLDER,
+  placeholder: !p.image?.src,
   badge: p.sample ? "Sample" : p.status === "draft" ? "Draft" : null,
 });

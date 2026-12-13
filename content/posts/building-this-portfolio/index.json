@@ -4,8 +4,13 @@
   "date": "2026-12-12",
   "readTime": "10 min read",
   "status": "draft",
-  "topics": ["ds", "dev", "ai", "process"],
-  "projects": ["saas-design-system"],
+  "topics": [
+    "ds",
+    "dev",
+    "ai",
+    "process"
+  ],
+  "project": "saas-design-system",
   "image": {
     "src": "/assets/img/posts/building-this-portfolio/hero.png",
     "alt": "A website assembled from floating blocks, half interface and half code structure, with a key passing from an ornate building to a small house.",
