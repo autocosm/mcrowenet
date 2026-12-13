@@ -110,15 +110,15 @@ placeholders). Rendered by `src/ui/templates/post/post.mjs`; listed on
 | `readTime` | "5 min read" |
 | `status` | `published`, `draft` (page, noindex), `hidden` (no page) |
 | `sample` | placeholder post: Sample badge, noindex, out of the sitemap |
-| `topics[]` | topic slugs: tags, the /writing/ filter and the accent hue |
-| `projects[]` | project slugs: Related case studies |
+| `topics[]` | topic slugs: tags, the /writing/ filter and the accent hue. May be empty for personal posts (filtered under "Other") |
+| `projects[]` | project slugs: Related case studies (optional) |
 | `hue` | optional accent override (OKLCH degrees) |
 | `image{src, alt, credit}` | hero and card image, og:image |
 | `seo{title, description}` | optional overrides |
-| `body [body.md]` | the post; `##` headings become the contents bar |
+| `body [body.md]` | the post; `##` headings become the contents bar; a standalone `![alt](src "Caption")` becomes a captioned figure |
 
 Helpers in `src/lib/cms.mjs`: `postUrl`, `publishedPosts`, `postHue`,
-`headingsOf`, `formatDate`.
+`headingsOf`, `figuresOf`, `formatDate`.
 
 ## Derived at build time (`caseMeta()` in `src/lib/cms.mjs`)
 

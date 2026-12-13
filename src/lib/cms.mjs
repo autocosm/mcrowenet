@@ -172,3 +172,15 @@ export function headingsOf(htmlText = "") {
   });
   return { html: out, items };
 }
+
+/**
+ * Captioned images in post bodies. A Markdown image alone in its paragraph,
+ * ![alt](src "Caption"), becomes <figure class="post-figure"> with the title
+ * as its <figcaption>. Inline images and HTML figures are left alone.
+ */
+export const figuresOf = (htmlText = "") =>
+  String(htmlText).replace(
+    /<p>\s*<img src="([^"]*)" alt="([^"]*)"(?: title="([^"]*)")?>\s*<\/p>/g,
+    (all, src, alt, caption) =>
+      `<figure class="post-figure"><img src="${src}" alt="${alt}" loading="lazy" decoding="async">${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`,
+  );

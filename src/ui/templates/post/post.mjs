@@ -12,7 +12,7 @@
 
 import { html, raw } from "../../../lib/html.mjs";
 import { abs, ids } from "../../../lib/seo.mjs";
-import { headingsOf, pick, postHue, postUrl, publishedPosts } from "../../../lib/cms.mjs";
+import { figuresOf, headingsOf, pick, postHue, postUrl, publishedPosts } from "../../../lib/cms.mjs";
 
 export const collection = "posts";
 export const include = (p) => p.status !== "hidden";
@@ -28,7 +28,7 @@ export default function render(p, { db, site, ui }) {
   const older = list[i + 1];
   const description = p.seo?.description || p.summary;
   const hue = postHue(p, db);
-  const body = headingsOf(p.body);
+  const body = headingsOf(figuresOf(p.body));
 
   return {
     title: p.seo?.title || `${p.title} | ${site.title}`,

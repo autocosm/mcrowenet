@@ -15,9 +15,13 @@ Every design project I work on cycles through the same four moves:
 
 The middle two are where taste and judgment live. The outer two are where a lot of the hours go, and where most of those hours are reading, sorting and summarizing.
 
+![A four-part loop where the top and bottom segments glow and the side segments are drawn as calm outlines.](/assets/img/posts/sample-ai-in-the-design-loop/loop-edges.jpg "The loop, with the stages where a model helps most lit up.")
+
 ## Where it helps
 
 **Synthesis at the start.** Give a model forty support tickets and ask it to cluster them, and you'll get a decent first pass in seconds. It won't be right, but correcting a draft is faster than starting from a blank wall of sticky notes. The key is treating the output as a hypothesis, then checking three or four clusters against the raw tickets yourself.
+
+![A pile of notes sorted by a small glowing assistant into four colored groups, with a hand picking one group to check.](/assets/img/posts/sample-ai-in-the-design-loop/synthesis.jpg "A first-pass clustering is a hypothesis. Pick a cluster and check it against the raw notes.")
 
 **Variations in the middle.** Once I've made a decision, generating ten versions of an empty state, an error message or a table header is a good use of a model. I still choose, and I usually rewrite, but the breadth helps me see options I'd have skipped.
 
