@@ -1,0 +1,15 @@
+{
+  "title": "How I rebuilt my portfolio: off Webflow, onto a system I own",
+  "summary": "Why I moved my portfolio off Webflow, how the build works with no dependencies, why my CSS is components and tokens instead of Tailwind, and how I directed an AI to write most of the code.",
+  "date": "2026-12-12",
+  "readTime": "10 min read",
+  "status": "draft",
+  "topics": ["ds", "dev", "ai", "process"],
+  "projects": ["saas-design-system"],
+  "image": {
+    "src": "/assets/img/posts/building-this-portfolio/hero.png",
+    "alt": "A website assembled from floating blocks, half interface and half code structure, with a key passing from an ornate building to a small house.",
+    "credit": "Illustration generated with Figma AI"
+  },
+  "body": "body.md"
+}
