@@ -11,7 +11,7 @@
 {{#if empty}}<p class="post-cards_empty">No posts yet.</p>{{/if}}
 <div class="post-cards_list">
   {{#each items}}
-    <div class="post-cards_item{{#if featured}} is-featured{{/if}}" data-filter-item>
+    <div class="post-cards_item{{ featured ? ' is-featured' }}" data-filter-item>
       {{> organisms/post-card post=post featured=featured}}
     </div>
   {{/each}}

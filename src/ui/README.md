@@ -67,6 +67,8 @@ HTML with holes, in a small handlebars-style syntax
 {{ title }}                        a value, escaped; dot paths work: {{ site.linkedin }}
 {{{ body }}}                       trusted HTML, not escaped (see below)
 {{#if badge}}…{{else}}…{{/if}}     {{#unless compact}}…{{/unless}}
+{{ wide ? ' is-wide' }}            a ternary: no else prints nothing
+<{{ ordered ? "ol" : "ul" }}>      either branch: 'text', "text" or a name
 {{#each topics}}{{ name }}{{/each}}     inside: this, @index, @first, @last
 {{> atoms/icon name="sun"}}        include a component: key="text" key=path key=3 key=true
 {{#> molecules/case-switch id="menu" where="hero"}}
@@ -83,6 +85,16 @@ That's the whole language. There are no helpers, expressions or parent paths
 - `{{{ }}}` only prints trusted HTML: a prop typed `"html"`, or a value the
   view model wrapped with `raw()`. Anything else stops the build, so a plain
   string can never reach the page unescaped.
+- A ternary is for a word or an attribute inside a line:
+  `class="card{{ wide ? ' is-wide' }}"`. The test is one name, truthy the same
+  way `{{#if}}` is. Each branch is a quoted string or a name. Quoted text
+  prints as written, because it's part of the template, so
+  `{{ current ? ' aria-current="page"' }}` works. A name is escaped like any
+  `{{ value }}`, and in `{{{ }}}` it must be trusted HTML. There is no nesting,
+  no operators and no `!` (`{{!` starts a comment), and a string can't contain
+  `}}`. Use single quotes inside a double-quoted attribute, so editors still
+  highlight it. Text that mixes in a value (` is-{{ variant }}`), and whole
+  elements, stay as `{{#if}}` blocks.
 - An included component sees its own props, `site`, and `@children`, never
   the caller's variables.
 

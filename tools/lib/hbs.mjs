@@ -12,6 +12,11 @@
 //   {{#> molecules/case-switch id="menu"}}…{{/molecules/case-switch}}
 //                                    the same, passing a block that the component
 //                                    prints with {{{ @children }}}
+//   {{ wide ? " is-wide" }}         a ternary: "text" or 'text' or a name, picked by
+//   {{ ordered ? "ol" : "ul" }}     the test (truthy the way {{#if}} is); a missing
+//                                    else prints nothing. Quoted text prints as
+//                                    written (it's template source); a name is
+//                                    escaped as usual. One level, no operators.
 //   {{! a comment }}
 //
 // Logic-less on purpose: no helpers, no expressions, no parent paths (../).
@@ -89,6 +94,8 @@ export function parse(src, file) {
     } else if (sigil === ">") {
       const [name, ...rest] = body.split(/\s+/);
       top.kids.push({ type: "partial", name, args: rest.join(" "), kids: [] });
+    } else if (/[?:]/.test(body.replace(QUOTED, ""))) {
+      top.kids.push({ type: "pick", raw: !!triple, ...ternary(body, file) });
     } else {
       top.kids.push({ type: triple ? "raw" : "var", path: body });
     }
@@ -97,6 +104,29 @@ export function parse(src, file) {
   root.kids.push(src.slice(last));
   standalone(root.kids, true);
   return root.kids;
+}
+
+// ---------------------------------------------------------------- ternary values
+
+const QUOTED = /"[^"]*"|'[^']*'/g;
+const OPERAND = String.raw`"[^"]*"|'[^']*'|[\w@.-]+`;
+const TERNARY = new RegExp(String.raw`^([\w@.-]+)\s*\?\s*(${OPERAND})(?:\s*:\s*(${OPERAND}))?$`);
+
+/**
+ * {{ test ? yes : no }} and {{ test ? yes }}. The test is a name (truthy the
+ * way {{#if}} is); each branch is a "string", a 'string' or a name. One level
+ * only: no nesting, no operators.
+ */
+function ternary(body, file) {
+  const m = body.match(TERNARY);
+  if (!m) {
+    throw new Error(
+      `${file}: {{ ${body} }} isn't a ternary this engine reads. Write {{ name ? "a" : "b" }} or {{ name ? "a" }}: ` +
+        `the test is one name, each branch a quoted string or a name, with no nesting. For more, shape the value in the view model.`
+    );
+  }
+  const operand = (o) => (o == null ? null : /^["']/.test(o) ? { text: o.slice(1, -1) } : { path: o });
+  return { test: m[1], yes: operand(m[2]), no: operand(m[3]) };
 }
 
 // ---------------------------------------------------------------- standalone lines
@@ -235,6 +265,15 @@ export function createEngine({ call }) {
       if (v == null || v === false) return "";
       if (!(v instanceof Markup)) throw new Error(`${file}: {{{ ${n.path} }}} isn't trusted HTML. Wrap it with raw() in the view model, or type the prop "html" in the contract.`);
       return v.value;
+    }
+    if (n.type === "pick") {
+      const pick = truthy(lookup(n.test, scopes, file, false)) ? n.yes : n.no;
+      if (!pick) return "";
+      // A quoted string is part of the template's source, like the markup
+      // around it, so it prints as written. A name follows the usual rules:
+      // escaped in {{ }}, Markup only in {{{ }}}.
+      if ("text" in pick) return pick.text;
+      return node({ type: n.raw ? "raw" : "var", path: pick.path }, scopes, file);
     }
     if (n.type === "if" || n.type === "unless") {
       const ok = truthy(lookup(n.arg, scopes, file, false)) === (n.type === "if");

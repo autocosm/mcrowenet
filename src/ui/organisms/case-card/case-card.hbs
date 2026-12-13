@@ -1,4 +1,4 @@
-<article class="case-card_component{{#if wide}} is-wide{{/if}}" data-card data-lenses="{{ lenses }}"{{#if scene}} data-scene="{{ scene }}"{{/if}} style="{{ style }}">
+<article class="case-card_component{{ wide ? ' is-wide' }}" data-card data-lenses="{{ lenses }}"{{#if scene}} data-scene="{{ scene }}"{{/if}} style="{{ style }}">
   <div class="case-card_art" aria-hidden="true">
     {{#if thumbnail}}<img class="case-card_broll" src="{{ thumbnail }}" alt="" loading="lazy" decoding="async">{{/if}}
     <div class="case-card_tone"></div>
