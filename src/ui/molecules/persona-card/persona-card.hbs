@@ -1,4 +1,4 @@
-<div class="persona_card{{#if outcome}} is-outcome{{/if}}">
+<div class="persona_card{{ outcome ? ' is-outcome' }}">
   <div class="persona_header">
     <div class="persona_portrait">
       {{#if avatar}}<img class="persona_avatar" src="{{ avatar }}" alt="" loading="lazy" decoding="async">{{/if}}

@@ -1,4 +1,4 @@
-<article class="post-card_component post-scope{{#if compact}} is-compact{{/if}}{{#if featured}} is-featured{{/if}}" data-card data-lenses="{{ lenses }}" style="--post-hue: {{ hue }};">
+<article class="post-card_component post-scope{{ compact ? ' is-compact' }}{{ featured ? ' is-featured' }}" data-card data-lenses="{{ lenses }}" style="--post-hue: {{ hue }};">
   {{#unless compact}}
   <div class="post-card_art" aria-hidden="true">
     <div class="aurora is-soft" style="--aurora-hue: {{ hue }};"></div>
