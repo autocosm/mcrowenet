@@ -173,7 +173,9 @@ Each post is a folder in `content/posts/`, and the folder name is its URL
 - Posts are listed newest first by `date`; `updated` adds an Updated date.
 - `topics` reuse `content/topics/`. The first topic's `hue` colors the post
   (links, rules, tags, aurora, progress bar); set `"hue"` on the post to
-  override it.
+  override it. Topics are optional: a personal post can use `"topics": []`
+  and `"projects": []`. It then takes the brand hue (or its own `"hue"`),
+  shows no tags, and is listed under the "Other" chip on `/writing/`.
 - `projects` adds Related case studies at the end of the post.
 - `"status": "draft"` builds the page with a Draft badge, noindex and out
   of the sitemap; `"hidden"` builds nothing. `"sample": true` marks
@@ -181,6 +183,13 @@ Each post is a folder in `content/posts/`, and the folder name is its URL
 - Each `##` heading in `body.md` becomes a link in the post's "In this
   post" bar. A blockquote at the very top is styled as an editor's note.
 - Hero images go in `src/assets/img/posts/<slug>/` (16:9, about 1600×900).
+  `image` is optional; without it the card and header show the aurora only.
+- **Images in the body:** put a Markdown image on its own line, with the
+  caption as its title:
+  `![Alt text describing the image](/assets/img/posts/<slug>/name.jpg "Caption")`.
+  It renders as a numbered, captioned figure (Fig. 1, Fig. 2…), a little
+  wider than the text on desktop. Post images don't open in the image
+  viewer; case study images still do. Use 3:2 images, about 1500×1000.
 
 The three `sample-*` posts are placeholders: delete them before launch.
 

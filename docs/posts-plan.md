@@ -111,3 +111,13 @@ Not done yet: RSS, OG images for posts, full-size hero images.
   hero placeholders"). Only 256px previews are in the repo because this
   environment can't download from figma.com; swap in the full-size exports
   at `src/assets/img/posts/<slug>/hero.jpg`.
+
+## 8. Images in posts and personal posts (round 3)
+
+- Standalone Markdown images in a post body become numbered, captioned
+  `post-figure`s (`figuresOf()`), without the case study image viewer.
+- Posts may have no topics and no related projects; they use the brand hue
+  (or their own `hue`) and filter under "Other". Sample:
+  `sample-a-winter-morning-hike` (also shows the no-hero-image layout).
+- Body images are Figma AI placeholders at preview size (256px), for the
+  same network reason as the heroes.
