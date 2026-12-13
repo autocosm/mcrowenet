@@ -1,6 +1,6 @@
 {
-  "title": "How I rebuilt my portfolio: off Webflow, onto a system I own",
-  "summary": "Why I moved my portfolio off Webflow, how the build works with no dependencies, why my CSS is components and tokens instead of Tailwind, and how I directed an AI to write most of the code.",
+  "title": "Goodbye, Webflow. And thanks for teaching me how to leave.",
+  "summary": "How a technical writer learned to build websites, became a product designer, and eventually vibe-coded his way out of a subscription.",
   "date": "2026-12-12",
   "readTime": "10 min read",
   "status": "draft",
