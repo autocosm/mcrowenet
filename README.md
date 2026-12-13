@@ -164,7 +164,7 @@ Each post is a folder in `content/posts/`, and the folder name is its URL
   "readTime": "5 min read",
   "status": "published",
   "topics": ["ds", "dev"],
-  "projects": ["saas-design-system"],
+  "project": "saas-design-system",
   "image": { "src": "/assets/img/posts/tokens-first/hero.jpg", "alt": "…" },
   "body": "body.md"
 }
@@ -174,17 +174,20 @@ Each post is a folder in `content/posts/`, and the folder name is its URL
 - `topics` reuse `content/topics/`. The first topic's `hue` colors the post
   (links, rules, tags, aurora, progress bar); set `"hue"` on the post to
   override it. Topics are optional: a personal post can use `"topics": []`
-  and `"projects": []`. It then takes the brand hue (or its own `"hue"`),
+  and leave out `project`. It then takes the brand hue (or its own `"hue"`),
   shows no tags, and is listed under the "Other" chip on `/writing/`.
-- `projects` adds Related case studies at the end of the post.
+- `project` (optional, one slug) adds that case study as a full-width
+  Related case study row at the end of the post. The old `projects` list
+  fails the build with a message to use `project`.
 - `"status": "draft"` builds the page with a Draft badge, noindex and out
   of the sitemap; `"hidden"` builds nothing. `"sample": true` marks
   placeholder posts the same way, with a Sample badge.
 - Each `##` heading in `body.md` becomes a link in the post's "In this
   post" bar. A blockquote at the very top is styled as an editor's note.
 - Hero images go in `src/assets/img/posts/<slug>/` (16:9, about 1600×900).
-  `image` is optional; without it the card has no image slot (an accent
-  rule along its top instead) and the post page keeps its aurora header.
+  `image` is optional; without it the card shows the default image
+  (`src/assets/img/posts/placeholder.png`), tinted to the post's hue, and
+  the post page keeps its aurora header with no hero figure.
 - **Images in the body:** put a Markdown image on its own line, with the
   caption as its title:
   `![Alt text describing the image](/assets/img/posts/<slug>/name.jpg "Caption")`.
@@ -192,7 +195,7 @@ Each post is a folder in `content/posts/`, and the folder name is its URL
   wider than the text on desktop. Post images don't open in the image
   viewer; case study images still do. Use 3:2 images, about 1500×1000.
 
-The three `sample-*` posts are placeholders: delete them before launch.
+The `sample-*` posts are placeholders: delete them before launch.
 
 ### Writing Markdown
 
