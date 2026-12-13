@@ -269,7 +269,7 @@ src/ui/molecules/persona-card/
 ```
 
 Markup uses a small handlebars-style syntax (`{{ value }}`, `{{#if}}`,
-`{{#each}}`, `{{> atoms/icon name="sun"}}` to include another component). It
+`{{ wide ? ' is-wide' }}`, `{{#each}}`, `{{> atoms/icon name="sun"}}` to include another component). It
 has no logic on purpose: anything that computes, joins or formats goes in the
 view model. Glue that decides what goes on a page (the `<head>`, which
 chapters a case study has) is JavaScript with `html` tagged template literals,
