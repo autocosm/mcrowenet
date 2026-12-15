@@ -1,0 +1,48 @@
+{
+  "name": "Nuesoft Technologies",
+  "location": "Marietta, GA",
+  "description": "Practice management, scheduling, billing, and EMR SaaS for private medical practices",
+  "startYear": 2008,
+  "positions": [
+    {
+      "slug": "nuemd-technical-writing-manager",
+      "name": "NueMD-Technical Writing Manager",
+      "jobTitle": "Technical Writing Manager",
+      "dek": "I led a team of instructional writers and video producers overseeing the training curriculum for a medical SaaS product.",
+      "type": "employer",
+      "current": false,
+      "start": "2012-03-01T00:00:00.000Z",
+      "end": "2014-03-01T00:00:00.000Z",
+      "withinOneYear": false,
+      "hideWorkLinks": false,
+      "highlights": [
+        "Led and edited 4-6 writers and video producers of instructional, reference, and support content.",
+        "Managed design systems for document stylesheets, content strategy, publications, and video standards.",
+        "Adapted a 300-page text-based client training course to 6 LMS-ready videos.",
+        "Architected a cross-department process that reduced client onboarding by 2 weeks or 50%.",
+        "Published 10 user guides and 8 release notes for company’s medical B2B SaaS product."
+      ],
+      "webflowId": "60585169590b8cfcf689a38b"
+    },
+    {
+      "slug": "nuemd-product-manager",
+      "name": "NueMD-Product Manager",
+      "jobTitle": "Product Manager / UX Designer",
+      "dek": "I designed UX/UI, oversaw release timelines, and wrote feature specs to support our medical SaaS product.",
+      "type": "employer",
+      "current": false,
+      "start": "2010-03-01T00:00:00.000Z",
+      "end": "2012-03-01T00:00:00.000Z",
+      "withinOneYear": false,
+      "hideWorkLinks": false,
+      "highlights": [
+        "Groomed backlog, supervised assignments to 6-8 UI designers, prioritized features, and planned releases.",
+        "Wrote 20+ software requirement specifications (SRS) for feature enhancements.",
+        "Conducted interviews with internal and external clients to test and validate user experience (UX) designs.",
+        "Shipped 4 releases of internally-developed customer relationship management (CRM) tool."
+      ],
+      "webflowId": "60585169590b8cae5f89a38d"
+    }
+  ],
+  "webflowId": "60585169590b8c5ead89a350"
+}

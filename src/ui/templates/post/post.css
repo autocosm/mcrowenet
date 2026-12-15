@@ -2,7 +2,6 @@
    with the post's accent (--post-hue, from its first topic) on links,
    headings, quotes and the reading progress bar. */
 .post-page { background: var(--color-paper); }
-.post-page .subnav_progress-bar { background: var(--post-accent-hi); }
 
 .post-body_component { padding-block: var(--space-8) var(--space-7); }
 /* Same body size and leading as case study prose (.case-prose in organisms/rich-text). */
@@ -15,13 +14,16 @@
   font-weight: 700;
   line-height: 0.85;
 }
-.post-body_main h2 { position: relative; margin-top: 2.4em; scroll-margin-top: 7rem; }
+.post-body_main h2 { position: relative; margin: 2.4em 0 0.75em; scroll-margin-top: 7rem; }
+/* Sub-headings get the same air below them, scaled to their size. */
+.post-body_main h3 { margin: 2em 0 0.7em; scroll-margin-top: 7rem; }
+.post-body_main h4 { margin: 1.8em 0 0.6em; scroll-margin-top: 7rem; }
 .post-body_main h2::before {
   content: "";
   display: block;
   width: 2.5rem;
   height: 3px;
-  margin-bottom: 0.6em;
+  margin-bottom: 0.85em;
   border-radius: 3px;
   background: linear-gradient(90deg, var(--post-accent-hi), oklch(0.75 0.15 calc(var(--post-hue) + 45)));
 }
@@ -38,7 +40,7 @@
   font-style: italic;
 }
 .post-body_main blockquote p:last-child { margin-bottom: 0; }
-.post-body_main h2 + * { margin-top: 0.6em; }
+.post-body_main :is(h2, h3, h4) + * { margin-top: 0; }
 /* A blockquote that opens the post is an editor's note, not a pull quote. */
 .post-body_main > blockquote:first-child {
   margin-top: 0;

@@ -12,22 +12,38 @@ renamed to describe what they show. Content and pages reference them as
 | `brand/` | Logo mark variants and favicon (not wired up yet) |
 | `about/` | Extra portraits and the career timeline (not wired up yet) |
 | `icons/` | Loose icons from the export (not wired up yet) |
+| `og/` | Link-preview images (1200×630 JPEG), made by `npm run og` |
+| `variants/` | Full-size WebP copies (lossless for PNG), made by `npm run images`; listed in `images.json`. Don't edit by hand |
 
 Some files in `brand/`, `about/`, `icons/` and the case study folders were in
 the export but aren't referenced anywhere yet; they're here so nothing has to
 be pulled from Webflow later.
+
+## Responsive variants
+
+`npm run images` (tools/images.mjs) makes the WebP files in `variants/`
+with an encoder installed on your computer (ImageMagick, cwebp or FFmpeg)
+and writes `images.json`. Each copy has the original's pixel size (zoom
+needs full resolution), and the build points the `<img>` at it with
+`srcset`; the original stays the `src`. Resized copies are opt-in
+(`--widths`) and only used where a tag sets `sizes`. After adding or replacing an
+image, run it again and commit `variants/` and `images.json`. Skipped:
+`og/`, `brand/`, `icons/`, files that are already WebP and files under 40 KB.
 
 ## Still on Webflow's CDN
 
 These references had no matching file in the export, so they still load from
 `cdn.prod.website-files.com` / `uploads-ssl.webflow.com`:
 
-- Topic icons in `content/topics/` (`icon_*`, `huge_*`) and the icons and
-  color GIF on the design system page
-- `huge_dev.svg` / `huge_seo.svg` in `content/positions/atrcabins-web-designer/in-depth.md`
+- Topic icons in `content/topics/*.json` (`icon_*`) and the icons and color
+  GIF on the design system page
+- Reference photos in `content/references/*.json`
 - Case card splash and screens images (`cs_*--00_splash.png`, `*_screens.png`,
   `daysheet-hero__TEMP.png`) in each `content/projects/*/index.json`
-- `ogImage` (`og-mcrowe.png`) in `content/site.json`
 - About 20 gallery images in the `saas-design-system` case study
 
-Find them with `grep -rn "website-files.com\|webflow.com" content src`.
+`npm run fetch:webflow` downloads all of them (66 at last count) into this
+folder and rewrites the references; then run `npm run images`. Cloud sessions
+can only run it once `cdn.prod.website-files.com` and
+`uploads-ssl.webflow.com` are allowed in their network settings.
+Find what's left with `grep -rn "website-files.com\|webflow.com" content src`.

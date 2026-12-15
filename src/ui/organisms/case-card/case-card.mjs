@@ -11,7 +11,6 @@ export default ({ project: p, kicker, wide, compact }, { db }) => {
     compact,
     href: projectUrl(p.slug),
     lenses: m.lenses.join(" "),
-    scene: m.scene,
     style: [m.accent && `--card-accent: ${m.accent};`, m.accentHi && `--card-accent-hi: ${m.accentHi};`].filter(Boolean).join(" "),
     thumbnail: p.images?.thumbnail?.src,
     badge: m.badge,

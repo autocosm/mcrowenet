@@ -19,7 +19,7 @@
 
 import fs from "node:fs";
 import { html } from "../../../lib/html.mjs";
-import { abs, ids } from "../../../lib/seo.mjs";
+import { abs, ids, live } from "../../../lib/seo.mjs";
 import { caseMeta, caseStudies, projectUrl } from "../../../lib/cms.mjs";
 
 /** Which collection in content/ this template renders, and which items get a page. */
@@ -90,7 +90,7 @@ export default function render(p, { db, site, ui }) {
         description,
         url,
         mainEntityOfPage: { "@id": `${url}#webpage` },
-        image: abs(site, ogImage || site.ogImage),
+        image: live(site, ogImage || site.ogImage),
         author: { "@id": ids(site).person },
         publisher: { "@id": ids(site).person },
         about: [m.client, ...tags].filter(Boolean),

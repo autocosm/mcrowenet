@@ -43,16 +43,6 @@ export const LENSES = {
   content: "Content design",
 };
 
-// Illustration scene per case study (b-roll and inset art on cards/heroes).
-export const SCENE_OF = {
-  "saas-design-system": "cathlab",
-  "daysheet-app": "nightroad",
-  "martial-arts-digital-strategy": "dojang",
-  "ux-wireframe-relaunch": "hospital",
-  "small-biz-site": "cabin",
-  "onboarding-training": "faxdesk",
-};
-
 const COLOR = /^(#[0-9a-f]{3,8}|rgba?\(|hsla?\(|oklch\()/i;
 
 function year(value) {
@@ -129,7 +119,6 @@ export function caseMeta(project, db) {
     topics: pick(db.topics, project.topics),
     lenses,
     lensTags: lenses.map((key) => ({ key, label: LENSES[key] })),
-    scene: SCENE_OF[project.slug] || "",
     badge: project.status === "under-construction" ? "Draft" : "",
     ...accentFor(project.color),
   };

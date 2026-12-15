@@ -45,6 +45,13 @@
   --color-brand-ink: var(--blue-70);
   --color-inverse-link: var(--blue-20); /* links and focus on dark chrome (footer, contact panel) */
 
+  /* Code in rich text (organisms/rich-text). Mixed from the theme's own
+   * neutrals, so dark mode needs no second set: on <html> these resolve
+   * against whichever --color-* the theme class sets. */
+  --color-code-bg: color-mix(in oklab, var(--color-well) 72%, var(--color-surface));
+  --color-code-ink: color-mix(in oklab, var(--color-ink) 78%, var(--color-brand-ink));
+  --color-code-line: color-mix(in oklab, var(--color-ink) 12%, transparent);
+
   --shadow-soft: rgba(21, 35, 50, 0.08);
   --shadow-deep: rgba(21, 35, 50, 0.22);
   --shadow-highlight: rgba(255, 255, 255, 0.85);

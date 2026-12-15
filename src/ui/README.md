@@ -10,7 +10,7 @@ levels.
 | `tokens/` | Named decisions: color ramps and semantic colors, type, space, radius | `tokens.css` |
 | `base/` | Reset, element defaults, layout utilities (in file-name order) | `0-reset.css`, `1-base.css`, `2-layout.css` |
 | `atoms/` | One element | button, badge, chip, tag, text-link, status-pill, icon, resume-link, aurora |
-| `molecules/` | A few atoms doing one job | theme-switch, fact-list, metric-card, persona-card, artifact, artifact-index, case-switch, case-inset, color-ramp, hiring-filter, post-meta, toast |
+| `molecules/` | A few atoms doing one job | theme-switch, fact-list, metric-card, persona-card, artifact, artifact-index, case-switch, color-ramp, hiring-filter, post-meta, toast |
 | `organisms/` | A section of a page | site-header, subnav, site-contact-cta, site-footer, contact-dialog, case-card, case-cards, case-hero, case-summary, case-chapter, case-pager, case-row, post-card, post-cards, post-header, rich-text, image-viewer |
 | `templates/` | Page skeletons and their glue | layout, case-study, post, home, writing-index, design-system |
 
@@ -56,7 +56,7 @@ stylesheet, `molecules/color-ramp` a contract and a script.
 | `uses` | Every component its `.hbs` includes. The build checks the list both ways |
 | `tag` | `true` makes it a tag pages, templates and Markdown can use: `<case-cards></case-cards>` |
 | `props` | Each prop's `type` (`string`, `number`, `boolean`, `html`, `object`, `array`, `any`), `required`, `default`, `enum`, `note` |
-| `classes`, `examples`, `a11y` | Documentation: variant classes, sample props or markup, accessibility notes |
+| `classes`, `examples`, `a11y` | Documentation: variant classes, sample props or markup, accessibility notes. The design system page's Component contracts section (`<ui-specimens>`, tools/lib/specimens.mjs) renders them at build time, so a props example that breaks the contract fails the build |
 
 ### Markup (`<name>.hbs`)
 

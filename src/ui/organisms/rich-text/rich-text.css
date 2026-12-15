@@ -709,6 +709,44 @@ figure.ba-compare_zoom, .ba-compare_zoom-end {
   font-weight: 700;
 }
 
+/* Code. Monospace faces run large and wide next to the sans, so inline code
+ * is set at 0.85em (optically about the body's x-height) on a soft chip.
+ * line-height: 1 keeps its box inside the line, so a line with code is as
+ * tall as one without; the padding is horizontal plus a hair, and
+ * box-decoration-break repeats the chip on both halves of a wrapped run.
+ * Colors are tokens (--color-code-*), mixed from the theme neutrals. */
+.w-richtext code, .case-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-variant-ligatures: none;
+}
+.w-richtext :not(pre) > code, .case-prose :not(pre) > code {
+  padding: 0.12em 0.36em;
+  border-radius: 0.32em;
+  background: var(--color-code-bg);
+  box-shadow: inset 0 0 0 1px var(--color-code-line);
+  color: var(--color-code-ink);
+  line-height: 1;
+  overflow-wrap: break-word;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Links keep their own color; the chip still marks the code. */
+.w-richtext a > code, .case-prose a > code { color: inherit; }
+.w-richtext pre, .case-prose pre {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-code-bg);
+  box-shadow: inset 0 0 0 1px var(--color-code-line);
+  color: var(--color-code-ink);
+  font-size: var(--step-small);
+  line-height: 1.55;
+  tab-size: 2;
+}
+.w-richtext pre code, .case-prose pre code { font-size: inherit; }
+
 .case-prose strong {
   font-weight: 650;
 }
