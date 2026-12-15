@@ -92,6 +92,7 @@
   --step-tiny: clamp(0.875rem, 0.8036rem + 0.1488vw, 0.9375rem);
   /* Every caption under media (image, video, table, slider, slide, viewer). */
   --caption-weight: 600;
+  --caption-strong-weight: 800; /* **bold** inside a caption */
 
   --leading-body: 1.5;
   --leading-prose: 1.62;

@@ -1063,3 +1063,9 @@ html .case-page .case-prose blockquote strong, html .case-page .case-prose block
 .case-page .case-prose figcaption, .case-page .case-figure figcaption {
   line-height:var(--leading-small);
 }
+
+/* Bold inside any media caption stays a step above --caption-weight. */
+:is(figcaption, caption, .rt-table_caption, .ba-compare_caption, .case-slide_caption, .rte-image-viewer__caption) :is(strong, b),
+.case-page .case-prose figure.w-richtext-figure-type-video+p :is(strong, b) {
+  font-weight: var(--caption-strong-weight, 800);
+}
