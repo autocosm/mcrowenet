@@ -90,6 +90,8 @@
   --step-0: clamp(1.125rem, 0.9107rem + 0.4464vw, 1.3125rem);
   --step-small: clamp(0.95rem, 0.8214rem + 0.2679vw, 1.0625rem);
   --step-tiny: clamp(0.875rem, 0.8036rem + 0.1488vw, 0.9375rem);
+  /* Every caption under media (image, video, table, slider, slide, viewer). */
+  --caption-weight: 600;
 
   --leading-body: 1.5;
   --leading-prose: 1.62;

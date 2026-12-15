@@ -446,7 +446,7 @@
   color: rgba(255, 255, 255, 0.86);
   font-family: inherit;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: var(--caption-weight);
   line-height: 1.5;
   text-align: center;
 }
