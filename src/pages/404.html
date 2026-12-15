@@ -1,7 +1,8 @@
 ---
 # Served by the host for any path with no page (GitHub Pages serves 404.html).
 # Its treatment is self-contained: the <style> and <script> below are inline,
-# and the art is drawn in a <canvas> at load, so it needs no image files.
+# the art is a <canvas> drawn at load plus an inline SVG skyline of Atlanta
+# (the 404 area code), so it needs no image files.
 title: Page not found | Michael Crowe
 description: This page isn't here any more. Head home, browse the case studies or read the writing.
 noindex: true
@@ -14,6 +15,39 @@ noindex: true
     <section class="lost" aria-labelledby="lost-title">
       <!-- A field of points that gathers into "404", drifts like dust in light
            and parts around the pointer. Decorative: hidden from assistive tech. -->
+      <!-- Atlanta, home of the 404 area code: a line-drawn skyline (left to
+           right, loosely: Westin Peachtree Plaza, Truist Plaza, 191 Peachtree,
+           Georgia-Pacific, Bank of America Plaza, One Atlantic Center). Inline
+           SVG in theme colors; decorative. -->
+      <svg class="lost_skyline" viewBox="0 0 1440 360" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+        <g class="lost_skyline-far">
+          <path d="M0 360V316h40v-18h46v30h30v-40h52v72zM300 360v-50h44v-24h36v30h52v-44h48v88zM560 360v-80h40v-26h50v50h34v-36h46v92zM1390 360v-110h50v110z"/>
+        </g>
+        <g class="lost_skyline-near" transform="translate(560 0)">
+          <!-- Westin Peachtree Plaza: a glass cylinder with a crown ring -->
+          <rect x="150" y="118" width="58" height="242" rx="8"/>
+          <rect x="156" y="98" width="46" height="24" rx="5"/>
+          <rect x="171" y="80" width="16" height="20" rx="2"/>
+          <!-- Truist Plaza: stepped crown -->
+          <path d="M240 360V126h12v-14h12v-14h12v-14h24v14h12v14h12v14h12v234z"/>
+          <!-- 191 Peachtree: two temple crowns -->
+          <path d="M352 360V112h92v248z"/>
+          <path d="M356 112V86l16-14 16 14v26zM408 112V86l16-14 16 14v26z"/>
+          <!-- Georgia-Pacific: stepped profile -->
+          <path d="M474 360V150h20v-18h20v-18h20v-18h24v264z"/>
+          <!-- Bank of America Plaza: pyramid crown and spire -->
+          <path d="M590 360V112l34-34 34 34v248z"/>
+          <path d="M600 112l24-24 24 24z" class="lost_skyline-lit"/>
+          <rect x="621" y="16" width="6" height="64"/>
+          <!-- One Atlantic Center: Gothic gable roof and pinnacles -->
+          <path d="M700 360V120l36-44 36 44v240z"/>
+          <path d="M696 124h6v-20h-6zM770 124h6v-20h-6zM733 78h6V54h-6z"/>
+          <!-- Lower blocks between and after -->
+          <path d="M208 360V232h32v128zM318 360V214h34v146zM444 360V196h30v164zM558 360V178h32v182zM658 360V200h42v160zM772 360V220h56v-30h34v170z"/>
+        </g>
+        <!-- Ground line -->
+        <rect class="lost_skyline-lit" x="0" y="358" width="1440" height="2"/>
+      </svg>
       <canvas class="lost_field" aria-hidden="true"></canvas>
       <div class="lost_veil" aria-hidden="true"></div>
 
@@ -66,6 +100,18 @@ noindex: true
   /* The canvas fills the band; the field sits to the right on wide screens
      and behind the copy (faded by the veil) on narrow ones. */
   .lost_field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; touch-action: pan-y; }
+  /* The skyline sits under the dots and the veil: present, never loud. */
+  .lost_skyline {
+    position: absolute; right: 0; bottom: 0; z-index: -3;
+    width: 100%; height: auto; max-height: 60%;
+    pointer-events: none;
+  }
+  .lost_skyline-far { fill: color-mix(in oklab, var(--color-ink) 4%, transparent); }
+  .lost_skyline-near { fill: color-mix(in oklab, var(--color-ink) 7%, transparent); }
+  .lost_skyline-lit { fill: color-mix(in oklab, var(--color-brand) 30%, transparent); }
+  /* Narrow screens: twice as wide, anchored right so the towers stay legible,
+     and raised to stand behind the "404" (the bottom of the band is veiled). */
+  @media (max-width: 767px) { .lost_skyline { width: 200%; max-height: none; top: calc(18rem - 50vw); bottom: auto; } }
   .lost_veil {
     position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(90deg, var(--color-paper) 0%, color-mix(in oklab, var(--color-paper) 80%, transparent) 38%, transparent 62%);
