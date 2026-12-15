@@ -5,7 +5,7 @@
 //   initVideoRatios   rich text video figures              Projects Template embed 3
 //   initEmbedResize   drag-to-resize iframe embeds         Projects Template embed 3
 //
-// Originals: reference/webflow/system-script.js and case-template-e3.js.
+// Originals: refs/webflow/system-script.js and case-template-e3.js.
 // Styles: css/components/rich-text.css and css/pages/case-study.css.
 // Run initRichText(root) after the prose is rendered, before the image
 // viewer, because the before/after slider adds figures the viewer groups.

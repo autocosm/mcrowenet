@@ -1,5 +1,5 @@
 /* Writing surface: a lighter, warmer reading page than the case studies,
-   with the post's accent (--post-hue, from its first topic) on links,
+   with the post's accent (--post-hue, from its own `hue`) on links,
    headings, quotes and the reading progress bar. */
 .post-page { background: var(--color-paper); }
 
@@ -108,6 +108,7 @@
   margin-top: var(--space-3);
   color: var(--color-ink-soft);
   font-size: var(--step-small);
+  font-weight: var(--caption-weight);
   line-height: var(--leading-small);
 }
 .post-figure figcaption::before {

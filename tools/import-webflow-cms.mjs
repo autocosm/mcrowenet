@@ -242,10 +242,10 @@ for (const it of raw.topics) {
     fullName: f["full-name"],
     sort: f["sort-order"],
     statement: f["lede-2"],
-    icons: {
-      default: img(f.icon),
-      faded: img(f["icon-black-50"]),
-    },
+    // One canonical SVG per topic; fade it with CSS (.tag_icon.is-faded).
+    // The importer keeps Webflow's URL; store the file in
+    // src/assets/img/icons/topics/<slug>.svg and point `icon` there.
+    icon: f.icon?.url,
   });
 }
 

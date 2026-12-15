@@ -137,13 +137,48 @@ export const formatDate = (iso) =>
   iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "";
 
 /**
- * A post's accent hue (OKLCH degrees): its own `hue`, else its first topic's
- * `hue` (content/topics/<slug>/index.json), else the brand cyan.
+ * Post hues (OKLCH degrees). Every post stores its own `hue` in index.json.
+ * The default for a new post is the previous post's hue plus the golden
+ * angle (137.5°), so neighbours in the Writing list never share a colour and
+ * the sequence never repeats. `npm run new:post` writes that default (or
+ * `--hue`); POST_HUE_START seeds the very first post.
  */
+export const GOLDEN_ANGLE = 137.5;
+export const POST_HUE_START = 300;
+export const nextHue = (prev) => (Number.isFinite(prev) ? Math.round((prev + GOLDEN_ANGLE) % 360) : POST_HUE_START);
+
+/**
+ * slug -> hue for every post, oldest first. A post without a `hue` gets the
+ * sequence default (and a build warning), so a hand-made post still renders.
+ */
+export function postHues(posts = []) {
+  const hues = new Map();
+  let prev;
+  const sorted = [...posts].sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.slug).localeCompare(String(b.slug)));
+  for (const post of sorted) {
+    let hue = Number(post.hue);
+    if (post.hue === undefined || post.hue === "" || !Number.isFinite(hue)) {
+      hue = nextHue(prev);
+      warnOnce(`content/posts/${post.filedAs ? `${post.filedAs}_` : ""}${post.slug}: no "hue", using ${hue} (previous + ${GOLDEN_ANGLE}°)`);
+    }
+    hues.set(post.slug, ((hue % 360) + 360) % 360);
+    prev = hue;
+  }
+  return hues;
+}
+
+const warned = new Set();
+function warnOnce(message) {
+  if (warned.has(message)) return;
+  warned.add(message);
+  console.warn(`warn: ${message}`);
+}
+
+const hueCache = new WeakMap();
+/** A post's accent hue: its own `hue`, or the sequence default (postHues). */
 export function postHue(post, db) {
-  if (Number.isFinite(post.hue)) return post.hue;
-  const first = pick(db.topics, post.topics)[0];
-  return Number.isFinite(first?.hue) ? first.hue : 215;
+  if (!hueCache.has(db.posts)) hueCache.set(db.posts, postHues(db.posts));
+  return hueCache.get(db.posts).get(post.slug) ?? POST_HUE_START;
 }
 
 /** "Showing h2s as a contents list": give each <h2> an id and list them. */
@@ -184,4 +219,18 @@ export function postProject(post, db) {
   const p = bySlug(db.projects).get(post.project);
   if (!p) throw new Error(`content/posts/${post.slug}: no project "${post.project}"`);
   return p.status === "hidden" ? null : p;
+}
+
+/**
+ * A project's `references: [{ name, relationship }]` -> the matching
+ * content/references items, each with the project's `relationship`.
+ * Joined by name; an unknown name fails the build.
+ */
+export function referencesFor(project, db) {
+  const byName = new Map((db.references || []).map((r) => [r.name.trim(), r]));
+  return (project.references || []).map(({ name, relationship }) => {
+    const ref = byName.get(String(name).trim());
+    if (!ref) throw new Error(`${project.slug}: reference "${name}" is not in content/references/`);
+    return { ...ref, relationship: relationship || "" };
+  });
 }

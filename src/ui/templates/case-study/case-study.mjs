@@ -8,7 +8,8 @@
 //
 //   organisms/subnav        chapter links and reading progress
 //   organisms/case-hero     switcher, headline, art, carousel, summary
-//   organisms/case-chapter  one per chapter, with its personas
+//   organisms/case-chapter  one per chapter, with its personas (and the
+//                           references at the end of Validation)
 //   organisms/case-pager    next and previous case studies
 //
 // Empty chapters are skipped and the rest renumbered, the same way the
@@ -20,7 +21,7 @@
 import fs from "node:fs";
 import { html } from "../../../lib/html.mjs";
 import { abs, ids, live } from "../../../lib/seo.mjs";
-import { caseMeta, caseStudies, projectUrl } from "../../../lib/cms.mjs";
+import { caseMeta, caseStudies, projectUrl, referencesFor } from "../../../lib/cms.mjs";
 
 /** Which collection in content/ this template renders, and which items get a page. */
 export const collection = "projects";
@@ -59,6 +60,7 @@ export default function render(p, { db, site, ui }) {
   const cases = caseStudies(db.projects);
   const chapters = chaptersOf(p);
   const personas = p.personas || [];
+  const references = referencesFor(p, db);
 
   // The case hue and glow colors, set on <html> as the Webflow page did.
   const vars = [m.hue !== null && `--hue: ${m.hue};`];
@@ -131,7 +133,7 @@ export default function render(p, { db, site, ui }) {
           <div class="container-large">
             <article class="case-body_main" data-read-target>
               ${ui("organisms/case-chapter", { chapter: { id: "overview", label: "Overview", html: p.sections?.overview } })}
-              ${chapters.map((c) => ui("organisms/case-chapter", { chapter: c, personas }))}
+              ${chapters.map((c) => ui("organisms/case-chapter", { chapter: c, personas, references }))}
             </article>
           </div>
         </div>

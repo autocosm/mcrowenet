@@ -91,8 +91,9 @@ Not done yet: RSS, OG images for posts, full-size hero images.
 ## 7. Visual treatment (round 2)
 
 - **Accent per post:** `topics/<slug>/index.json` now carry an OKLCH `hue`.
-  A post's accent is its own `hue`, else its first topic's (`postHue()` in
-  `src/lib/cms.mjs`). `.post-scope` (organisms/post-card) turns `--post-hue`
+  A post's accent is its own `hue` (`postHue()` in `src/lib/cms.mjs`).
+  Round 4: every post stores one; the default is the previous post's hue +
+  137.5° (golden angle), written by `npm run new:post` (`--hue` overrides). `.post-scope` (organisms/post-card) turns `--post-hue`
   into `--post-accent`, `-hi`, `-soft` and `-line` for light and dark.
   Topic tags are tinted with their own topic's hue.
 - **Surface:** writing pages are a light, ruled "notebook" surface with an

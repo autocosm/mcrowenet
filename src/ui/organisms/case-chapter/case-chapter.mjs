@@ -1,10 +1,11 @@
 // View model for organisms/case-chapter. Personas show after Insight (their
-// problem) and after Impact (what changed for them).
+// problem) and after Impact (what changed for them). References (testimonials)
+// close the Validation chapter; they are not a chapter, so not in the subnav.
 import { raw } from "../../../lib/html.mjs";
 
 const PERSONAS_AFTER = { insight: false, impact: true };
 
-export default ({ chapter: c, personas }) => {
+export default ({ chapter: c, personas, references }) => {
   const outcome = PERSONAS_AFTER[c.id];
   const show = outcome !== undefined && personas.length > 0;
   return {
@@ -17,5 +18,6 @@ export default ({ chapter: c, personas }) => {
     personas: show ? personas.map((persona) => ({ persona, outcome })) : [],
     personaKind: outcome ? "outcome" : "problem",
     personaHeading: outcome ? "What changed for them" : "Who I designed for",
+    references: c.id === "validation" ? references.map((reference) => ({ reference })) : [],
   };
 };

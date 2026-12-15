@@ -1,7 +1,7 @@
 // Case study hero carousel: the three Projects carousel images, each in a
 // phone or browser frame, with a segmented progress pager, count,
 // pause/play and previous/next. Ported from the Webflow Projects template
-// embed (reference/webflow/case-template-e7.js); styles are in
+// embed (refs/webflow/case-template-e7.js); styles are in
 // css/pages/case-hero.css.
 //
 // - Slide 1 is the mobile image, slide 2 the desktop image, slide 3 either,

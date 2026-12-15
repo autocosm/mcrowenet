@@ -69,7 +69,7 @@
  * Everything is scoped under .ds-page, since main.css loads page styles on
  * every page. Case-template rules repeated here render specimens outside a
  * .case-page. Unused rules (the prototype's own top bar, chips, toast) are
- * left out; the raw embeds are in reference/webflow/.
+ * left out; the raw embeds are in refs/webflow/.
  * ========================================================================== */
 
 /* ---- Page embed 1: layout, specimens, docs-only state classes ---- */

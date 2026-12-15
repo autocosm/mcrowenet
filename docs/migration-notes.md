@@ -68,8 +68,8 @@ page) on 2026-12-11. Only two places had any:
 | Where | What | Here |
 | --- | --- | --- |
 | Site settings, head | A 99-color legacy palette (`--gray-10` … `--magenta-90`) | End of `src/ui/tokens/tokens.css`. Unused by the current design. |
-| Projects Template, head | Image viewer CSS, plus CSS for a chapter dot rail | `src/ui/organisms/image-viewer/image-viewer.css`. Original: `reference/webflow/case-template-page-head.css` |
-| Projects Template, footer | Image viewer script, plus a chapter dot rail script | `src/ui/organisms/image-viewer/image-viewer.js`. Original: `reference/webflow/case-template-page-footer.js` |
+| Projects Template, head | Image viewer CSS, plus CSS for a chapter dot rail | `src/ui/organisms/image-viewer/image-viewer.css`. Original: `refs/webflow/case-template-page-head.css` |
+| Projects Template, footer | Image viewer script, plus a chapter dot rail script | `src/ui/organisms/image-viewer/image-viewer.js`. Original: `refs/webflow/case-template-page-footer.js` |
 
 Home, Work Samples, 404, password, search and the draft Template page have
 no custom code. No registered (hosted or inline)
@@ -130,8 +130,8 @@ component classes.
 | Webflow | Here |
 | --- | --- |
 | Page structure (`ds-shell`, `ds-nav`, sections) and section embeds | `src/pages/design-system/index.html` |
-| Style embeds 1–3 and the closing embed's CSS | `src/ui/templates/design-system/design-system.css`, scoped under `.ds-page`. Originals: `reference/webflow/design-system-*.css` |
-| Closing embed script (copy chips, scrollspy, stacked tables, demos, hue demo) | `src/ui/templates/design-system/design-system.js`. Original: `reference/webflow/design-system-footer.js` |
+| Style embeds 1–3 and the closing embed's CSS | `src/ui/templates/design-system/design-system.css`, scoped under `.ds-page`. Originals: `refs/webflow/design-system-*.css` |
+| Closing embed script (copy chips, scrollspy, stacked tables, demos, hue demo) | `src/ui/templates/design-system/design-system.js`. Original: `refs/webflow/design-system-footer.js` |
 | Short token names the embeds use (`--ink`, `--small`, `--dur-fast`…) | Aliases in `src/ui/tokens/tokens.css` |
 
 Components the page documents that weren't in the repo yet, now added:

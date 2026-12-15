@@ -2,9 +2,9 @@
 //
 // Ported from two pieces of Webflow custom code that worked together:
 //   - Projects Template > page settings > Custom Code > footer: the viewer
-//     (reference/webflow/case-template-page-footer.js, second half)
+//     (refs/webflow/case-template-page-footer.js, second half)
 //   - Projects Template embed 3: image groups, i.e. Previous/Next, dots and
-//     swipe between consecutive images (reference/webflow/case-template-e3.js)
+//     swipe between consecutive images (refs/webflow/case-template-e3.js)
 //
 // Every image in rich text (.w-richtext img) that isn't inside a link
 // becomes a button: click, Enter or Space opens it full screen. In the viewer:

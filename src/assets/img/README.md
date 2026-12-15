@@ -11,7 +11,9 @@ renamed to describe what they show. Content and pages reference them as
 | `personas/` | Persona portraits, named after the persona |
 | `brand/` | Logo mark variants and favicon (not wired up yet) |
 | `about/` | Extra portraits and the career timeline (not wired up yet) |
-| `icons/` | Loose icons from the export (not wired up yet) |
+| `icons/topics/` | One SVG per topic, `<topic slug>.svg` (the topic's `icon`). The faded look is CSS (`.tag_icon.is-faded`), not a second file |
+| `icons/` | Other loose icons from the export (not wired up yet) |
+| `references/` | Reference portraits, `<reference slug>.jpg` |
 | `og/` | Link-preview images (1200×630 JPEG), made by `npm run og` |
 | `variants/` | Full-size WebP copies (lossless for PNG), made by `npm run images`; listed in `images.json`. Don't edit by hand |
 
@@ -25,7 +27,7 @@ be pulled from Webflow later.
 with an encoder installed on your computer (ImageMagick, cwebp or FFmpeg)
 and writes `images.json`. Each copy has the original's pixel size (zoom
 needs full resolution), and the build points the `<img>` at it with
-`srcset`; the original stays the `src`. Resized copies are opt-in
+`srcset`; the original stays the `src`. A lazy `<img>` without `width`/`height` also gets its pixel size from `images.json`, so it holds its space before it loads (subnav jumps land on the right chapter). Resized copies are opt-in
 (`--widths`) and only used where a tag sets `sizes`. After adding or replacing an
 image, run it again and commit `variants/` and `images.json`. Skipped:
 `og/`, `brand/`, `icons/`, files that are already WebP and files under 40 KB.
@@ -35,9 +37,7 @@ image, run it again and commit `variants/` and `images.json`. Skipped:
 These references had no matching file in the export, so they still load from
 `cdn.prod.website-files.com` / `uploads-ssl.webflow.com`:
 
-- Topic icons in `content/topics/*.json` (`icon_*`) and the icons and color
-  GIF on the design system page
-- Reference photos in `content/references/*.json`
+- The color GIF (`animcolor.gif`) on the design system page
 - Case card splash and screens images (`cs_*--00_splash.png`, `*_screens.png`,
   `daysheet-hero__TEMP.png`) in each `content/projects/*/index.json`
 - About 20 gallery images in the `saas-design-system` case study

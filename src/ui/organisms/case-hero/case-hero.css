@@ -457,6 +457,7 @@
   margin:0;
   text-align:center;
   font-size:var(--step-tiny,.9rem);
+  font-weight:var(--caption-weight);
   line-height:1.35;
   color:var(--color-ink-soft);
   text-wrap:balance;

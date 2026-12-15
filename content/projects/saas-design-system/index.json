@@ -105,6 +105,16 @@
       "outcomeShort": "Delegating front-end code ownership and reusing components from a single source of truth eliminated redundant effort."
     }
   ],
+  "references": [
+    {
+      "name": "Belinda Stanley-Majors",
+      "relationship": "Principal, Chief of Product"
+    },
+    {
+      "name": "David Lewis",
+      "relationship": "Technical Product Director"
+    }
+  ],
   "sections": {
     "overview": "0-overview.md",
     "problem": "1-problem.md",

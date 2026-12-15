@@ -173,6 +173,7 @@
 .rt-table figcaption {
   margin-top:var(--asset-caption-gap);
   font-size:var(--step-small,1rem);
+  font-weight:var(--caption-weight,600);
   line-height:var(--leading-caption,1.3);
   color:var(--color-ink-soft,#4c5969);
 }
@@ -337,7 +338,7 @@
   padding:0;
   text-align:left;
   font-size:var(--step-small,1rem);
-  font-weight:400;
+  font-weight:var(--caption-weight,600);
   line-height:var(--leading-small,1.42);
   color:var(--color-ink-soft,#4c5969);
 }
@@ -621,7 +622,7 @@
   padding:0 0 0 1.5em;
   text-align:left;
   font-size:var(--step-small,1rem);
-  font-weight:400;
+  font-weight:var(--caption-weight,600);
   line-height:var(--leading-caption,1.3);
   color:var(--color-ink-soft,#4c5969);
 }
@@ -865,6 +866,7 @@ figure.ba-compare_zoom, .ba-compare_zoom-end {
   padding:0 0 0 1.5em;
   text-align:left;
   font-size:var(--step-small);
+  font-weight:var(--caption-weight);
   line-height:var(--leading-caption);
   color:var(--color-ink-soft);
 }
@@ -1060,4 +1062,10 @@ html .case-page .case-prose blockquote strong, html .case-page .case-prose block
 
 .case-page .case-prose figcaption, .case-page .case-figure figcaption {
   line-height:var(--leading-small);
+}
+
+/* Bold inside any media caption stays a step above --caption-weight. */
+:is(figcaption, caption, .rt-table_caption, .ba-compare_caption, .case-slide_caption, .rte-image-viewer__caption) :is(strong, b),
+.case-page .case-prose figure.w-richtext-figure-type-video+p :is(strong, b) {
+  font-weight: var(--caption-strong-weight, 800);
 }

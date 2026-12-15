@@ -106,6 +106,16 @@
       "outcomeShort": "Consolidated intake and clearer fax-back requirements reduced duplicate requests and unnecessary pages. More complete submissions moved through the organization with less manual follow-up."
     }
   ],
+  "references": [
+    {
+      "name": "Steve Wooten",
+      "relationship": "Director of Training & Operations"
+    },
+    {
+      "name": "David Lewis",
+      "relationship": "Senior Instructional Designer"
+    }
+  ],
   "sections": {
     "overview": "0-overview.md",
     "problem": "1-problem.md",

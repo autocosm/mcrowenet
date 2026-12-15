@@ -108,6 +108,12 @@
       "outcomeShort": "Can see which information a show still requires instead of relying on experience they do not yet have."
     }
   ],
+  "references": [
+    {
+      "name": "Patrick Bennett",
+      "relationship": "Quality Assurance"
+    }
+  ],
   "sections": {
     "overview": "0-overview.md",
     "problem": "1-problem.md",

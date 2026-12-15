@@ -2,9 +2,10 @@
   "level": "organism",
   "uses": [
     "molecules/artifact",
-    "molecules/persona-card"
+    "molecules/persona-card",
+    "molecules/reference-card"
   ],
-  "description": "One case study chapter: number, label, rich text (or the Build chapter's gallery items), and the personas after Insight and Impact.",
+  "description": "One case study chapter: number, label, rich text (or the Build chapter's gallery items), the personas after Insight and Impact, and the project's references at the end of Validation.",
   "props": {
     "chapter": {
       "type": "object",
@@ -14,6 +15,11 @@
     "personas": {
       "type": "array",
       "default": []
+    },
+    "references": {
+      "type": "array",
+      "default": [],
+      "note": "referencesFor(project, db); shown only in the validation chapter, never in the subnav"
     }
   }
 }
