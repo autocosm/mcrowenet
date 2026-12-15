@@ -6,7 +6,7 @@ I left before sunrise, mostly because the parking lot fills by nine and partly b
 
 The lower trail runs along a creek that was still loud, even with ice at its edges. Every leaf on the ground had a white rim of frost, and the light came in sideways through bare trees, so the whole forest floor looked outlined.
 
-![A frosty forest trail at sunrise with a wooden trail marker in the foreground.](/assets/img/posts/sample-a-winter-morning-hike/trail.jpg "Frost on the lower trail, just after sunrise.")
+![A frosty forest trail at sunrise with a wooden trail marker in the foreground.](/assets/img/posts/sample-a-winter-morning-hike/trail.png "Frost on the lower trail, just after sunrise.")
 
 I don't bring headphones on these walks. The point is to have nothing to process for a couple of hours, which turns out to be the fastest way to process everything else.
 
@@ -24,7 +24,7 @@ A few things I've learned to pack for cold mornings:
 
 At the top, the ridges stack up toward the horizon, each one a little paler than the last, with fog still sitting in the valleys between them.
 
-![A steaming cup on a flat rock at an overlook, with layered blue ridges and valley fog below.](/assets/img/posts/sample-a-winter-morning-hike/overlook.jpg "Coffee at the overlook while the valley fog burned off.")
+![A steaming cup on a flat rock at an overlook, with layered blue ridges and valley fog below.](/assets/img/posts/sample-a-winter-morning-hike/overlook.png "Coffee at the overlook while the valley fog burned off.")
 
 I stayed about twenty minutes, long enough for the coffee to go from too hot to drink to too cold to enjoy. Then I headed down, passing the first of the nine o'clock crowd on the way.
 

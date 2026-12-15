@@ -18,7 +18,7 @@ There are three layers I keep separate:
 
 Components only ever read the second and third layers. Primitives are there so the semantic layer has something principled to point at.
 
-![Three stacked layers: raw color swatches at the bottom, a few named colors in the middle with arrows up, and interface components on top.](/assets/img/posts/sample-tokens-before-components/token-layers.jpg "Primitives at the bottom, semantic tokens in the middle, components on top. Components only reach down one layer.")
+![Three stacked layers: raw color swatches at the bottom, a few named colors in the middle with arrows up, and interface components on top.](/assets/img/posts/sample-tokens-before-components/token-layers.png "Primitives at the bottom, semantic tokens in the middle, components on top. Components only reach down one layer.")
 
 ## The order I build in
 
@@ -41,7 +41,7 @@ The risk with token-first work is that it disappears. Nobody outside the design 
 
 That page becomes the thing people link to in pull requests. It also becomes the test: if a token change makes a contrast score drop below 4.5:1, the specimen shows it in red before anyone ships it.
 
-![A laptop on a desk showing a grid of color swatches, most checked and one flagged in red.](/assets/img/posts/sample-tokens-before-components/specimen-audit.jpg "A specimen page doubles as a test: one swatch fails contrast and is flagged before it ships.")
+![A laptop on a desk showing a grid of color swatches, most checked and one flagged in red.](/assets/img/posts/sample-tokens-before-components/specimen-audit.png "A specimen page doubles as a test: one swatch fails contrast and is flagged before it ships.")
 
 ## Where this goes wrong
 

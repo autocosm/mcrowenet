@@ -108,9 +108,9 @@ Not done yet: RSS, OG images for posts, full-size hero images.
 - **Index:** two-hue aurora hero, newest post as a wide featured card
   (`<post-cards feature>`), then the grid.
 - **Images:** placeholders generated in Figma (file "mcrowe.net Writing
-  hero placeholders"). Only 256px previews are in the repo because this
-  environment can't download from figma.com; swap in the full-size exports
-  at `src/assets/img/posts/<slug>/hero.jpg`.
+  hero placeholders"). Full-size exports (1536px PNG) replaced the 256px
+  previews in December 2026, as `src/assets/img/posts/<slug>/*.png`, with
+  WebP variants from `npm run images`.
 
 ## 8. Images in posts and personal posts (round 3)
 
@@ -119,5 +119,4 @@ Not done yet: RSS, OG images for posts, full-size hero images.
 - Posts may have no topics and no related projects; they use the brand hue
   (or their own `hue`) and filter under "Other". Sample:
   `sample-a-winter-morning-hike` (also shows the no-hero-image layout).
-- Body images are Figma AI placeholders at preview size (256px), for the
-  same network reason as the heroes.
+- Body images are Figma AI placeholders, now at full size (1536×1024 PNG).

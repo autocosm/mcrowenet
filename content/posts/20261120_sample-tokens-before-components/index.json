@@ -12,7 +12,7 @@
   "project": "saas-design-system",
   "body": "body.md",
   "image": {
-    "src": "/assets/img/posts/sample-tokens-before-components/hero.jpg",
+    "src": "/assets/img/posts/sample-tokens-before-components/hero.png",
     "alt": "Abstract illustration: small glowing color swatches stacking into larger interface components, teal light on deep navy.",
     "credit": "Placeholder generated with Figma AI"
   }

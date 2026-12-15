@@ -203,23 +203,355 @@
       }
     ]
   },
-  "/assets/img/posts/building-this-portfolio/hero.png": {
-    "width": 256,
-    "height": 144,
+  "/assets/img/posts/building-this-portfolio/atomic-levels.png": {
+    "width": 1536,
+    "height": 1024,
     "variants": [
       {
-        "src": "/assets/img/variants/posts/building-this-portfolio/hero-256.webp",
-        "width": 256
+        "src": "/assets/img/variants/posts/building-this-portfolio/atomic-levels-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/atomic-levels-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/atomic-levels-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/atomic-levels-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/building-this-portfolio/content-build-pages.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/content-build-pages-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/content-build-pages-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/content-build-pages-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/content-build-pages-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/building-this-portfolio/hero.png": {
+    "width": 1536,
+    "height": 864,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/hero-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/hero-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/hero-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/hero-1536.webp",
+        "width": 1536
       }
     ]
   },
   "/assets/img/posts/building-this-portfolio/moving-day.png": {
-    "width": 256,
-    "height": 171,
+    "width": 1536,
+    "height": 1024,
     "variants": [
       {
-        "src": "/assets/img/variants/posts/building-this-portfolio/moving-day-256.webp",
-        "width": 256
+        "src": "/assets/img/variants/posts/building-this-portfolio/moving-day-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/moving-day-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/moving-day-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/building-this-portfolio/moving-day-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/placeholder.png": {
+    "width": 1536,
+    "height": 864,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/placeholder-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/placeholder-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/placeholder-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/placeholder-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/sample-a-winter-morning-hike/overlook.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/overlook-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/overlook-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/overlook-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/overlook-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/sample-a-winter-morning-hike/trail.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/trail-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/trail-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/trail-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/trail-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/sample-ai-in-the-design-loop/hero.png": {
+    "width": 1536,
+    "height": 864,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/hero-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/hero-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/hero-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/hero-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/sample-ai-in-the-design-loop/loop-edges.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/loop-edges-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/loop-edges-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/loop-edges-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/loop-edges-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/sample-ai-in-the-design-loop/synthesis.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/synthesis-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/synthesis-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/synthesis-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/synthesis-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/sample-tokens-before-components/hero.png": {
+    "width": 1536,
+    "height": 864,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/sample-tokens-before-components/hero-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-tokens-before-components/hero-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-tokens-before-components/hero-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-tokens-before-components/hero-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/sample-tokens-before-components/specimen-audit.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/sample-tokens-before-components/specimen-audit-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-tokens-before-components/specimen-audit-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-tokens-before-components/specimen-audit-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-tokens-before-components/specimen-audit-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/sample-tokens-before-components/token-layers.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/sample-tokens-before-components/token-layers-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-tokens-before-components/token-layers-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-tokens-before-components/token-layers-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-tokens-before-components/token-layers-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/sample-writing-the-reflection-first/hero.png": {
+    "width": 1536,
+    "height": 864,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/hero-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/hero-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/hero-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/hero-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/sample-writing-the-reflection-first/index-card.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/index-card-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/index-card-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/index-card-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/index-card-1536.webp",
+        "width": 1536
+      }
+    ]
+  },
+  "/assets/img/posts/sample-writing-the-reflection-first/midpoint.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/midpoint-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/midpoint-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/midpoint-1440.webp",
+        "width": 1440
+      },
+      {
+        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/midpoint-1536.webp",
+        "width": 1536
       }
     ]
   },

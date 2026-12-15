@@ -12,7 +12,7 @@
   "project": "daysheet-app",
   "body": "body.md",
   "image": {
-    "src": "/assets/img/posts/sample-ai-in-the-design-loop/hero.jpg",
+    "src": "/assets/img/posts/sample-ai-in-the-design-loop/hero.png",
     "alt": "Abstract illustration: glass rings form a loop between a hand-drawn sketch and crisp interface shapes, in violet light.",
     "credit": "Placeholder generated with Figma AI"
   }
