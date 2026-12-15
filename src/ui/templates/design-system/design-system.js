@@ -5,6 +5,7 @@
 import { say } from "../../molecules/toast/toast.js";
 import { initRichText } from "../../organisms/rich-text/rich-text.js";
 import { fillRamps } from "../../molecules/color-ramp/color-ramp.js";
+import { initCareerMap } from "../../organisms/career-map/career-map.js";
 
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -91,6 +92,7 @@ if (lens) {
 $("[data-demo-toast]")?.addEventListener("click", () => say("Copied to clipboard"));
 
 fillRamps();
+initCareerMap();
 initRichText($(".ds-main") || document);
 
 /* ---------- Contents scrollspy ---------- */

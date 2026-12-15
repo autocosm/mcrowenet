@@ -1,0 +1,14 @@
+<a class="case-link" href="{{ href }}" style="{{ accentStyle }}">
+  <span class="case-link_art" aria-hidden="true">
+    {{#if thumb}}<img class="case-card_broll" src="{{ thumb }}" alt="" width="112" height="63" loading="lazy" decoding="async">{{/if}}
+    <span class="case-card_tone"></span>
+    <span class="case-card_shade"></span>
+    <span class="case-card_sheen"></span>
+  </span>
+  <span class="case-link_text">
+    {{#if eyebrow}}<span class="case-link_eyebrow">{{ eyebrow }}</span>{{/if}}
+    <span class="case-link_title">{{ headline }}</span>
+    {{#if result}}<span class="case-link_result">{{ result }}</span>{{/if}}
+    <span class="case-link_cta">Read the case study{{#if readTime}} · {{ readTime }}{{/if}}</span>
+  </span>
+</a>

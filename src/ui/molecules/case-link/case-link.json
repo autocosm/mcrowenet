@@ -1,0 +1,16 @@
+{
+  "level": "molecule",
+  "description": "Compact link to a case study: the project's illustration, tinted and sheened with its hue like the case cards, plus eyebrow, headline, result and read time. Used in the career map's panel.",
+  "uses": [],
+  "props": {
+    "href": { "type": "string", "required": true },
+    "thumb": { "type": "string", "note": "illustration src (content/projects images.thumbnail.src)" },
+    "accentStyle": { "type": "string", "required": true, "note": "--accent and --accent-hi from the project's color" },
+    "eyebrow": { "type": "string" },
+    "headline": { "type": "string", "required": true },
+    "result": { "type": "string" },
+    "readTime": { "type": "string" }
+  },
+  "examples": [{ "href": "/project/saas-design-system/", "thumb": "/assets/img/projects/saas-design-system/illustration.webp", "accentStyle": "--accent:#008EBA;--accent-hi:#00ECFF", "eyebrow": "iRCoder", "headline": "Build and ship a design system for legacy B2B SaaS", "result": "Comparable UI work went from 12 months to 3.", "readTime": "8 min read" }],
+  "a11y": "One link; the illustration is decorative (empty alt). The headline is the link text's first words."
+}
