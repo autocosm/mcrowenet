@@ -27,7 +27,7 @@ be pulled from Webflow later.
 with an encoder installed on your computer (ImageMagick, cwebp or FFmpeg)
 and writes `images.json`. Each copy has the original's pixel size (zoom
 needs full resolution), and the build points the `<img>` at it with
-`srcset`; the original stays the `src`. Resized copies are opt-in
+`srcset`; the original stays the `src`. A lazy `<img>` without `width`/`height` also gets its pixel size from `images.json`, so it holds its space before it loads (subnav jumps land on the right chapter). Resized copies are opt-in
 (`--widths`) and only used where a tag sets `sizes`. After adding or replacing an
 image, run it again and commit `variants/` and `images.json`. Skipped:
 `og/`, `brand/`, `icons/`, files that are already WebP and files under 40 KB.
