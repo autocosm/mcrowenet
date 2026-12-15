@@ -1,0 +1,190 @@
+<div class="career-map" data-career-map>
+  <div class="career-map_filters">
+    <div class="career-map_controls">
+      <label class="career-map_label" for="career-skill">What are you hiring for?</label>
+      <div class="career-map_select-wrap">
+        <select class="career-map_select" id="career-skill" data-career-skill>
+          <option value="">Any skill (whole career)</option>
+          {{#each skillOptions}}
+            <option value="{{ value }}">{{ label }}</option>
+          {{/each}}
+        </select>
+        <svg class="career-map_select-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <div class="career-map_types" role="group" aria-labelledby="career-types-label">
+        <p class="career-map_label" id="career-types-label">Kind of work</p>
+        <div class="career-map_chips">
+          {{#each types}}<button class="chip career-map_type" type="button" data-career-type="{{ id }}" aria-pressed="true"><span class="career-map_swatch is-{{ id }}"></span>{{ name }}</button>{{/each}}
+        </div>
+      </div>
+    </div>
+    <div class="career-map_stat" aria-live="polite" data-career-stat>
+      <div class="career-map_figure">
+        <span class="career-map_value"><span data-stat-n>{{ stat.n }}</span> <small data-stat-unit>{{ stat.unit }}</small></span>
+        <span class="career-map_stat-label" data-stat-label>{{ stat.label }}</span>
+        <span class="career-map_stat-meta" data-stat-meta>{{ stat.meta }}</span>
+      </div>
+      <div data-stat-tools>
+        <p class="career-map_list-title" data-stat-list-title>Core toolkit</p>
+        <ul class="career-map_list" data-stat-list>
+          {{#each stat.tools}}
+            <li>{{ text }}</li>
+          {{/each}}
+        </ul>
+      </div>
+      <p class="career-map_note"><span data-stat-note>Music years are on the map but not in this total. Overlapping roles count once.</span><button class="career-map_reset" type="button" data-career-reset hidden>Clear filters</button></p>
+    </div>
+  </div>
+
+  <div class="career-map_body">
+    <div>
+      <div class="career-map_map" data-career-chart>
+        <div class="career-map_head" aria-hidden="true">
+          <div></div>
+          {{#each lanes}}
+            <div class="career-map_lane-head" style="{{ style }}"><span class="career-map_lane-name">{{ name }}</span><span class="career-map_lane-sub">{{ sub }}</span></div>
+          {{/each}}
+          <div class="career-map_lane-head is-rail" style="--lc:var(--career-study)"><span class="career-map_lane-name">Courses</span><span class="career-map_lane-sub">Certificates</span></div>
+        </div>
+        <div class="career-map_plot" style="{{ plotStyle }}" data-career-plot>
+          <div class="career-map_years" aria-hidden="true">
+            {{#each years}}
+              <div class="career-map_year" style="{{ style }}"><span class="career-map_year-label{{ major ? ' is-major' }}">{{ label }}</span></div>
+            {{/each}}
+          </div>
+          <div class="career-map_cols" aria-hidden="true"><div></div><div></div><div></div><div class="is-rail"></div></div>
+          <div class="career-map_band" data-career-band aria-hidden="true"></div>
+          <svg class="career-map_threads" data-career-threads aria-hidden="true"></svg>
+          <ol class="career-map_lanes" aria-label="Roles, oldest first">
+            {{#each blocks}}
+              <li><button class="{{ cls }}" type="button" data-go="role-{{ id }}" data-role="{{ data }}" aria-label="{{ aria }}" style="{{ style }}"><span class="career-role_title">{{ label }}</span><span class="career-role_org">{{ org }}</span>{{#if hasCases}}<span class="career-role_case" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/></svg><span>{{ cases }}</span></span>{{/if}}</button></li>
+            {{/each}}
+          </ol>
+          <ol class="career-map_rail" aria-label="Courses and certificates">
+            {{#each pins}}
+              <li><button class="career-pin" type="button" data-go="role-{{ id }}" data-role="{{ data }}" aria-label="{{ aria }}" style="{{ style }}"><span class="career-pin_text">{{ label }}<small>{{ year }}</small></span></button></li>
+            {{/each}}
+          </ol>
+          <div class="career-map_now" style="{{ nowStyle }}" aria-hidden="true"><span>Now</span></div>
+        </div>
+        <div class="career-map_foot">
+          <span>Solid border: employee · dashed: contract or client · dotted: independent</span>
+          <span>Music dates are approximate</span>
+        </div>
+      </div>
+      <button class="button is-secondary career-map_story" type="button" data-go="chapter-1" data-career-story>Read the story, chapter by chapter</button>
+    </div>
+
+    <div class="career-map_scrim" data-career-scrim></div>
+    <aside class="career-panel" data-career-panel tabindex="-1" aria-labelledby="career-title-overview">
+      <div class="career-panel_grip" aria-hidden="true"></div>
+      <button class="career-panel_close" type="button" data-career-close aria-label="Close details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+
+      <section class="career-panel_view" data-view="overview">
+        <p class="career-panel_eyebrow">Overview</p>
+        <h3 class="career-panel_title" id="career-title-overview">How the lanes fit together</h3>
+        <p class="career-panel_meta">Time with any work in each lane.</p>
+        <div class="career-panel_lanes">
+          {{#each overview.lanes}}
+            <div class="career-panel_lane" style="{{ style }}"><span class="career-panel_lane-name">{{ name }}</span><span class="career-panel_lane-value">{{ value }}</span><span class="career-panel_lane-bar"><span style="{{ bar }}"></span></span></div>
+          {{/each}}
+        </div>
+        <h4 class="career-panel_h">The story in {{ overview.chapterCount }} chapters</h4>
+        <ol class="career-panel_chapters">
+          {{#each overview.chapters}}
+            <li><button class="career-panel_chapter" type="button" data-go="{{ go }}"><span class="career-panel_chapter-years">{{ years }}</span><span class="career-panel_chapter-title">{{ title }}</span><span class="career-panel_dots" aria-hidden="true">{{#each dots}}<i style="{{ style }}"></i>{{/each}}</span></button></li>
+          {{/each}}
+        </ol>
+        {{#if overview.quote}}
+          <h4 class="career-panel_h">In their words</h4>
+          <blockquote class="career-panel_quote"><p>“{{ overview.quote.text }}”</p><footer><a href="{{ overview.quote.href }}" target="_blank" rel="noopener">{{ overview.quote.name }}</a></footer></blockquote>
+        {{/if}}
+      </section>
+
+      {{#each chapters}}
+        <section class="career-panel_view" data-view="{{ view }}" hidden>
+          <p class="career-panel_back"><button class="career-panel_link" type="button" data-go="overview">← Overview</button></p>
+          <div class="career-panel_progress">{{#each progress}}<button type="button" data-go="{{ go }}" aria-label="{{ label }}"{{ current ? ' aria-current="step"' }}></button>{{/each}}</div>
+          <p class="career-panel_eyebrow">{{ eyebrow }}</p>
+          <h3 class="career-panel_title" id="{{ titleId }}">{{ title }}</h3>
+          <p>{{ body }}</p>
+          <h4 class="career-panel_h">Roles</h4>
+          <ul class="career-panel_roles">
+            {{#each roles}}
+              <li><button type="button" data-go="{{ go }}"><span class="career-panel_dot" style="{{ style }}"></span><span><strong>{{ title }}</strong><br><span class="career-panel_soft">{{ org }}</span></span><span class="career-panel_when">{{ when }}</span></button></li>
+            {{/each}}
+          </ul>
+          {{#if hasCases}}
+            <h4 class="career-panel_h">Case studies</h4>
+            {{#each cases}}
+              {{> molecules/case-link href=href thumb=thumb accentStyle=style eyebrow=eyebrow headline=headline result=result readTime=readTime}}
+            {{/each}}
+          {{/if}}
+          <div class="career-panel_nav">
+            <button class="career-panel_nav-btn" type="button" data-go="{{ prev }}"{{ prev ? '' : ' disabled' }}>← Previous</button>
+            <button class="career-panel_nav-btn" type="button" data-go="{{ next }}"{{ next ? '' : ' disabled' }}>Next chapter →</button>
+          </div>
+        </section>
+      {{/each}}
+
+      {{#each rolePanels}}
+        <section class="career-panel_view" data-view="{{ view }}" hidden>
+          <p class="career-panel_back"><button class="career-panel_link" type="button" data-go="{{ back }}">← {{ backLabel }}</button></p>
+          <p class="career-panel_eyebrow"><span class="career-panel_type"><span class="career-map_swatch is-{{ type }}"></span>{{ typeName }}</span>{{ org }}</p>
+          <h3 class="career-panel_title" id="{{ titleId }}">{{ title }}</h3>
+          <p class="career-panel_meta">{{ meta }}{{#if approx}} <span class="career-panel_soft">(approximate)</span>{{/if}}</p>
+          {{#if showMix}}
+            <div class="career-panel_mix" role="img" aria-label="{{ mixLabel }}">{{#each mix}}<span style="{{ style }}"></span>{{/each}}</div>
+            <div class="career-panel_mix-legend" aria-hidden="true">{{#each mix}}<span><b style="{{ dot }}"></b>{{ name }} {{ pct }}%</span>{{/each}}</div>
+          {{/if}}
+          {{#if dek}}<p>{{ dek }}</p>{{/if}}
+          {{#if hasHighlights}}
+            <h4 class="career-panel_h">Highlights</h4>
+            <ul class="career-panel_highlights">
+              {{#each highlights}}
+                <li>{{{ text }}}</li>
+              {{/each}}
+            </ul>
+          {{/if}}
+          {{#if hasCases}}
+            <h4 class="career-panel_h">{{ casesTitle }}</h4>
+            {{#each cases}}
+              {{> molecules/case-link href=href thumb=thumb accentStyle=style eyebrow=eyebrow headline=headline result=result readTime=readTime}}
+            {{/each}}
+          {{/if}}
+          {{#if hasLinks}}
+            <h4 class="career-panel_h">Read</h4>
+            <div class="career-panel_related">
+              {{#each links}}
+                <a href="{{ href }}">{{ label }} →</a>
+              {{/each}}
+            </div>
+          {{/if}}
+          {{#if hasQuotes}}
+            <h4 class="career-panel_h">In their words</h4>
+            {{#each quotes}}
+              <blockquote class="career-panel_quote"><p>“{{ text }}”</p><footer><a href="{{ href }}" target="_blank" rel="noopener">{{ name }}</a></footer></blockquote>
+            {{/each}}
+          {{/if}}
+          {{#if hasSkills}}
+            <h4 class="career-panel_h">Skills used</h4>
+            <div class="career-panel_skills">{{#each skills}}<button class="career-panel_skill" type="button" data-skill-tag="{{ key }}" aria-pressed="false">{{ label }}</button>{{/each}}</div>
+          {{/if}}
+          {{#if hasRelated}}
+            <h4 class="career-panel_h">Connected roles</h4>
+            <div class="career-panel_related">
+              {{#each related}}
+                <button type="button" data-go="{{ go }}"><span class="career-panel_dir">{{ dir }}</span><span>{{ title }} <span class="career-panel_soft">· {{ year }}</span></span></button>
+              {{/each}}
+            </div>
+          {{/if}}
+          <div class="career-panel_nav">
+            <button class="career-panel_nav-btn" type="button" data-go="{{ prev }}" aria-label="{{ prevLabel }}"{{ prev ? '' : ' disabled' }}>← Earlier</button>
+            <button class="career-panel_nav-btn" type="button" data-go="{{ next }}" aria-label="{{ nextLabel }}"{{ next ? '' : ' disabled' }}>Later →</button>
+          </div>
+        </section>
+      {{/each}}
+    </aside>
+  </div>
+  <script type="application/json" data-career-data>{{{ data }}}</script>
+</div>

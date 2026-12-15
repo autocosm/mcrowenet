@@ -1,0 +1,7 @@
+{
+  "level": "organism",
+  "tag": true,
+  "uses": ["molecules/case-link"],
+  "description": "The home page's career map (<career-map></career-map>): roles from content/career.json and content/workplaces placed in Creative, Content and Product lanes by year, a courses rail, a skill dropdown with a years-of-experience figure and top tools, kind-of-work toggles, and a side panel (a bottom sheet on phones) with an overview, story chapters and each role's highlights, case studies and quotes. Behaviour in career-map.js (initCareerMap).",
+  "a11y": "Roles are buttons in date order, each labelled with title, organisation, dates and case study count. The skill filter is a labelled <select>; kind-of-work toggles use aria-pressed. The experience figure is aria-live. On phones the panel is a modal dialog with a focus trap, Escape and a close button; focus returns to the role that opened it. Left and right arrow keys step through roles or chapters. Lines between roles are decorative."
+}

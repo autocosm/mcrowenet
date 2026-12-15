@@ -1,0 +1,75 @@
+/* ui/molecules/case-link/case-link.css
+ * The illustration reuses the case card's layers (case-card_broll, _tone,
+ * _shade, _sheen), so the tint and sheen match the cards on the home page.
+ */
+
+.case-link {
+  --tone-hi: color-mix(in oklab, var(--accent-hi) 82%, white);
+  --tone-mid: color-mix(in oklab, var(--accent) 88%, white);
+  --tone-deep: color-mix(in oklab, var(--accent) 30%, black);
+  --tone-sheen: color-mix(in oklab, var(--accent-hi) 55%, transparent);
+  --accent-ink: color-mix(in oklab, var(--accent) 74%, black);
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-hi);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast), transform var(--dur-fast) var(--ease-out);
+}
+
+html.u-theme-dark .case-link {
+  --tone-hi: color-mix(in oklab, var(--accent-hi) 94%, black);
+  --tone-mid: color-mix(in oklab, var(--accent) 91%, black);
+  --tone-deep: color-mix(in oklab, var(--accent) 26%, black);
+  --tone-sheen: color-mix(in oklab, var(--accent-hi) 45%, transparent);
+  --accent-ink: color-mix(in oklab, var(--accent-hi) 82%, white);
+}
+
+.case-link + .case-link { margin-top: var(--space-3); }
+
+.case-link:hover {
+  border-color: color-mix(in oklab, var(--accent) 50%, var(--color-line));
+  box-shadow: var(--shadow-2);
+  transform: translateY(-1px);
+}
+
+.case-link_art {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  isolation: isolate;
+  background: color-mix(in oklab, var(--accent) 30%, var(--color-well));
+}
+
+.case-link_art .case-card_broll {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.case-link:hover .case-card_sheen { background-position: 10% 0; }
+
+.case-link_text { display: grid; gap: 3px; min-width: 0; }
+
+.case-link_eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.case-link_title { font-weight: 700; font-size: 0.92rem; line-height: 1.25; }
+
+.case-link_result { font-size: 0.8rem; line-height: 1.35; color: var(--color-ink-soft); }
+
+.case-link_cta { margin-top: 3px; font-size: 0.8rem; font-weight: 700; color: var(--color-brand-ink); }

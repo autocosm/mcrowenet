@@ -16,6 +16,7 @@ scripts: /assets/ui/templates/home/home.js
             <li class="subnav_item"><a class="subnav_link" href="#work"><span>Work</span></a></li>
             <li class="subnav_item"><a class="subnav_link" href="#writing"><span>Writing</span></a></li>
             <li class="subnav_item"><a class="subnav_link" href="#approach"><span>Approach</span></a></li>
+            <li class="subnav_item"><a class="subnav_link" href="#career"><span>Career</span></a></li>
             <li class="subnav_item"><a class="subnav_link" href="#about"><span>About</span></a></li>
             <li class="subnav_item"><a class="subnav_link" href="#contact"><span>Contact</span></a></li>
           </ul>
@@ -160,6 +161,18 @@ scripts: /assets/ui/templates/home/home.js
       </div>
     </section>
 
+    <section class="section_career" id="career" aria-labelledby="career-title">
+      <div class="padding-global">
+        <div class="container-large">
+          <div class="section_header">
+            <h2 class="heading-style-h2" id="career-title">Product, content, and music since 2008</h2>
+            <p class="section_lede">My work has moved between three lanes, and the roles where they overlap are where I do my best work. Pick a skill to see where I used it, or open any role for the details and the case studies behind it.</p>
+          </div>
+          <career-map></career-map>
+        </div>
+      </div>
+    </section>
+
     <section class="section_about" id="about" aria-labelledby="about-title">
       <div class="padding-global">
         <div class="container-large">
@@ -171,89 +184,27 @@ scripts: /assets/ui/templates/home/home.js
               <p class="about_intro">I came to product design sideways, and it shows in how I work. I’ve been the writer, the product manager, and the front-end developer, so I know where designs usually get lost.</p>
               <p class="about_text">Before software, I studied civil engineering and city planning at Georgia Tech. It turns out that’s good training for design systems: both are about building shared structure that lots of people live inside.</p>
               <p class="about_text">Outside of work I teach taekwondo, which I’ve trained in since I was a kid. Teaching a nervous beginner their first form is the best onboarding practice I know.</p>
-              <div class="toolkit_card">
-                <h3 class="toolkit_title">Tools I use every week</h3>
-                <dl class="toolkit_list">
-                  <div class="toolkit_row">
-                    <dt class="toolkit_label">Design</dt>
-                    <dd class="toolkit_value">Figma, design tokens, prototyping, journey maps</dd>
-                  </div>
-                  <div class="toolkit_row">
-                    <dt class="toolkit_label">Build</dt>
-                    <dd class="toolkit_value">HTML, CSS, JavaScript, Webflow, Git</dd>
-                  </div>
-                  <div class="toolkit_row">
-                    <dt class="toolkit_label">Plan and ship</dt>
-                    <dd class="toolkit_value">Jira, Confluence, Agile release planning</dd>
-                  </div>
-                  <div class="toolkit_row">
-                    <dt class="toolkit_label">AI workflows</dt>
-                    <dd class="toolkit_value">Claude Code, Codex, n8n</dd>
-                  </div>
-                </dl>
-              </div>
             </div>
-            <div>
-              <h3 class="timeline_title">How I got here</h3>
-              <ol class="timeline_list">
-                <li class="timeline_track" aria-hidden="true"></li>
-                <li class="timeline_item">
-                  <span class="timeline_year">2010</span>
-                  <span class="timeline_dot"></span>
-                  <div class="timeline_text">
-                    <span class="timeline_role">Product manager and UX designer</span>
-                    <span class="timeline_org">Nuesoft Technologies</span>
-                  </div>
-                </li>
-                <li class="timeline_item">
-                  <span class="timeline_year">2012</span>
-                  <span class="timeline_dot"></span>
-                  <div class="timeline_text">
-                    <span class="timeline_role">Technical writing manager</span>
-                    <span class="timeline_org">Nuesoft Technologies</span>
-                  </div>
-                </li>
-                <li class="timeline_item">
-                  <span class="timeline_year">2017</span>
-                  <span class="timeline_dot"></span>
-                  <div class="timeline_text">
-                    <span class="timeline_role">Content designer</span>
-                    <span class="timeline_org">Medical Asset Management</span>
-                  </div>
-                </li>
-                <li class="timeline_item">
-                  <span class="timeline_year">2021</span>
-                  <span class="timeline_dot"></span>
-                  <div class="timeline_text">
-                    <span class="timeline_role">Product designer and UI developer</span>
-                    <span class="timeline_org">Medical Asset Management</span>
-                  </div>
-                </li>
-                <li class="timeline_item">
-                  <span class="timeline_year">2023</span>
-                  <span class="timeline_dot"></span>
-                  <div class="timeline_text">
-                    <span class="timeline_role">Product Manager Certification</span>
-                    <span class="timeline_org">Product School</span>
-                  </div>
-                </li>
-                <li class="timeline_item">
-                  <span class="timeline_year">2025</span>
-                  <span class="timeline_dot"></span>
-                  <div class="timeline_text">
-                    <span class="timeline_role">Web UX design strategist</span>
-                    <span class="timeline_org">Inspiration Martial Arts</span>
-                  </div>
-                </li>
-                <li class="timeline_item">
-                  <span class="timeline_year">2026</span>
-                  <span class="timeline_dot is-current"></span>
-                  <div class="timeline_text">
-                    <span class="timeline_role">Google UX Design Certificate</span>
-                    <span class="timeline_org">Research and usability testing, applied in DaySheet</span>
-                  </div>
-                </li>
-              </ol>
+            <div class="toolkit_card">
+              <h3 class="toolkit_title">Tools I use every week</h3>
+              <dl class="toolkit_list">
+                <div class="toolkit_row">
+                  <dt class="toolkit_label">Design</dt>
+                  <dd class="toolkit_value">Figma, design tokens, prototyping, journey maps</dd>
+                </div>
+                <div class="toolkit_row">
+                  <dt class="toolkit_label">Build</dt>
+                  <dd class="toolkit_value">HTML, CSS, JavaScript, Webflow, Git</dd>
+                </div>
+                <div class="toolkit_row">
+                  <dt class="toolkit_label">Plan and ship</dt>
+                  <dd class="toolkit_value">Jira, Confluence, Agile release planning</dd>
+                </div>
+                <div class="toolkit_row">
+                  <dt class="toolkit_label">AI workflows</dt>
+                  <dd class="toolkit_value">Claude Code, Codex, n8n</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </div>
