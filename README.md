@@ -53,7 +53,7 @@ a program already installed on your computer.
 
 | Command | What it does |
 | --- | --- |
-| `npm run new:post -- "Title"` | Starts a post: `content/posts/yyyymmdd_<slug>/` with `index.json` (draft) and `body.md`. `--date 2026-12-20` and `--slug short-name` are optional |
+| `npm run new:post -- "Title"` | Starts a post: `content/posts/yyyymmdd_<slug>/` with `index.json` (draft) and `body.md`. `--date 2026-12-20`, `--slug short-name` and `--hue 160` are optional (the default hue is the previous post's + 137.5°) |
 | `npm run images` | Makes a full-size WebP copy of each PNG and JPEG in `src/assets/img/` (lossless for PNG, so screenshots stay pixel-exact for zooming; quality 90 for JPEG) into `src/assets/img/variants/`, and lists them in `src/assets/img/images.json`. Needs ImageMagick (`magick` or `convert`), libwebp (`cwebp`) or FFmpeg; on a Mac, `brew install webp`. Run it after adding or changing images and commit both. `--force` remakes all, `--clean` removes them, `--widths 960,1600` also makes narrower copies |
 | `npm run og` | Renders the link-preview images in `src/assets/img/og/` with your local Chrome |
 | `npm run fetch:webflow` | Downloads images that still load from Webflow's CDN into `src/assets/img/` and points the content at the copies |
@@ -112,8 +112,9 @@ content/                       the CMS: one file per item, as JSON and Markdown
                                personas) + one .md per rich text field
   posts/yyyymmdd_<slug>/       Writing: index.json + body.md, pages at /writing/<slug>/
   workplaces/<slug>.json       employers and schools, each with its positions
-  topics/<slug>.json           skill tags, each with an accent hue for Writing
-  references/<slug>.json       testimonials (no pages yet; no contact details)
+  topics/<slug>.json           skill tags: hue (Writing tags) and one SVG icon
+  references/<slug>.json       testimonials (no contact details), shown on the
+                               case studies that list them in `references`
 src/
   pages/                       hand-written pages: HTML with front matter
     index.html                 home page             -> /
@@ -147,7 +148,7 @@ tools/
                                images.mjs (srcset), specimens.mjs (design system contracts)
 dist/                          the built site (not committed; made by the build)
 docs/                          CMS model and migration notes
-reference/webflow/             the original Webflow scripts, kept for porting
+refs/webflow/                  the original Webflow scripts, kept for porting
 ```
 
 ## What the build does
@@ -184,7 +185,7 @@ URL (`content/projects/daysheet-app/` → `/project/daysheet-app/`).
 
 - `index.json` holds the structured fields: title, headline, card text,
   outcomes, images, color (the Hue° and three swatches), personas (the
-  case's three people, in order), topics, and the positions it came from. Field by field, see
+  case's three people, in order), references (0–2 testimonials, below), topics, and the positions it came from. Field by field, see
   [`docs/cms-model.md`](docs/cms-model.md).
 - Each chapter's text is a Markdown file next to it, numbered in page order:
   `0-overview.md`, `1-problem.md`, `2-insight.md`, `3-decision.md`,
@@ -194,6 +195,11 @@ URL (`content/projects/daysheet-app/` → `/project/daysheet-app/`).
   (`"problem": "1-problem.md"`, `"gallery": [{…, "content": "4a-gallery.md"}]`). A
   chapter left out of `index.json`, or whose file is empty, is skipped, and
   the rest are renumbered.
+- `"references": [{ "name": "David Lewis", "relationship": "Technical Product Director" }]`
+  shows up to two testimonials at the end of Validation ("In their words";
+  not in the chapter subnav). `name` must match a file in
+  `content/references/` (photo, LinkedIn, quote); `relationship` is their
+  role on this project. The build fails on an unknown name.
 
 To **add a case study**, copy a project folder, rename it to the new slug,
 and edit its files. To **hide one**, set `"status": "hidden"` in its
@@ -214,6 +220,7 @@ a `body.md`:
   "title": "Tokens before components",
   "summary": "One or two sentences for the card, the lede and the meta description.",
   "date": "2026-11-20",
+  "hue": 216,
   "readTime": "5 min read",
   "status": "published",
   "topics": ["ds", "dev"],
@@ -224,11 +231,15 @@ a `body.md`:
 ```
 
 - Posts are listed newest first by `date`; `updated` adds an Updated date.
-- `topics` reuse `content/topics/`. The first topic's `hue` colors the post
-  (links, rules, tags, aurora); set `"hue"` on the post to
-  override it. Topics are optional: a personal post can use `"topics": []`
-  and leave out `project`. It then takes the brand hue (or its own `"hue"`),
-  shows no tags, and is listed under the "Other" chip on `/writing/`.
+- `hue` (OKLCH degrees) colors the post: links, rules, hero, card art.
+  Every post stores its own. `npm run new:post` fills in the default, the
+  previous post's hue + 137.5° (the golden angle), so posts next to each
+  other in the list never share a color; pass `--hue 160` to choose one.
+  A post with no `hue` gets the same default at build time and a warning.
+- `topics` reuse `content/topics/` (tags, each tinted with its topic's
+  hue). Topics are optional: a personal post can use `"topics": []` and
+  leave out `project`. It shows no tags and is listed under the "Other"
+  chip on `/writing/`.
 - `project` (optional, one slug) adds that case study as a full-width
   Related case study row at the end of the post. The old `projects` list
   fails the build with a message to use `project`.

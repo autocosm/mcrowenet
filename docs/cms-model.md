@@ -60,6 +60,7 @@ content/
 | `carousel[]` | hero carousel slides | `{src, alt, caption, orientation: mobile/desktop}` |
 | `outcomes[]` | outcome 1–2 | `{value, label, method}` metric cards |
 | `personas[]` | Personas (Case study project → this project), by sort | `{name, role, avatar{src}, problemShort, outcomeShort}`; Problem short shows after Insight, Outcome short after Impact |
+| `references[]` | (repo only) | 0–2 `{name, relationship}`. `name` must match a `content/references/` item (the build fails otherwise); `relationship` is their role on this project. Shown as testimonials (molecules/reference-card) at the end of the Validation chapter, not in the subnav. Re-add after a Webflow import |
 | `sections.overview` | stage-content | Rich text: `0-overview.md` |
 | `sections.problem` | 1-problem | `1-problem.md` |
 | `sections.insight` | 2-research-insight | `2-insight.md` |
@@ -103,24 +104,30 @@ The position with no Webflow workplace (Personal Project) is under
 
 ## Topics → `content/topics/<slug>.json` (no pages)
 
-`name, fullName, sort, hue, statement, icons{default, faded}`, one file per
-topic. Webflow's `desc` rich text (`lede`) and the `huge_*` icon
-(`icons.large`) aren't kept: nothing used them. Pages use `icons.default`
-(case summary skill tags).
+`name, fullName, sort, hue, statement, icon`, one file per topic. Webflow's
+`desc` rich text (`lede`) and the `huge_*` icon aren't kept: nothing used
+them.
 
-`hue` (repo only, OKLCH degrees) is the topic's accent on Writing pages: a
-post without its own `hue` takes its first topic's, and topic tags in
-post-meta are tinted with their own.
+`icon` is one canonical SVG per topic, `/assets/img/icons/topics/<slug>.svg`
+(dark `#111` fill; dark mode inverts it). Webflow kept a second, 30% "faded"
+file; here the faded look is the same SVG with `.tag_icon.is-faded`
+(atoms/tag), so there is never a second copy. Pages use it on the case
+summary skill tags.
+
+`hue` (repo only, OKLCH degrees) tints the topic's tags in post-meta and the
+/writing/ filter. It no longer sets a post's accent: posts carry their own.
 
 ## References → `content/references/<slug>.json` (no pages)
 
-Testimonials from the Webflow References collection. No page uses them yet.
+Testimonials from the Webflow References collection. A project lists the
+ones that speak to it in its `references[]` (by `name`), and the case study
+shows them at the end of Validation.
 
 | Field | Webflow field | Notes |
 | --- | --- | --- |
 | `name` | Name | |
 | `linkedin` | LinkedIn profile | |
-| `photo{src, alt}` | Photo | Still on Webflow's CDN until `npm run fetch:webflow` runs |
+| `photo{src, alt}` | Photo | `/assets/img/references/<slug>.jpg` (stored in the repo) |
 | `body[]` | Body | One string per paragraph |
 | `webflowId` | item id | |
 
@@ -140,15 +147,15 @@ placeholders). Rendered by `src/ui/templates/post/post.mjs`; listed on
 | `readTime` | "5 min read" |
 | `status` | `published`, `draft` (page, noindex), `hidden` (no page) |
 | `sample` | placeholder post: Sample badge, noindex, out of the sitemap |
-| `topics[]` | topic slugs: tags, the /writing/ filter and the accent hue. May be empty for personal posts (filtered under "Other") |
+| `topics[]` | topic slugs: tags and the /writing/ filter. May be empty for personal posts (filtered under "Other") |
 | `project` | one project slug (optional): the Related case study row (organisms/case-row) |
-| `hue` | optional accent override (OKLCH degrees) |
+| `hue` | the post's accent (OKLCH degrees, 0–359). Every post stores one. `npm run new:post` writes the default, the previous post's hue + 137.5° (golden angle), so neighbours never look alike; `--hue` picks your own. A post without one gets the same default at build time, with a warning |
 | `image{src, alt, credit}` | hero and card image, og:image; optional (cards fall back to `POST_PLACEHOLDER`) |
 | `seo{title, description}` | optional overrides |
 | `body [body.md]` | the post; `##` headings get ids (no contents bar); a standalone `![alt](src "Caption")` becomes a captioned figure |
 | `filedAs` | set by the loader from the folder's `yyyymmdd_` prefix; must equal `date` |
 
-Helpers in `src/lib/cms.mjs`: `postUrl`, `publishedPosts`, `postHue`,
+Helpers in `src/lib/cms.mjs`: `postUrl`, `publishedPosts`, `postHue`, `postHues`, `nextHue`,
 `headingsOf`, `figuresOf`, `formatDate`, `postProject`, `POST_PLACEHOLDER`.
 
 ## Derived at build time (`caseMeta()` in `src/lib/cms.mjs`)
