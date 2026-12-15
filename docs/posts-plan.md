@@ -101,8 +101,8 @@ Not done yet: RSS, OG images for posts, full-size hero images.
   motion). Case studies keep their dark art-led hero, so the two read as
   different kinds of page.
 - **Post page:** aurora hero band, hero image overlapping its edge,
-  "In this post" contents with reading progress (organisms/subnav, built
-  from the body's h2s), 42rem measure, drop cap, accent h2 rules and links,
+  42rem measure (the "In this post" contents bar was removed in Dec 2026:
+  long headings made it clumsy; h2s keep their ids), drop cap, accent h2 rules and links,
   serif pull quotes, an opening blockquote styled as an editor's note, and
   an author sign-off card.
 - **Index:** two-hue aurora hero, newest post as a wide featured card

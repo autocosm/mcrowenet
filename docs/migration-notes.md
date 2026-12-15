@@ -16,10 +16,10 @@ Webflow project through its API (site `5e9695a1cd7c08156b4c26a7`).
 | `/project/<slug>` Projects template | `src/ui/templates/case-study/case-study.mjs` | Ported |
 | `/work-sample/<slug>` Work Samples template | — | Dropped with the Work samples collection |
 | `/design-system` | `src/pages/design-system/index.html` + `src/ui/templates/design-system/` | Ported (see below) |
-| `/404` | `src/pages/404.html` | Placeholder wording |
+| `/404` | `src/pages/404.html` | New: self-contained canvas art, calm copy and exits (Dec 2026) |
 | `/401` password page, `/search` | — | Dropped (not needed on a static host) |
 | `/template` (draft) | — | Dropped |
-| Unpublished templates (Personas, Topics, Positions/experience, Workplaces, References…) | — | Data only, no pages |
+| Unpublished templates (Personas, Topics, Positions/experience, Workplaces, References…) | `content/topics/`, `content/workplaces/`, `content/references/` | Data only, no pages |
 | Posts/blog (placeholders only) | `content/posts/` + `src/ui/templates/post/`, `src/pages/writing/index.html` | New: Writing at `/writing/`, built in the repo |
 
 URLs now end in a slash (`/project/saas-design-system/`). Every case study
@@ -43,15 +43,12 @@ form without the slash.
    form shows its error message on submit.
 4. **Resume.** Done: `resumeUrl` in `content/site.json` points at
    `src/assets/docs/michael-crowe-resume.pdf` (December 2026 version).
-5. **Illustration library.** Cards and case heroes on Webflow layered an
-   inset illustration per scene (`cathlab`, `nightroad`, `dojang`, `hospital`,
-   `cabin`, `faxdesk`) from `#mc-inset-library`. CSS and markup are ported
-   as the `molecules/case-inset` component (`src/ui/molecules/case-inset/`),
-   but the live Webflow cards and heroes no longer show insets, so nothing
-   renders them. Include `{{> molecules/case-inset scene=scene}}` inside
-   `.case-card_art` in `src/ui/organisms/case-card/case-card.hbs` (and add it
-   to `uses` in `case-card.json`) to bring them back.
-   The b-roll SVG scenes were not ported: the Thumbnail Pic images replaced them.
+5. **Illustration library.** Retired. Webflow layered an inset illustration
+   per scene (`cathlab`, `nightroad`, `dojang`, `hospital`, `cabin`,
+   `faxdesk`) from `#mc-inset-library`; they were ported, then removed with
+   their styles and the scene map (December 2026). Cards and heroes keep the
+   Thumbnail Pic, color layers, sheen and hover. The last copy is in git
+   history (`src/ui/molecules/case-inset/`).
 6. **JavaScript to port.** Done. The last piece, the case hero carousel
    (`case-template-e7.js`), is `src/ui/organisms/case-hero/hero-carousel.js`.
 7. **Work sample template.** Dropped: Work samples are retired.
@@ -140,7 +137,8 @@ component classes.
 Components the page documents that weren't in the repo yet, now added:
 status pill (`atoms/status-pill`), artifact index
 (`molecules/artifact-index`), `case-hero_read` and `case-hero_note`
-(`organisms/case-hero`), `avatar_img` (`templates/home`) and the inset
-templates (`molecules/case-inset`), all under `src/ui/`. Specimen images still load from
+(`organisms/case-hero`) and `avatar_img` (`templates/home`), all under
+`src/ui/`. A generated Component contracts section (`<ui-specimens>`)
+renders every contract's `examples`. Specimen images still load from
 Webflow's CDN (to-do 1).
 

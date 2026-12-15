@@ -1,22 +1,33 @@
 # CMS model
 
 How the Webflow CMS collections map to files in `content/`. Each collection
-is a folder with one file per CMS item, named for the item's slug:
+is a folder with one file per CMS item, named for the item's slug. Two shapes:
+
+- **Collections that make pages** (projects, posts) keep each item in a
+  folder, because their rich text is Markdown files next to the JSON.
+- **Data-only collections** (topics, workplaces, references) are one
+  `<slug>.json` per item, with no folder and no Markdown. Rich text there is
+  an array of strings (one per paragraph or bullet; inline Markdown allowed),
+  like a position's `highlights` or a reference's `body`.
 
 ```
 content/
   site.json                          site-wide settings
   projects/
-    daysheet-app/                    an item with rich text is a folder:
+    daysheet-app/                    a page item with rich text is a folder:
       index.json                       its structured fields (JSON)
       0-overview.md  1-problem.md  …   one Markdown file per rich text field, in page order
   posts/
-    tokens-first/                    Writing posts: index.json + body.md
-  topics/
-    ds.json                          an item with no rich text is one file
+    20261120_tokens-first/           Writing posts: yyyymmdd_<slug>/, index.json + body.md
+  topics/ds.json                     data-only items: one file each
+  workplaces/nuesoft.json
+  references/sean-ogawa.json
 ```
 
 - **The slug is the file or folder name.** Rename the folder to change the URL.
+  A leading `yyyymmdd_` is not part of the slug: the loader keeps it as
+  `filedAs`. Posts must have it, and it must match their `date`, so
+  `content/posts/` lists oldest to newest (`npm run new:post` names them).
 - **Rich text** lives in `.md` files. In `index.json`, the field holds the file
   name (`"problem": "problem.md"`) and the build swaps in the rendered HTML.
   Rich text that plain Markdown can't express (figures with Webflow classes,
@@ -65,11 +76,10 @@ The 11 other Semantic colors swatches (nav-bg, grid-*, menu-link…) and the
 color's name were not used by any page and were dropped. Missing swatches
 fall back to `oklch(0.57 0.195 <hue>)` and `oklch(0.85 0.16 <hue>)`.
 
-## Workplaces → `content/workplaces/<slug>` (no pages)
+## Workplaces → `content/workplaces/<slug>.json` (no pages)
 
-`name, location, description, startYear, positions[]`. A workplace with a
-position `inDepth` is a folder (`index.json` plus Markdown files); one
-without is a single `<slug>.json`.
+`name, location, description, startYear, positions[]`, one file per
+workplace.
 
 Each workplace holds its **positions** (Webflow's Positions collection), most
 recent first, so one workplace can list several roles and a project can name
@@ -84,20 +94,40 @@ don't list their projects:
 | `current, start, end, withinOneYear` | Dates; `years` is computed from `start`/`end` |
 | `hideWorkLinks` | Webflow flag, kept |
 | `highlights[]` | Résumé bullets, one string each; inline Markdown (`**bold**`, links) allowed |
-| `inDepth` | Markdown file named `<position-slug>-in-depth.md` |
+
+Webflow's "What I learned" rich text (`inDepth`) is no longer kept: the
+site shows no in-depth content for positions.
 
 The position with no Webflow workplace (Personal Project) is under
 `independent.json`.
 
-## Topics → `content/topics/<slug>` (no pages)
+## Topics → `content/topics/<slug>.json` (no pages)
 
-`name, fullName, sort, hue, statement, lede [lede.md], icons{default, faded, large}`.
+`name, fullName, sort, hue, statement, icons{default, faded}`, one file per
+topic. Webflow's `desc` rich text (`lede`) and the `huge_*` icon
+(`icons.large`) aren't kept: nothing used them. Pages use `icons.default`
+(case summary skill tags).
 
 `hue` (repo only, OKLCH degrees) is the topic's accent on Writing pages: a
 post without its own `hue` takes its first topic's, and topic tags in
 post-meta are tinted with their own.
 
-## Posts → `content/posts/<slug>/` (pages at `/writing/<slug>/`)
+## References → `content/references/<slug>.json` (no pages)
+
+Testimonials from the Webflow References collection. No page uses them yet.
+
+| Field | Webflow field | Notes |
+| --- | --- | --- |
+| `name` | Name | |
+| `linkedin` | LinkedIn profile | |
+| `photo{src, alt}` | Photo | Still on Webflow's CDN until `npm run fetch:webflow` runs |
+| `body[]` | Body | One string per paragraph |
+| `webflowId` | item id | |
+
+**Phone and Email are never imported.** They are private contact details
+of real people; the importer drops them and they stay only in Webflow.
+
+## Posts → `content/posts/yyyymmdd_<slug>/` (pages at `/writing/<slug>/`)
 
 Repo-only collection (the Webflow Posts collection held only template
 placeholders). Rendered by `src/ui/templates/post/post.mjs`; listed on
@@ -115,7 +145,8 @@ placeholders). Rendered by `src/ui/templates/post/post.mjs`; listed on
 | `hue` | optional accent override (OKLCH degrees) |
 | `image{src, alt, credit}` | hero and card image, og:image; optional (cards fall back to `POST_PLACEHOLDER`) |
 | `seo{title, description}` | optional overrides |
-| `body [body.md]` | the post; `##` headings become the contents bar; a standalone `![alt](src "Caption")` becomes a captioned figure |
+| `body [body.md]` | the post; `##` headings get ids (no contents bar); a standalone `![alt](src "Caption")` becomes a captioned figure |
+| `filedAs` | set by the loader from the folder's `yyyymmdd_` prefix; must equal `date` |
 
 Helpers in `src/lib/cms.mjs`: `postUrl`, `publishedPosts`, `postHue`,
 `headingsOf`, `figuresOf`, `formatDate`, `postProject`, `POST_PLACEHOLDER`.
@@ -136,8 +167,7 @@ The Webflow pages computed these in the browser from hidden nested lists;
 
 ## Not imported
 
-- **References**: contains private contact details; leave in Webflow or
-  store outside the repo.
+- **References' Phone and Email**: private contact details (see References).
 - **Posts**: only placeholder posts existed in Webflow. Posts are now a
   repo-only collection (see Posts above).
 - **Dynamic colors**: unused by published pages.

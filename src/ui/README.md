@@ -56,7 +56,7 @@ stylesheet, `molecules/color-ramp` a contract and a script.
 | `uses` | Every component its `.hbs` includes. The build checks the list both ways |
 | `tag` | `true` makes it a tag pages, templates and Markdown can use: `<case-cards></case-cards>` |
 | `props` | Each prop's `type` (`string`, `number`, `boolean`, `html`, `object`, `array`, `any`), `required`, `default`, `enum`, `note` |
-| `classes`, `examples`, `a11y` | Documentation: variant classes, sample props or markup, accessibility notes |
+| `classes`, `examples`, `a11y` | Documentation: variant classes, sample props or markup, accessibility notes. The design system page's Component contracts section (`<ui-specimens>`, tools/lib/specimens.mjs) renders them at build time, so a props example that breaks the contract fails the build |
 
 ### Markup (`<name>.hbs`)
 

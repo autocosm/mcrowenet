@@ -39,6 +39,33 @@ npm start
 Without npm, the same commands are `node tools/build.mjs` and
 `node tools/serve.mjs`.
 
+**Check it** before you push: `npm run check` builds, then runs
+`tools/check.mjs` over every page in `dist/` (doctype, `lang`, a complete
+`<head>` with description, canonical, Open Graph and X card tags and an
+og:image that exists in the build, exactly one `<h1>`, `alt` on every
+`<img>`, no duplicate ids, balanced tags). It lists each problem as
+`page: problem` and fails on any. The deploy workflow runs it too.
+
+### Other tools
+
+None of these run during the build. Each uses only Node, plus, where noted,
+a program already installed on your computer.
+
+| Command | What it does |
+| --- | --- |
+| `npm run new:post -- "Title"` | Starts a post: `content/posts/yyyymmdd_<slug>/` with `index.json` (draft) and `body.md`. `--date 2026-12-20` and `--slug short-name` are optional |
+| `npm run images` | Makes WebP copies of the images in `src/assets/img/` at 480, 960, 1440 and 2000 px wide (never wider than the original) into `src/assets/img/variants/`, and lists them in `src/assets/img/images.json`. Needs ImageMagick (`magick` or `convert`), libwebp (`cwebp`) or FFmpeg; on a Mac, `brew install webp`. Run it after adding or changing images and commit both. `--force` remakes all, `--clean` removes them |
+| `npm run og` | Renders the link-preview images in `src/assets/img/og/` with your local Chrome |
+| `npm run fetch:webflow` | Downloads images that still load from Webflow's CDN into `src/assets/img/` and points the content at the copies |
+| `npm run import:webflow` | Webflow CMS export -> `content/` |
+
+**How images become responsive:** the build reads `images.json` and gives
+each `<img>` whose `src` it lists a `srcset` of the WebP variants and a
+`sizes` (`auto` for lazy images, else `100vw`; set `sizes` or
+`data-sizes="…"` on the tag to override). The original file stays as `src`,
+so nothing breaks without the variants. An `<img>` with its own `srcset`
+is left alone.
+
 ## Publish it
 
 Pushing to `main` publishes the site. The GitHub Actions workflow
@@ -59,6 +86,19 @@ Settings > Pages, no prefix is used. To build for a prefix yourself:
 node tools/build.mjs --base /mcrowenet
 ```
 
+Link previews (Open Graph, X cards, JSON-LD images) need absolute URLs on
+the host that serves the page, so the workflow also passes
+`--site-url https://autocosm.github.io/mcrowenet` (from
+`actions/configure-pages`). `og:image`, `og:url` and `twitter:image` use it;
+`<link rel="canonical">`, the sitemap and JSON-LD ids stay on `url` in
+`content/site.json` (https://mcrowe.net). Without `--site-url`, everything
+uses `site.json`'s `url`. After the domain moves to GitHub Pages, both are
+the same.
+
+**URL attributes:** `--base` rewrites the attributes listed in `URL_ATTRS`
+and `URL_LIST_ATTRS` at the top of the URL section in `tools/build.mjs`,
+plus CSS `url()`. A new attribute that holds a site path goes in that list.
+
 Any other static host works too: run `npm run build` and upload the `dist/`
 folder. No rewrite rules are needed, since every page is its own file.
 
@@ -69,16 +109,16 @@ content/                       the CMS: one file per item, as JSON and Markdown
   site.json                    site-wide settings (LinkedIn, resume, form endpoint…)
   projects/<slug>/             case studies: index.json (with the case's color and
                                personas) + one .md per rich text field
-  posts/<slug>/                Writing: index.json + body.md, pages at /writing/<slug>/
-  workplaces/<slug>            employers and schools, each with its positions
-  topics/                      skill tags, each with an accent hue for Writing
-                               (one .json per item, or a folder when it has .md files)
+  posts/yyyymmdd_<slug>/       Writing: index.json + body.md, pages at /writing/<slug>/
+  workplaces/<slug>.json       employers and schools, each with its positions
+  topics/<slug>.json           skill tags, each with an accent hue for Writing
+  references/<slug>.json       testimonials (no pages yet; no contact details)
 src/
   pages/                       hand-written pages: HTML with front matter
     index.html                 home page             -> /
     writing/index.html         Writing index         -> /writing/
     design-system/index.html   design system         -> /design-system/
-    404.html                   not found             -> /404.html
+    404.html                   not found             -> /404.html (self-contained art)
   ui/                          the components, by Atomic Design level (see src/ui/README.md)
     tokens/tokens.css          design tokens
     base/                      reset, element defaults, layout utilities
@@ -91,12 +131,19 @@ src/
                                .mjs view model, .css, .js
   lib/                         build-time helpers: html``, SEO head, joins between collections
   assets/                      copied into dist/assets/ as they are: img/ fonts/ docs/
+    img/variants/, images.json WebP variants and their list (made by npm run images)
 tools/
   build.mjs                    the build
+  check.mjs                    checks the built pages (npm run check)
   serve.mjs                    local preview server with rebuild on save
+  new-post.mjs                 starts a dated post folder
+  images.mjs                   WebP variants, with a locally installed encoder
+  og-images.mjs                link-preview images, with local Chrome
+  fetch-webflow-images.mjs     images still on Webflow's CDN -> src/assets/img/
   import-webflow-cms.mjs       Webflow CMS export -> content/
   lib/                         content loader, Markdown renderer, HTML-to-Markdown,
-                               hbs.mjs (the template engine), ui.mjs (the component registry)
+                               hbs.mjs (the template engine), ui.mjs (the component registry),
+                               images.mjs (srcset), specimens.mjs (design system contracts)
 dist/                          the built site (not committed; made by the build)
 docs/                          CMS model and migration notes
 reference/webflow/             the original Webflow scripts, kept for porting
@@ -120,9 +167,11 @@ reference/webflow/             the original Webflow scripts, kept for porting
    skipped).
 4. **Fills in components.** Tags like `<site-header></site-header>` are
    replaced by that component's HTML, and `{{ site.linkedin }}` by the value
-   from `content/site.json`.
+   from `content/site.json`. `<ui-specimens></ui-specimens>` (built in) lists
+   every component contract and renders its `examples`.
 5. **Writes** each page inside `src/ui/templates/layout/layout.mjs` to `dist/`,
-   plus `sitemap.xml` and `llms.txt`, and warns about any link to a page that
+   adding `srcset` to images listed in `src/assets/img/images.json`, plus
+   `sitemap.xml` and `llms.txt`, and warns about any link to a page that
    doesn't exist.
 
 ## Editing content
@@ -152,9 +201,12 @@ and edit its files. To **hide one**, set `"status": "hidden"` in its
 
 ### A post (Writing)
 
-Each post is a folder in `content/posts/`, and the folder name is its URL
-(`content/posts/tokens-first/` → `/writing/tokens-first/`). It has an
-`index.json` and a `body.md`:
+Each post is a folder in `content/posts/` named `yyyymmdd_<slug>`, so the
+folder sorts by date. The part after the underscore is its URL
+(`content/posts/20261120_tokens-first/` → `/writing/tokens-first/`), and the
+date part must match `date` (the build says so if it doesn't). Start one with
+`npm run new:post -- "Tokens before components"`. It has an `index.json` and
+a `body.md`:
 
 ```json
 {
@@ -172,7 +224,7 @@ Each post is a folder in `content/posts/`, and the folder name is its URL
 
 - Posts are listed newest first by `date`; `updated` adds an Updated date.
 - `topics` reuse `content/topics/`. The first topic's `hue` colors the post
-  (links, rules, tags, aurora, progress bar); set `"hue"` on the post to
+  (links, rules, tags, aurora); set `"hue"` on the post to
   override it. Topics are optional: a personal post can use `"topics": []`
   and leave out `project`. It then takes the brand hue (or its own `"hue"`),
   shows no tags, and is listed under the "Other" chip on `/writing/`.
@@ -182,9 +234,9 @@ Each post is a folder in `content/posts/`, and the folder name is its URL
 - `"status": "draft"` builds the page with a Draft badge, noindex and out
   of the sitemap; `"hidden"` builds nothing. `"sample": true` marks
   placeholder posts the same way, with a Sample badge.
-- Each `##` heading in `body.md` becomes a link in the post's "In this
-  post" bar. A blockquote at the very top is styled as an editor's note.
-- Hero images go in `src/assets/img/posts/<slug>/` (16:9, about 1600×900).
+- `##` headings get an id (for `#links`); posts have no contents bar. A
+  blockquote at the very top is styled as an editor's note.
+- Hero images go in `src/assets/img/posts/<slug>/` (the slug, without the date; 16:9, about 1600×900).
   `image` is optional; without it the card shows the default image
   (`src/assets/img/posts/placeholder.png`), tinted to the post's hue, and
   the post page keeps its aurora header with no hero figure.
