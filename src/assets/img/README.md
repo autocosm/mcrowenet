@@ -13,7 +13,7 @@ renamed to describe what they show. Content and pages reference them as
 | `about/` | Extra portraits and the career timeline (not wired up yet) |
 | `icons/` | Loose icons from the export (not wired up yet) |
 | `og/` | Link-preview images (1200×630 JPEG), made by `npm run og` |
-| `variants/` | WebP copies at 480/960/1440/2000 px, made by `npm run images`; listed in `images.json`. Don't edit by hand |
+| `variants/` | Full-size WebP copies (lossless for PNG), made by `npm run images`; listed in `images.json`. Don't edit by hand |
 
 Some files in `brand/`, `about/`, `icons/` and the case study folders were in
 the export but aren't referenced anywhere yet; they're here so nothing has to
@@ -23,10 +23,12 @@ be pulled from Webflow later.
 
 `npm run images` (tools/images.mjs) makes the WebP files in `variants/`
 with an encoder installed on your computer (ImageMagick, cwebp or FFmpeg)
-and writes `images.json`. The build adds a `srcset` from that file to every
-`<img>` it lists; the original stays the `src`. After adding or replacing an
+and writes `images.json`. Each copy has the original's pixel size (zoom
+needs full resolution), and the build points the `<img>` at it with
+`srcset`; the original stays the `src`. Resized copies are opt-in
+(`--widths`) and only used where a tag sets `sizes`. After adding or replacing an
 image, run it again and commit `variants/` and `images.json`. Skipped:
-`og/`, `brand/`, `icons/` and files under 40 KB.
+`og/`, `brand/`, `icons/`, files that are already WebP and files under 40 KB.
 
 ## Still on Webflow's CDN
 

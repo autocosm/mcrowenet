@@ -8,10 +8,10 @@
 //       "width": 2400, "height": 1350,
 //       "variants": [{ "src": "/assets/img/variants/projects/daysheet-app/hero-1-480.webp", "width": 480 }, …] } }
 //
-// The build needs no image binary: it reads that file and gives every
-// <img src="/assets/img/…"> it lists a `srcset` of the variants (the original
-// stays as `src`, the fallback) and a `sizes`. An <img> that already has a
-// srcset is left alone, and so is everything when images.json is missing.
+// The build needs no image binary: it reads that file and points every
+// <img src="/assets/img/…"> it lists at its full-size WebP copy (the original
+// stays as `src`, the fallback). See responsiveImages. An <img> that already
+// has a srcset is left alone, and so is everything when images.json is missing.
 //
 // Also: imageSize() reads a PNG, JPEG, GIF or WebP file's pixel size from its
 // header, so tools don't need an image binary for that either.
@@ -37,10 +37,19 @@ const attrOf = (tag, name) => {
 };
 
 /**
- * Add srcset/sizes to <img> tags whose src is in the manifest. `sizes`:
- * lazy images get "auto" (the browser measures the laid-out width; browsers
- * without it use the fallback), others the full viewport width, unless the
- * tag sets its own sizes or a data-sizes hint.
+ * Point <img> tags whose src is in the manifest at their WebP copy.
+ *
+ * The default is one full-size WebP with the same pixel size as the
+ * original: srcset="<copy>.webp" (an implicit 1x), no `sizes`. The image's
+ * intrinsic size, and so its layout, is exactly what it was, and the image
+ * viewer's zoom (which loads currentSrc) gets full resolution. Only the
+ * bytes shrink.
+ *
+ * Narrower variants (made with `npm run images -- --widths …`) are used only
+ * on tags that say how wide they're shown, with `sizes` or `data-sizes`:
+ * without that the browser can't pick well, and `sizes="auto"` or `100vw`
+ * changes the intrinsic size of images that CSS doesn't size, so they shrink
+ * or stretch.
  */
 export function responsiveImages(html, manifest) {
   if (!manifest || !Object.keys(manifest).length) return html;
@@ -49,16 +58,23 @@ export function responsiveImages(html, manifest) {
     const src = attrOf(tag, "src");
     const entry = src && manifest[src.split(/[?#]/)[0]];
     if (!entry?.variants?.length) return tag;
-    const list = [...entry.variants];
-    // The original is the widest candidate when no variant is as wide.
-    if (!list.some((v) => v.width >= entry.width)) list.push({ src, width: entry.width });
-    const srcset = list.map((v) => `${v.src} ${v.width}w`).join(", ");
-    const lazy = /\sloading\s*=\s*"lazy"/i.test(tag);
-    const hint = attrOf(tag, "data-sizes");
-    const sizes = attrOf(tag, "sizes") || hint || (lazy ? "auto, 100vw" : "100vw");
-    let out = tag.replace(/\sdata-sizes\s*=\s*"[^"]*"/i, "");
-    out = out.replace(/(\ssrc\s*=\s*"[^"]*")/i, `$1 srcset="${srcset}"${attrOf(tag, "sizes") ? "" : ` sizes="${sizes}"`}`);
-    return out;
+    const sizes = attrOf(tag, "sizes") || attrOf(tag, "data-sizes");
+    const full = entry.variants.find((v) => v.width === entry.width);
+    let srcset;
+    let addSizes = "";
+    if (sizes && entry.variants.length > 1) {
+      const list = [...entry.variants];
+      if (!full) list.push({ src, width: entry.width });
+      srcset = list.map((v) => `${v.src} ${v.width}w`).join(", ");
+      if (!attrOf(tag, "sizes")) addSizes = ` sizes="${sizes}"`;
+    } else if (full) {
+      srcset = full.src;
+    } else {
+      return tag;
+    }
+    return tag
+      .replace(/\sdata-sizes\s*=\s*"[^"]*"/i, "")
+      .replace(/(\ssrc\s*=\s*"[^"]*")/i, `$1 srcset="${srcset}"${addSizes}`);
   });
 }
 

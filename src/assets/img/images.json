@@ -14,10 +14,6 @@
     "height": 680,
     "variants": [
       {
-        "src": "/assets/img/variants/about/career-timeline-480.webp",
-        "width": 480
-      },
-      {
         "src": "/assets/img/variants/about/career-timeline-740.webp",
         "width": 740
       }
@@ -208,18 +204,6 @@
     "height": 1024,
     "variants": [
       {
-        "src": "/assets/img/variants/posts/building-this-portfolio/atomic-levels-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/building-this-portfolio/atomic-levels-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/building-this-portfolio/atomic-levels-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/posts/building-this-portfolio/atomic-levels-1536.webp",
         "width": 1536
       }
@@ -229,18 +213,6 @@
     "width": 1536,
     "height": 1024,
     "variants": [
-      {
-        "src": "/assets/img/variants/posts/building-this-portfolio/content-build-pages-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/building-this-portfolio/content-build-pages-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/building-this-portfolio/content-build-pages-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/posts/building-this-portfolio/content-build-pages-1536.webp",
         "width": 1536
@@ -252,18 +224,6 @@
     "height": 864,
     "variants": [
       {
-        "src": "/assets/img/variants/posts/building-this-portfolio/hero-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/building-this-portfolio/hero-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/building-this-portfolio/hero-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/posts/building-this-portfolio/hero-1536.webp",
         "width": 1536
       }
@@ -273,18 +233,6 @@
     "width": 1536,
     "height": 1024,
     "variants": [
-      {
-        "src": "/assets/img/variants/posts/building-this-portfolio/moving-day-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/building-this-portfolio/moving-day-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/building-this-portfolio/moving-day-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/posts/building-this-portfolio/moving-day-1536.webp",
         "width": 1536
@@ -296,18 +244,6 @@
     "height": 864,
     "variants": [
       {
-        "src": "/assets/img/variants/posts/placeholder-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/placeholder-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/placeholder-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/posts/placeholder-1536.webp",
         "width": 1536
       }
@@ -317,18 +253,6 @@
     "width": 1536,
     "height": 1024,
     "variants": [
-      {
-        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/overlook-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/overlook-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/overlook-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/overlook-1536.webp",
         "width": 1536
@@ -340,18 +264,6 @@
     "height": 1024,
     "variants": [
       {
-        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/trail-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/trail-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/trail-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/posts/sample-a-winter-morning-hike/trail-1536.webp",
         "width": 1536
       }
@@ -361,18 +273,6 @@
     "width": 1536,
     "height": 864,
     "variants": [
-      {
-        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/hero-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/hero-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/hero-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/hero-1536.webp",
         "width": 1536
@@ -384,18 +284,6 @@
     "height": 1024,
     "variants": [
       {
-        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/loop-edges-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/loop-edges-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/loop-edges-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/loop-edges-1536.webp",
         "width": 1536
       }
@@ -405,18 +293,6 @@
     "width": 1536,
     "height": 1024,
     "variants": [
-      {
-        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/synthesis-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/synthesis-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/synthesis-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/posts/sample-ai-in-the-design-loop/synthesis-1536.webp",
         "width": 1536
@@ -428,18 +304,6 @@
     "height": 864,
     "variants": [
       {
-        "src": "/assets/img/variants/posts/sample-tokens-before-components/hero-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-tokens-before-components/hero-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-tokens-before-components/hero-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/posts/sample-tokens-before-components/hero-1536.webp",
         "width": 1536
       }
@@ -449,18 +313,6 @@
     "width": 1536,
     "height": 1024,
     "variants": [
-      {
-        "src": "/assets/img/variants/posts/sample-tokens-before-components/specimen-audit-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-tokens-before-components/specimen-audit-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-tokens-before-components/specimen-audit-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/posts/sample-tokens-before-components/specimen-audit-1536.webp",
         "width": 1536
@@ -472,18 +324,6 @@
     "height": 1024,
     "variants": [
       {
-        "src": "/assets/img/variants/posts/sample-tokens-before-components/token-layers-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-tokens-before-components/token-layers-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-tokens-before-components/token-layers-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/posts/sample-tokens-before-components/token-layers-1536.webp",
         "width": 1536
       }
@@ -493,18 +333,6 @@
     "width": 1536,
     "height": 864,
     "variants": [
-      {
-        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/hero-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/hero-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/hero-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/hero-1536.webp",
         "width": 1536
@@ -516,18 +344,6 @@
     "height": 1024,
     "variants": [
       {
-        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/index-card-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/index-card-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/index-card-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/index-card-1536.webp",
         "width": 1536
       }
@@ -537,18 +353,6 @@
     "width": 1536,
     "height": 1024,
     "variants": [
-      {
-        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/midpoint-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/midpoint-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/midpoint-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/posts/sample-writing-the-reflection-first/midpoint-1536.webp",
         "width": 1536
@@ -560,18 +364,6 @@
     "height": 1060,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/daysheet-app/before-after-validation-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/before-after-validation-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/before-after-validation-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/daysheet-app/before-after-validation-1600.webp",
         "width": 1600
       }
@@ -581,18 +373,6 @@
     "width": 1975,
     "height": 1344,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/color-ramps-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/color-ramps-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/color-ramps-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/daysheet-app/color-ramps-1975.webp",
         "width": 1975
@@ -604,14 +384,6 @@
     "height": 858,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/daysheet-app/competitive-audit-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/competitive-audit-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/daysheet-app/competitive-audit-1314.webp",
         "width": 1314
       }
@@ -621,18 +393,6 @@
     "width": 1600,
     "height": 1200,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/evidence-to-change-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/evidence-to-change-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/evidence-to-change-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/daysheet-app/evidence-to-change-1600.webp",
         "width": 1600
@@ -644,76 +404,8 @@
     "height": 1932,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/daysheet-app/figma-design-system-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/figma-design-system-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/figma-design-system-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/figma-design-system-2000.webp",
-        "width": 2000
-      },
-      {
         "src": "/assets/img/variants/projects/daysheet-app/figma-design-system-3166.webp",
         "width": 3166
-      }
-    ]
-  },
-  "/assets/img/projects/daysheet-app/hero-1-mobile.webp": {
-    "width": 725,
-    "height": 1568,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/hero-1-mobile-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/projects/daysheet-app/hero-2-desktop.webp": {
-    "width": 1390,
-    "height": 868,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/hero-2-desktop-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/hero-2-desktop-960.webp",
-        "width": 960
-      }
-    ]
-  },
-  "/assets/img/projects/daysheet-app/hero-3-mobile.webp": {
-    "width": 725,
-    "height": 1568,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/hero-3-mobile-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/projects/daysheet-app/illustration.webp": {
-    "width": 1672,
-    "height": 941,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/illustration-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/illustration-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/illustration-1440.webp",
-        "width": 1440
       }
     ]
   },
@@ -721,14 +413,6 @@
     "width": 1398,
     "height": 472,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/knew-assumed-learned-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/knew-assumed-learned-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/daysheet-app/knew-assumed-learned-1398.webp",
         "width": 1398
@@ -740,14 +424,6 @@
     "height": 1104,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/daysheet-app/object-model-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/object-model-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/daysheet-app/object-model-1227.webp",
         "width": 1227
       }
@@ -757,22 +433,6 @@
     "width": 2708,
     "height": 2031,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/paper-sketches-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/paper-sketches-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/paper-sketches-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/paper-sketches-2000.webp",
-        "width": 2000
-      },
       {
         "src": "/assets/img/variants/projects/daysheet-app/paper-sketches-2708.webp",
         "width": 2708
@@ -784,10 +444,6 @@
     "height": 1405,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/daysheet-app/printed-day-sheet-480.webp",
-        "width": 480
-      },
-      {
         "src": "/assets/img/variants/projects/daysheet-app/printed-day-sheet-960.webp",
         "width": 960
       }
@@ -797,18 +453,6 @@
     "width": 1670,
     "height": 942,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/prototype-day-view-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/prototype-day-view-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/prototype-day-view-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/daysheet-app/prototype-day-view-1670.webp",
         "width": 1670
@@ -820,18 +464,6 @@
     "height": 1876,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/daysheet-app/prototype-github-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/prototype-github-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/prototype-github-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/daysheet-app/prototype-github-1974.webp",
         "width": 1974
       }
@@ -841,18 +473,6 @@
     "width": 1987,
     "height": 1746,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/prototype-role-switcher-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/prototype-role-switcher-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/prototype-role-switcher-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/daysheet-app/prototype-role-switcher-1987.webp",
         "width": 1987
@@ -864,18 +484,6 @@
     "height": 900,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/daysheet-app/research-loop-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/research-loop-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/research-loop-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/daysheet-app/research-loop-1600.webp",
         "width": 1600
       }
@@ -885,10 +493,6 @@
     "width": 960,
     "height": 540,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/research-pain-points-480.webp",
-        "width": 480
-      },
       {
         "src": "/assets/img/variants/projects/daysheet-app/research-pain-points-960.webp",
         "width": 960
@@ -900,18 +504,6 @@
     "height": 992,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/daysheet-app/research-summary-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/research-summary-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/research-summary-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/daysheet-app/research-summary-1535.webp",
         "width": 1535
       }
@@ -921,22 +513,6 @@
     "width": 2270,
     "height": 1850,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/task-4-change-the-plan-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/task-4-change-the-plan-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/task-4-change-the-plan-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/task-4-change-the-plan-2000.webp",
-        "width": 2000
-      },
       {
         "src": "/assets/img/variants/projects/daysheet-app/task-4-change-the-plan-2270.webp",
         "width": 2270
@@ -948,22 +524,6 @@
     "height": 1904,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/daysheet-app/task-5-confirm-and-send-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/task-5-confirm-and-send-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/task-5-confirm-and-send-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/task-5-confirm-and-send-2000.webp",
-        "width": 2000
-      },
-      {
         "src": "/assets/img/variants/projects/daysheet-app/task-5-confirm-and-send-2850.webp",
         "width": 2850
       }
@@ -973,18 +533,6 @@
     "width": 1600,
     "height": 1017,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/usability-task-results-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/usability-task-results-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/usability-task-results-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/daysheet-app/usability-task-results-1600.webp",
         "width": 1600
@@ -996,22 +544,6 @@
     "height": 3000,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/daysheet-app/whiteboard-sketches-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/whiteboard-sketches-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/whiteboard-sketches-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/daysheet-app/whiteboard-sketches-2000.webp",
-        "width": 2000
-      },
-      {
         "src": "/assets/img/variants/projects/daysheet-app/whiteboard-sketches-4000.webp",
         "width": 4000
       }
@@ -1021,10 +553,6 @@
     "width": 612,
     "height": 323,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/brand-colors-60-30-10-480.webp",
-        "width": 480
-      },
       {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/brand-colors-60-30-10-612.webp",
         "width": 612
@@ -1036,22 +564,6 @@
     "height": 741,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/brand-timeline-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/brand-timeline-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/brand-timeline-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/brand-timeline-2000.webp",
-        "width": 2000
-      },
-      {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/brand-timeline-2105.webp",
         "width": 2105
       }
@@ -1061,22 +573,6 @@
     "width": 2779,
     "height": 1978,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/business-metrics-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/business-metrics-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/business-metrics-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/business-metrics-2000.webp",
-        "width": 2000
-      },
       {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/business-metrics-2779.webp",
         "width": 2779
@@ -1088,72 +584,8 @@
     "height": 1054,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/canva-brand-templates-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/canva-brand-templates-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/canva-brand-templates-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/canva-brand-templates-1559.webp",
         "width": 1559
-      }
-    ]
-  },
-  "/assets/img/projects/martial-arts-digital-strategy/hero-1-mobile.webp": {
-    "width": 727,
-    "height": 1568,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/hero-1-mobile-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/projects/martial-arts-digital-strategy/hero-2-desktop.webp": {
-    "width": 1390,
-    "height": 868,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/hero-2-desktop-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/hero-2-desktop-960.webp",
-        "width": 960
-      }
-    ]
-  },
-  "/assets/img/projects/martial-arts-digital-strategy/hero-3-mobile.webp": {
-    "width": 724,
-    "height": 1568,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/hero-3-mobile-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/projects/martial-arts-digital-strategy/illustration.webp": {
-    "width": 1672,
-    "height": 941,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/illustration-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/illustration-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/illustration-1440.webp",
-        "width": 1440
       }
     ]
   },
@@ -1161,18 +593,6 @@
     "width": 1680,
     "height": 1068,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/intro-class-booking-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/intro-class-booking-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/intro-class-booking-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/intro-class-booking-1680.webp",
         "width": 1680
@@ -1184,14 +604,6 @@
     "height": 1205,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/lead-nurture-calendar-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/lead-nurture-calendar-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/lead-nurture-calendar-1270.webp",
         "width": 1270
       }
@@ -1201,22 +613,6 @@
     "width": 2592,
     "height": 1818,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/lofi-wireframes-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/lofi-wireframes-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/lofi-wireframes-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/lofi-wireframes-2000.webp",
-        "width": 2000
-      },
       {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/lofi-wireframes-2592.webp",
         "width": 2592
@@ -1228,14 +624,6 @@
     "height": 936,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/make-automation-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/make-automation-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/make-automation-1403.webp",
         "width": 1403
       }
@@ -1245,14 +633,6 @@
     "width": 1215,
     "height": 830,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/old-website-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/old-website-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/old-website-1215.webp",
         "width": 1215
@@ -1264,14 +644,6 @@
     "height": 895,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/site-plan-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/site-plan-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/site-plan-1306.webp",
         "width": 1306
       }
@@ -1281,18 +653,6 @@
     "width": 1500,
     "height": 1432,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/social-calendar-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/social-calendar-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/social-calendar-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/social-calendar-1500.webp",
         "width": 1500
@@ -1304,14 +664,6 @@
     "height": 1484,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/social-post-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/social-post-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/social-post-1350.webp",
         "width": 1350
       }
@@ -1321,18 +673,6 @@
     "width": 1600,
     "height": 1515,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/usability-round-1-vs-2-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/usability-round-1-vs-2-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/usability-round-1-vs-2-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/usability-round-1-vs-2-1600.webp",
         "width": 1600
@@ -1344,14 +684,6 @@
     "height": 1318,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/website-mockups-phase-1-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/website-mockups-phase-1-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/website-mockups-phase-1-1000.webp",
         "width": 1000
       }
@@ -1361,18 +693,6 @@
     "width": 1600,
     "height": 1019,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/business-case-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/business-case-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/business-case-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/business-case-1600.webp",
         "width": 1600
@@ -1384,18 +704,6 @@
     "height": 2000,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-after-full-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-after-full-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-after-full-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/compare-account-after-full-1600.webp",
         "width": 1600
       }
@@ -1405,18 +713,6 @@
     "width": 1600,
     "height": 2000,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-after-wide-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-after-wide-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-after-wide-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/compare-account-after-wide-1600.webp",
         "width": 1600
@@ -1428,18 +724,6 @@
     "height": 1600,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-after-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-after-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-after-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/compare-account-after-1600.webp",
         "width": 1600
       }
@@ -1449,18 +733,6 @@
     "width": 1600,
     "height": 2000,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-before-full-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-before-full-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-before-full-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/compare-account-before-full-1600.webp",
         "width": 1600
@@ -1472,18 +744,6 @@
     "height": 1600,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-before-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-before-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-account-before-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/compare-account-before-1600.webp",
         "width": 1600
       }
@@ -1493,18 +753,6 @@
     "width": 1600,
     "height": 2000,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-after-full-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-after-full-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-after-full-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/compare-edi-after-full-1600.webp",
         "width": 1600
@@ -1516,18 +764,6 @@
     "height": 2000,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-after-wide-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-after-wide-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-after-wide-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/compare-edi-after-wide-1600.webp",
         "width": 1600
       }
@@ -1537,18 +773,6 @@
     "width": 1600,
     "height": 1600,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-after-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-after-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-after-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/compare-edi-after-1600.webp",
         "width": 1600
@@ -1560,18 +784,6 @@
     "height": 2000,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-before-full-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-before-full-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-before-full-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/compare-edi-before-full-1600.webp",
         "width": 1600
       }
@@ -1581,18 +793,6 @@
     "width": 1600,
     "height": 1600,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-before-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-before-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-edi-before-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/compare-edi-before-1600.webp",
         "width": 1600
@@ -1604,18 +804,6 @@
     "height": 2000,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-after-full-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-after-full-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-after-full-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-after-full-1600.webp",
         "width": 1600
       }
@@ -1625,18 +813,6 @@
     "width": 1600,
     "height": 1600,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-after-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-after-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-after-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-after-1600.webp",
         "width": 1600
@@ -1648,18 +824,6 @@
     "height": 2000,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-before-full-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-before-full-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-before-full-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-before-full-1600.webp",
         "width": 1600
       }
@@ -1669,18 +833,6 @@
     "width": 1600,
     "height": 1600,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-before-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-before-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-before-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/compare-workflow-before-1600.webp",
         "width": 1600
@@ -1692,18 +844,6 @@
     "height": 996,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/content-system-diagram-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/content-system-diagram-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/content-system-diagram-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/content-system-diagram-1600.webp",
         "width": 1600
       }
@@ -1713,14 +853,6 @@
     "width": 1104,
     "height": 725,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/document-inventory-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/document-inventory-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/document-inventory-1104.webp",
         "width": 1104
@@ -1732,68 +864,8 @@
     "height": 721,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/gopak-printed-pages-480.webp",
-        "width": 480
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/gopak-printed-pages-747.webp",
         "width": 747
-      }
-    ]
-  },
-  "/assets/img/projects/onboarding-training/hero-1-mobile.webp": {
-    "width": 725,
-    "height": 1568,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/hero-1-mobile-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/projects/onboarding-training/hero-2-desktop.webp": {
-    "width": 1389,
-    "height": 868,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/hero-2-desktop-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/hero-2-desktop-960.webp",
-        "width": 960
-      }
-    ]
-  },
-  "/assets/img/projects/onboarding-training/hero-3-desktop.webp": {
-    "width": 1389,
-    "height": 868,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/hero-3-desktop-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/hero-3-desktop-960.webp",
-        "width": 960
-      }
-    ]
-  },
-  "/assets/img/projects/onboarding-training/illustration.webp": {
-    "width": 1672,
-    "height": 941,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/illustration-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/illustration-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/illustration-1440.webp",
-        "width": 1440
       }
     ]
   },
@@ -1801,10 +873,6 @@
     "width": 956,
     "height": 1238,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/implementation-workflow-480.webp",
-        "width": 480
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/implementation-workflow-956.webp",
         "width": 956
@@ -1816,14 +884,6 @@
     "height": 797,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/install-guide-java-vnc-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/install-guide-java-vnc-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/install-guide-java-vnc-1318.webp",
         "width": 1318
       }
@@ -1833,18 +893,6 @@
     "width": 1441,
     "height": 914,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/job-aid-immunization-import-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/job-aid-immunization-import-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/job-aid-immunization-import-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/job-aid-immunization-import-1441.webp",
         "width": 1441
@@ -1856,14 +904,6 @@
     "height": 1072,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/leadership-status-slide-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/leadership-status-slide-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/leadership-status-slide-1434.webp",
         "width": 1434
       }
@@ -1873,10 +913,6 @@
     "width": 540,
     "height": 708,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/lesson-production-flow-480.webp",
-        "width": 480
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/lesson-production-flow-540.webp",
         "width": 540
@@ -1888,18 +924,6 @@
     "height": 1317,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/onboarding-timeline-before-after-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/onboarding-timeline-before-after-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/onboarding-timeline-before-after-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/onboarding-timeline-before-after-1600.webp",
         "width": 1600
       }
@@ -1909,22 +933,6 @@
     "width": 2750,
     "height": 1480,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/path-1-enroll-once-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/path-1-enroll-once-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/path-1-enroll-once-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/path-1-enroll-once-2000.webp",
-        "width": 2000
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/path-1-enroll-once-2750.webp",
         "width": 2750
@@ -1936,22 +944,6 @@
     "height": 1480,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/path-2-learn-at-your-own-pace-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/path-2-learn-at-your-own-pace-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/path-2-learn-at-your-own-pace-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/path-2-learn-at-your-own-pace-2000.webp",
-        "width": 2000
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/path-2-learn-at-your-own-pace-2750.webp",
         "width": 2750
       }
@@ -1961,22 +953,6 @@
     "width": 2750,
     "height": 1480,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/path-3-unlock-support-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/path-3-unlock-support-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/path-3-unlock-support-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/path-3-unlock-support-2000.webp",
-        "width": 2000
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/path-3-unlock-support-2750.webp",
         "width": 2750
@@ -1988,14 +964,6 @@
     "height": 663,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/production-matrix-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/production-matrix-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/production-matrix-1334.webp",
         "width": 1334
       }
@@ -2005,10 +973,6 @@
     "width": 747,
     "height": 841,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/training-manual-binder-480.webp",
-        "width": 480
-      },
       {
         "src": "/assets/img/variants/projects/onboarding-training/training-manual-binder-747.webp",
         "width": 747
@@ -2020,18 +984,6 @@
     "height": 1061,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/onboarding-training/training-model-before-after-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/training-model-before-after-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/onboarding-training/training-model-before-after-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/onboarding-training/training-model-before-after-1600.webp",
         "width": 1600
       }
@@ -2041,22 +993,6 @@
     "width": 2880,
     "height": 2048,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/audit-home-after-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/audit-home-after-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/audit-home-after-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/audit-home-after-2000.webp",
-        "width": 2000
-      },
       {
         "src": "/assets/img/variants/projects/saas-design-system/audit-home-after-2880.webp",
         "width": 2880
@@ -2068,14 +1004,6 @@
     "height": 1024,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/saas-design-system/audit-home-before-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/audit-home-before-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/saas-design-system/audit-home-before-1440.webp",
         "width": 1440
       }
@@ -2086,228 +1014,8 @@
     "height": 768,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/saas-design-system/bitbucket-commit-history-480.webp",
-        "width": 480
-      },
-      {
         "src": "/assets/img/variants/projects/saas-design-system/bitbucket-commit-history-899.webp",
         "width": 899
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/compare-case-header-after-v1.webp": {
-    "width": 1920,
-    "height": 1200,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-case-header-after-v1-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-case-header-after-v1-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-case-header-after-v1-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/compare-case-header-after.webp": {
-    "width": 1920,
-    "height": 1200,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-case-header-after-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-case-header-after-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-case-header-after-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/compare-case-header-before.webp": {
-    "width": 1920,
-    "height": 1200,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-case-header-before-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-case-header-before-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-case-header-before-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/compare-cath-procedures-after-v1.webp": {
-    "width": 1920,
-    "height": 1200,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-cath-procedures-after-v1-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-cath-procedures-after-v1-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-cath-procedures-after-v1-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/compare-cath-procedures-after.webp": {
-    "width": 1920,
-    "height": 1200,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-cath-procedures-after-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-cath-procedures-after-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-cath-procedures-after-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/compare-cath-procedures-before.webp": {
-    "width": 1920,
-    "height": 1200,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-cath-procedures-before-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-cath-procedures-before-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-cath-procedures-before-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/compare-home-after-v1.webp": {
-    "width": 1920,
-    "height": 1200,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-home-after-v1-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-home-after-v1-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-home-after-v1-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/compare-home-after.webp": {
-    "width": 1920,
-    "height": 1200,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-home-after-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-home-after-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-home-after-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/compare-home-before.webp": {
-    "width": 1920,
-    "height": 1200,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-home-before-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-home-before-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-home-before-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/compare-peripheral-codes-after-v1.webp": {
-    "width": 1920,
-    "height": 1200,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-peripheral-codes-after-v1-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-peripheral-codes-after-v1-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-peripheral-codes-after-v1-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/compare-peripheral-codes-after.webp": {
-    "width": 1920,
-    "height": 1200,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-peripheral-codes-after-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-peripheral-codes-after-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-peripheral-codes-after-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/compare-peripheral-codes-before.webp": {
-    "width": 1920,
-    "height": 1200,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-peripheral-codes-before-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-peripheral-codes-before-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/compare-peripheral-codes-before-1440.webp",
-        "width": 1440
       }
     ]
   },
@@ -2316,72 +1024,8 @@
     "height": 586,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/saas-design-system/handoff-workflow-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/handoff-workflow-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/saas-design-system/handoff-workflow-1342.webp",
         "width": 1342
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/hero-1-mobile.webp": {
-    "width": 725,
-    "height": 1568,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/hero-1-mobile-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/hero-2-desktop.webp": {
-    "width": 1389,
-    "height": 868,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/hero-2-desktop-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/hero-2-desktop-960.webp",
-        "width": 960
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/hero-3-desktop.webp": {
-    "width": 1389,
-    "height": 868,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/hero-3-desktop-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/hero-3-desktop-960.webp",
-        "width": 960
-      }
-    ]
-  },
-  "/assets/img/projects/saas-design-system/illustration.webp": {
-    "width": 1672,
-    "height": 941,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/illustration-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/illustration-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/illustration-1440.webp",
-        "width": 1440
       }
     ]
   },
@@ -2389,18 +1033,6 @@
     "width": 1528,
     "height": 1097,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/legacy-css-audit-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/legacy-css-audit-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/legacy-css-audit-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/saas-design-system/legacy-css-audit-1528.webp",
         "width": 1528
@@ -2412,14 +1044,6 @@
     "height": 871,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/saas-design-system/qa-report-round-1-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/qa-report-round-1-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/saas-design-system/qa-report-round-1-1073.webp",
         "width": 1073
       }
@@ -2429,10 +1053,6 @@
     "width": 947,
     "height": 766,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/report-dashboard-redesign-480.webp",
-        "width": 480
-      },
       {
         "src": "/assets/img/variants/projects/saas-design-system/report-dashboard-redesign-947.webp",
         "width": 947
@@ -2444,14 +1064,6 @@
     "height": 486,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/saas-design-system/report-month-year-trends-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/report-month-year-trends-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/saas-design-system/report-month-year-trends-1252.webp",
         "width": 1252
       }
@@ -2461,14 +1073,6 @@
     "width": 1035,
     "height": 739,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/report-table-legacy-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/saas-design-system/report-table-legacy-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/saas-design-system/report-table-legacy-1035.webp",
         "width": 1035
@@ -2480,10 +1084,6 @@
     "height": 250,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/saas-design-system/volume-chart-480.webp",
-        "width": 480
-      },
-      {
         "src": "/assets/img/variants/projects/saas-design-system/volume-chart-646.webp",
         "width": 646
       }
@@ -2493,14 +1093,6 @@
     "width": 1039,
     "height": 439,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/analytics-users-by-age-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/analytics-users-by-age-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/small-biz-site/analytics-users-by-age-1039.webp",
         "width": 1039
@@ -2512,18 +1104,6 @@
     "height": 2019,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/small-biz-site/before-site-flow-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/before-site-flow-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/before-site-flow-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/small-biz-site/before-site-flow-1637.webp",
         "width": 1637
       }
@@ -2533,14 +1113,6 @@
     "width": 1138,
     "height": 667,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/cabin-detail-page-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/cabin-detail-page-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/small-biz-site/cabin-detail-page-1138.webp",
         "width": 1138
@@ -2552,10 +1124,6 @@
     "height": 795,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/small-biz-site/cabin-search-results-480.webp",
-        "width": 480
-      },
-      {
         "src": "/assets/img/variants/projects/small-biz-site/cabin-search-results-913.webp",
         "width": 913
       }
@@ -2565,14 +1133,6 @@
     "width": 1403,
     "height": 936,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/color-library-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/color-library-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/small-biz-site/color-library-1403.webp",
         "width": 1403
@@ -2584,10 +1144,6 @@
     "height": 1125,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/small-biz-site/confirmation-email-480.webp",
-        "width": 480
-      },
-      {
         "src": "/assets/img/variants/projects/small-biz-site/confirmation-email-816.webp",
         "width": 816
       }
@@ -2598,38 +1154,8 @@
     "height": 918,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/small-biz-site/css-custom-properties-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/css-custom-properties-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/css-custom-properties-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/small-biz-site/css-custom-properties-1548.webp",
         "width": 1548
-      }
-    ]
-  },
-  "/assets/img/projects/small-biz-site/deck-mountain-view.jpg": {
-    "width": 1920,
-    "height": 800,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/deck-mountain-view-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/deck-mountain-view-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/deck-mountain-view-1440.webp",
-        "width": 1440
       }
     ]
   },
@@ -2637,22 +1163,6 @@
     "width": 2408,
     "height": 2224,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/flow-1-find-a-cabin-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/flow-1-find-a-cabin-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/flow-1-find-a-cabin-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/flow-1-find-a-cabin-2000.webp",
-        "width": 2000
-      },
       {
         "src": "/assets/img/variants/projects/small-biz-site/flow-1-find-a-cabin-2408.webp",
         "width": 2408
@@ -2664,18 +1174,6 @@
     "height": 2287,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/small-biz-site/flow-2-compare-shortlist-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/flow-2-compare-shortlist-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/flow-2-compare-shortlist-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/small-biz-site/flow-2-compare-shortlist-1628.webp",
         "width": 1628
       }
@@ -2686,58 +1184,8 @@
     "height": 2259,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/small-biz-site/flow-3-price-and-book-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/flow-3-price-and-book-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/flow-3-price-and-book-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/small-biz-site/flow-3-price-and-book-1918.webp",
         "width": 1918
-      }
-    ]
-  },
-  "/assets/img/projects/small-biz-site/hero-1-mobile.webp": {
-    "width": 725,
-    "height": 1568,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/hero-1-mobile-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/projects/small-biz-site/hero-2-desktop.webp": {
-    "width": 1390,
-    "height": 868,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/hero-2-desktop-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/hero-2-desktop-960.webp",
-        "width": 960
-      }
-    ]
-  },
-  "/assets/img/projects/small-biz-site/hero-3-desktop.webp": {
-    "width": 1389,
-    "height": 868,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/hero-3-desktop-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/hero-3-desktop-960.webp",
-        "width": 960
       }
     ]
   },
@@ -2746,34 +1194,8 @@
     "height": 639,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/small-biz-site/home-prototype-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/home-prototype-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/small-biz-site/home-prototype-1320.webp",
         "width": 1320
-      }
-    ]
-  },
-  "/assets/img/projects/small-biz-site/illustration.webp": {
-    "width": 1672,
-    "height": 941,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/illustration-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/illustration-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/illustration-1440.webp",
-        "width": 1440
       }
     ]
   },
@@ -2781,14 +1203,6 @@
     "width": 1053,
     "height": 865,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/live-home-after-css-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/live-home-after-css-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/small-biz-site/live-home-after-css-1053.webp",
         "width": 1053
@@ -2800,22 +1214,6 @@
     "height": 1646,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/small-biz-site/live-home-before-css-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/live-home-before-css-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/live-home-before-css-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/live-home-before-css-2000.webp",
-        "width": 2000
-      },
-      {
         "src": "/assets/img/variants/projects/small-biz-site/live-home-before-css-2506.webp",
         "width": 2506
       }
@@ -2825,14 +1223,6 @@
     "width": 1403,
     "height": 936,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/logo-evolution-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/logo-evolution-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/small-biz-site/logo-evolution-1403.webp",
         "width": 1403
@@ -2844,14 +1234,6 @@
     "height": 849,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/small-biz-site/old-about-page-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/old-about-page-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/small-biz-site/old-about-page-1132.webp",
         "width": 1132
       }
@@ -2861,14 +1243,6 @@
     "width": 1293,
     "height": 849,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/old-reservation-page-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/old-reservation-page-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/small-biz-site/old-reservation-page-1293.webp",
         "width": 1293
@@ -2880,18 +1254,6 @@
     "height": 1126,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/small-biz-site/revision-requests-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/revision-requests-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/revision-requests-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/small-biz-site/revision-requests-1922.webp",
         "width": 1922
       }
@@ -2901,14 +1263,6 @@
     "width": 1000,
     "height": 445,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/token-specimen-dark-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/token-specimen-dark-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/small-biz-site/token-specimen-dark-1000.webp",
         "width": 1000
@@ -2920,14 +1274,6 @@
     "height": 689,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/small-biz-site/trello-launch-board-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/trello-launch-board-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/small-biz-site/trello-launch-board-1161.webp",
         "width": 1161
       }
@@ -2937,22 +1283,6 @@
     "width": 2400,
     "height": 1752,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/validation-round-1-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/validation-round-1-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/validation-round-1-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/validation-round-1-2000.webp",
-        "width": 2000
-      },
       {
         "src": "/assets/img/variants/projects/small-biz-site/validation-round-1-2400.webp",
         "width": 2400
@@ -2964,22 +1294,6 @@
     "height": 2652,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/small-biz-site/validation-round-2-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/validation-round-2-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/validation-round-2-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/small-biz-site/validation-round-2-2000.webp",
-        "width": 2000
-      },
-      {
         "src": "/assets/img/variants/projects/small-biz-site/validation-round-2-2400.webp",
         "width": 2400
       }
@@ -2989,10 +1303,6 @@
     "width": 946,
     "height": 775,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/box-model-wireframes-480.webp",
-        "width": 480
-      },
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/box-model-wireframes-946.webp",
         "width": 946
@@ -3004,18 +1314,6 @@
     "height": 778,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/cart-placeholder-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/cart-placeholder-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/cart-placeholder-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/cart-placeholder-1478.webp",
         "width": 1478
       }
@@ -3026,62 +1324,8 @@
     "height": 2608,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/checkout-flow-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/checkout-flow-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/checkout-flow-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/checkout-flow-2000.webp",
-        "width": 2000
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/checkout-flow-2540.webp",
         "width": 2540
-      }
-    ]
-  },
-  "/assets/img/projects/ux-wireframe-relaunch/hero-1-mobile.webp": {
-    "width": 725,
-    "height": 1568,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/hero-1-mobile-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/projects/ux-wireframe-relaunch/hero-2-desktop.webp": {
-    "width": 1390,
-    "height": 868,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/hero-2-desktop-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/hero-2-desktop-960.webp",
-        "width": 960
-      }
-    ]
-  },
-  "/assets/img/projects/ux-wireframe-relaunch/hero-3-desktop.webp": {
-    "width": 1390,
-    "height": 868,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/hero-3-desktop-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/hero-3-desktop-960.webp",
-        "width": 960
       }
     ]
   },
@@ -3090,42 +1334,8 @@
     "height": 4563,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/home-layout-patterns-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/home-layout-patterns-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/home-layout-patterns-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/home-layout-patterns-2000.webp",
-        "width": 2000
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/home-layout-patterns-2231.webp",
         "width": 2231
-      }
-    ]
-  },
-  "/assets/img/projects/ux-wireframe-relaunch/illustration.webp": {
-    "width": 1672,
-    "height": 941,
-    "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/illustration-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/illustration-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/illustration-1440.webp",
-        "width": 1440
       }
     ]
   },
@@ -3133,14 +1343,6 @@
     "width": 1418,
     "height": 1691,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/ircoder-product-page-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/ircoder-product-page-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/ircoder-product-page-1418.webp",
         "width": 1418
@@ -3152,14 +1354,6 @@
     "height": 2892,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/jira-gantt-2021-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/jira-gantt-2021-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/jira-gantt-2021-1215.webp",
         "width": 1215
       }
@@ -3169,14 +1363,6 @@
     "width": 1403,
     "height": 936,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/lms-lesson-html-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/lms-lesson-html-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/lms-lesson-html-1403.webp",
         "width": 1403
@@ -3188,22 +1374,6 @@
     "height": 3024,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/logo-variations-print-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/logo-variations-print-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/logo-variations-print-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/logo-variations-print-2000.webp",
-        "width": 2000
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/logo-variations-print-4032.webp",
         "width": 4032
       }
@@ -3213,10 +1383,6 @@
     "width": 848,
     "height": 866,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/maintenance-page-480.webp",
-        "width": 480
-      },
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/maintenance-page-848.webp",
         "width": 848
@@ -3228,14 +1394,6 @@
     "height": 921,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/old-website-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/old-website-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/old-website-1151.webp",
         "width": 1151
       }
@@ -3245,18 +1403,6 @@
     "width": 1752,
     "height": 1947,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/page-templates-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/page-templates-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/page-templates-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/page-templates-1752.webp",
         "width": 1752
@@ -3268,10 +1414,6 @@
     "height": 490,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/paper-wireframes-480.webp",
-        "width": 480
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/paper-wireframes-912.webp",
         "width": 912
       }
@@ -3281,22 +1423,6 @@
     "width": 4544,
     "height": 3936,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/roadmap-2023-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/roadmap-2023-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/roadmap-2023-1440.webp",
-        "width": 1440
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/roadmap-2023-2000.webp",
-        "width": 2000
-      },
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/roadmap-2023-4544.webp",
         "width": 4544
@@ -3308,10 +1434,6 @@
     "height": 624,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/sitemap-compare-480.webp",
-        "width": 480
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/sitemap-compare-897.webp",
         "width": 897
       }
@@ -3321,14 +1443,6 @@
     "width": 1268,
     "height": 517,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/sitemap-tree-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/sitemap-tree-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/sitemap-tree-1268.webp",
         "width": 1268
@@ -3340,18 +1454,6 @@
     "height": 1080,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/slide-home-1-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/slide-home-1-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/slide-home-1-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/slide-home-1-1920.webp",
         "width": 1920
       }
@@ -3361,18 +1463,6 @@
     "width": 1920,
     "height": 1080,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/slide-home-2-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/slide-home-2-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/slide-home-2-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/slide-home-2-1920.webp",
         "width": 1920
@@ -3384,18 +1474,6 @@
     "height": 1080,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/slide-navigation-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/slide-navigation-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/slide-navigation-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/slide-navigation-1920.webp",
         "width": 1920
       }
@@ -3405,14 +1483,6 @@
     "width": 1137,
     "height": 1098,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/talentlms-course-page-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/talentlms-course-page-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/talentlms-course-page-1137.webp",
         "width": 1137
@@ -3424,18 +1494,6 @@
     "height": 1668,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/usability-results-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/usability-results-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/usability-results-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/usability-results-2000.webp",
         "width": 2000
       }
@@ -3445,18 +1503,6 @@
     "width": 2000,
     "height": 2340,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/usability-round-1-vs-2-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/usability-round-1-vs-2-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/usability-round-1-vs-2-1440.webp",
-        "width": 1440
-      },
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/usability-round-1-vs-2-2000.webp",
         "width": 2000
@@ -3468,14 +1514,6 @@
     "height": 639,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/vendor-printouts-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/vendor-printouts-960.webp",
-        "width": 960
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/vendor-printouts-975.webp",
         "width": 975
       }
@@ -3486,18 +1524,6 @@
     "height": 1524,
     "variants": [
       {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/website-generations-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/website-generations-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/website-generations-1440.webp",
-        "width": 1440
-      },
-      {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/website-generations-1575.webp",
         "width": 1575
       }
@@ -3507,14 +1533,6 @@
     "width": 1331,
     "height": 1161,
     "variants": [
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/wordpress-about-page-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/wordpress-about-page-960.webp",
-        "width": 960
-      },
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/wordpress-about-page-1331.webp",
         "width": 1331

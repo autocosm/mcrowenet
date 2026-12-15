@@ -54,17 +54,18 @@ a program already installed on your computer.
 | Command | What it does |
 | --- | --- |
 | `npm run new:post -- "Title"` | Starts a post: `content/posts/yyyymmdd_<slug>/` with `index.json` (draft) and `body.md`. `--date 2026-12-20` and `--slug short-name` are optional |
-| `npm run images` | Makes WebP copies of the images in `src/assets/img/` at 480, 960, 1440 and 2000 px wide (never wider than the original) into `src/assets/img/variants/`, and lists them in `src/assets/img/images.json`. Needs ImageMagick (`magick` or `convert`), libwebp (`cwebp`) or FFmpeg; on a Mac, `brew install webp`. Run it after adding or changing images and commit both. `--force` remakes all, `--clean` removes them |
+| `npm run images` | Makes a full-size WebP copy of each PNG and JPEG in `src/assets/img/` (lossless for PNG, so screenshots stay pixel-exact for zooming; quality 90 for JPEG) into `src/assets/img/variants/`, and lists them in `src/assets/img/images.json`. Needs ImageMagick (`magick` or `convert`), libwebp (`cwebp`) or FFmpeg; on a Mac, `brew install webp`. Run it after adding or changing images and commit both. `--force` remakes all, `--clean` removes them, `--widths 960,1600` also makes narrower copies |
 | `npm run og` | Renders the link-preview images in `src/assets/img/og/` with your local Chrome |
 | `npm run fetch:webflow` | Downloads images that still load from Webflow's CDN into `src/assets/img/` and points the content at the copies |
 | `npm run import:webflow` | Webflow CMS export -> `content/` |
 
-**How images become responsive:** the build reads `images.json` and gives
-each `<img>` whose `src` it lists a `srcset` of the WebP variants and a
-`sizes` (`auto` for lazy images, else `100vw`; set `sizes` or
-`data-sizes="…"` on the tag to override). The original file stays as `src`,
-so nothing breaks without the variants. An `<img>` with its own `srcset`
-is left alone.
+**How images use the WebP copies:** the build reads `images.json` and gives
+each `<img>` whose `src` it lists `srcset="<copy>.webp"`: same pixels, fewer
+bytes, so layout and the image viewer's zoom are unchanged. The original
+stays as `src`. Narrower copies (`--widths`) are used only on tags that set
+`sizes` or `data-sizes="…"`, because a `sizes` guess changes how wide an
+image renders when CSS doesn't size it. An `<img>` with its own `srcset` is
+left alone.
 
 ## Publish it
 

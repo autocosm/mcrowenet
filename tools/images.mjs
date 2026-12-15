@@ -7,17 +7,20 @@
 //   npm run images -- --force      remake every variant
 //   npm run images -- --dry-run    list what it would make
 //   npm run images -- --clean      delete variants/ and images.json
-//   npm run images -- --quality 75 WebP quality (default 80)
+//   npm run images -- --quality 85 lossy WebP quality for JPEG sources (default 90)
+//   npm run images -- --widths 960,1600
+//                                  also make narrower copies (used only on <img>
+//                                  tags that set sizes or data-sizes)
 //
 // Encoders, the first one found on PATH: ImageMagick 7 (`magick`),
 // ImageMagick 6 (`convert`), libwebp (`cwebp`), FFmpeg (`ffmpeg`).
 // macOS: `brew install webp` (cwebp) or `brew install imagemagick`.
 // Windows: `winget install ImageMagick.ImageMagick`.
 //
-// For each PNG, JPEG or WebP in src/assets/img/ (not og/, brand/, icons/ or
-// variants/), it writes WebP copies at 480, 960, 1440 and 2000 px wide,
-// skipping any width that isn't smaller than the original, plus a
-// full-width WebP when the original isn't one. Files go to
+// For each PNG or JPEG in src/assets/img/ (not og/, brand/, icons/ or
+// variants/), it writes one WebP at the original's full pixel size: lossless
+// for PNG (screenshots stay pixel-exact for zooming in), quality 90 for JPEG.
+// It's kept only if it's smaller than the original. Files go to
 // src/assets/img/variants/<same path>/<name>-<width>.webp, and
 // src/assets/img/images.json lists them. Commit both. The build reads
 // images.json and adds srcset/sizes (tools/lib/images.mjs). Originals are
@@ -29,18 +32,25 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { MANIFEST, VARIANTS_DIR, imageSize, loadManifest } from "./lib/images.mjs";
 
+const args = process.argv.slice(2);
+function args0(name) {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 ? String(args[i + 1] || "").split(",").map(Number).filter((n) => n > 0) : [];
+}
+
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const IMG = path.join(ROOT, "src/assets/img");
 const OUT = path.join(IMG, VARIANTS_DIR);
 const MANIFEST_FILE = path.join(IMG, MANIFEST);
-const WIDTHS = [480, 960, 1440, 2000];
+// Narrower copies are opt-in (--widths): case study images are inspected
+// with the zoom viewer, so full resolution is the default.
+const WIDTHS = args0("widths");
 const SKIP_DIRS = new Set(["og", "brand", "icons", VARIANTS_DIR]);
 // Below this, a variant saves too little to be worth a request's worth of markup.
 const MIN_BYTES = 40 * 1024;
 
-const args = process.argv.slice(2);
 const has = (f) => args.includes(`--${f}`);
-const quality = Number(args.includes("--quality") ? args[args.indexOf("--quality") + 1] : 80);
+const quality = Number(args.includes("--quality") ? args[args.indexOf("--quality") + 1] : 90);
 
 if (has("clean")) {
   fs.rmSync(OUT, { recursive: true, force: true });
@@ -51,15 +61,17 @@ if (has("clean")) {
 
 // ------------------------------------------------------------ encoder
 
+const lossless = (file) => /\.png$/i.test(file);
 const onPath = (cmd) => spawnSync(cmd, ["-version"], { stdio: "ignore" }).error === undefined;
 
 function findEncoder() {
-  if (onPath("magick")) return { name: "ImageMagick 7", run: (i, o, w) => ["magick", [`${i}[0]`, "-resize", `${w}x>`, "-strip", "-quality", String(quality), "-define", "webp:method=6", o]] };
+  const im = (cmd) => (i, o, w) => [cmd, [`${i}[0]`, "-resize", `${w}x>`, "-strip", ...(lossless(i) ? ["-define", "webp:lossless=true", "-quality", "100"] : ["-quality", String(quality)]), "-define", "webp:method=6", o]];
+  if (onPath("magick")) return { name: "ImageMagick 7", run: im("magick") };
   // `convert` on Windows is a disk tool, so check that this one is ImageMagick.
   const im6 = spawnSync("convert", ["-version"], { encoding: "utf8" });
-  if (!im6.error && /ImageMagick/.test(im6.stdout)) return { name: "ImageMagick 6", run: (i, o, w) => ["convert", [`${i}[0]`, "-resize", `${w}x>`, "-strip", "-quality", String(quality), "-define", "webp:method=6", o]] };
-  if (spawnSync("cwebp", ["-version"], { stdio: "ignore" }).error === undefined) return { name: "cwebp", run: (i, o, w, full) => ["cwebp", ["-quiet", "-q", String(quality), "-m", "6", "-metadata", "none", ...(full ? [] : ["-resize", String(w), "0"]), i, "-o", o]] };
-  if (onPath("ffmpeg")) return { name: "FFmpeg", run: (i, o, w) => ["ffmpeg", ["-v", "error", "-y", "-i", i, "-vf", `scale='min(${w},iw)':-2`, "-frames:v", "1", "-c:v", "libwebp", "-quality", String(quality), o]] };
+  if (!im6.error && /ImageMagick/.test(im6.stdout)) return { name: "ImageMagick 6", run: im("convert") };
+  if (spawnSync("cwebp", ["-version"], { stdio: "ignore" }).error === undefined) return { name: "cwebp", run: (i, o, w, full) => ["cwebp", ["-quiet", ...(lossless(i) ? ["-lossless", "-z", "9"] : ["-q", String(quality)]), "-m", "6", "-metadata", "none", ...(full ? [] : ["-resize", String(w), "0"]), i, "-o", o]] };
+  if (onPath("ffmpeg")) return { name: "FFmpeg", run: (i, o, w) => ["ffmpeg", ["-v", "error", "-y", "-i", i, "-vf", `scale='min(${w},iw)':-2`, "-frames:v", "1", "-c:v", "libwebp", ...(lossless(i) ? ["-lossless", "1"] : ["-quality", String(quality)]), o]] };
   return null;
 }
 
@@ -70,7 +82,7 @@ function walk(dir) {
     if (e.name.startsWith(".")) return [];
     const full = path.join(dir, e.name);
     if (e.isDirectory()) return dir === IMG && SKIP_DIRS.has(e.name) ? [] : walk(full);
-    return /\.(png|jpe?g|webp)$/i.test(e.name) ? [full] : [];
+    return /\.(png|jpe?g)$/i.test(e.name) ? [full] : [];
   });
 }
 
@@ -83,9 +95,8 @@ function plan(file) {
   if (bytes < MIN_BYTES) return { file, skip: "small file" };
   const rel = path.relative(IMG, file);
   const base = path.join(OUT, path.dirname(rel), path.basename(rel, path.extname(rel)));
-  const isWebp = /\.webp$/i.test(file);
   const widths = WIDTHS.filter((w) => w < size.width);
-  if (!isWebp) widths.push(size.width);
+  widths.push(size.width);
   return { file, size, outputs: widths.map((w) => ({ width: w, out: `${base}-${w}.webp`, full: w === size.width })) };
 }
 
