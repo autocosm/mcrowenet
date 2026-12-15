@@ -105,7 +105,6 @@
   margin-bottom: 0;
 }
 
-}
 
 .work_item {
   display: flex;
@@ -120,7 +119,6 @@
   grid-column-gap: var(--space-5);
 }
 
-}
 
 .principle_card {
   background-image: linear-gradient(180deg,var(--color-surface-hi),var(--color-surface));
@@ -180,9 +178,7 @@
   margin-top: var(--space-6);
 }
 
-}
 
-}
 
 .avatar_img {
   display: block;
@@ -205,7 +201,6 @@
   border-color: transparent;
 }
 
-}
 
 .glance_header {
   display: flex;
@@ -216,7 +211,6 @@
   border-bottom: 1px solid var(--color-line);
 }
 
-}
 
 .avatar {
   display: flex;
@@ -250,7 +244,6 @@
   border-top: 1px solid var(--color-line);
 }
 
-}
 
 .section_hero {
   position: relative;
@@ -269,7 +262,6 @@
   row-gap: var(--space-7);
 }
 
-}
 
 .section_work {
   padding-top: var(--space-9);
@@ -282,9 +274,7 @@
   row-gap: var(--space-4);
 }
 
-}
 
-}
 
 .glance_name {
   line-height: 1.2;
