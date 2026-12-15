@@ -53,10 +53,11 @@ const attrOf = (tag, name) => {
  */
 export function responsiveImages(html, manifest) {
   if (!manifest || !Object.keys(manifest).length) return html;
-  return html.replace(/<img\b[^>]*>/gi, (tag) => {
-    if (/\ssrcset\s*=/i.test(tag)) return tag;
-    const src = attrOf(tag, "src");
+  return html.replace(/<img\b[^>]*>/gi, (raw) => {
+    const src = attrOf(raw, "src");
     const entry = src && manifest[src.split(/[?#]/)[0]];
+    const tag = withSize(raw, entry);
+    if (/\ssrcset\s*=/i.test(tag)) return tag;
     if (!entry?.variants?.length) return tag;
     const sizes = attrOf(tag, "sizes") || attrOf(tag, "data-sizes");
     const full = entry.variants.find((v) => v.width === entry.width);
@@ -76,6 +77,20 @@ export function responsiveImages(html, manifest) {
       .replace(/\sdata-sizes\s*=\s*"[^"]*"/i, "")
       .replace(/(\ssrc\s*=\s*"[^"]*")/i, `$1 srcset="${srcset}"${addSizes}`);
   });
+}
+
+/**
+ * A lazy <img> with no width/height gets its pixel size from the manifest, so
+ * the browser reserves its box (the reset's `height: auto` keeps the aspect
+ * ratio) before the file loads. Without it, images that load during a jump
+ * to a case study chapter push the chapter down and the jump falls short.
+ * CSS that sizes the image still wins; the attributes only set the ratio.
+ */
+function withSize(tag, entry) {
+  if (!entry?.width || !entry?.height) return tag;
+  if (!/\sloading\s*=\s*"lazy"/i.test(tag)) return tag;
+  if (/\s(width|height)\s*=/i.test(tag)) return tag;
+  return tag.replace(/^<img\b/i, `<img width="${entry.width}" height="${entry.height}"`);
 }
 
 /** Pixel size of a PNG, JPEG, GIF or WebP file, from its header. Null if unknown. */
