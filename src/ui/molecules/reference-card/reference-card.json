@@ -1,0 +1,21 @@
+{
+  "level": "molecule",
+  "description": "One reference (testimonial) on a case study: quote, portrait, name linked to LinkedIn in a new tab, and their relationship to the project.",
+  "props": {
+    "reference": {
+      "type": "object",
+      "required": true,
+      "note": "A content/references item plus the project's relationship: { name, linkedin?, photo{src,alt}, body[], relationship }"
+    }
+  },
+  "examples": [
+    {
+      "reference": {
+        "name": "Alex Rivera",
+        "relationship": "Product Director",
+        "linkedin": "https://www.linkedin.com/",
+        "body": ["Michael turned a tangle of requirements into a system the whole team could use."]
+      }
+    }
+  ]
+}

@@ -17,6 +17,6 @@ export default ({ project: p }, { db }) => {
     outcomes: outcomes.map((o) => ({ value: o.value, label: o.label, method: o.method })),
     metricCount: outcomes.length || 1,
     differentiator: p.differentiator,
-    topics: m.topics.map((t) => ({ name: t.name, icon: t.icons?.default?.src })),
+    topics: m.topics.map((t) => ({ name: t.name, icon: t.icon })),
   };
 };

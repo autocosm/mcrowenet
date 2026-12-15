@@ -110,6 +110,12 @@
       "outcomeShort": "The CMS model made content edits easy and improved SEO. Less manual work is needed to book a guest."
     }
   ],
+  "references": [
+    {
+      "name": "Steve Wooten",
+      "relationship": "Owner"
+    }
+  ],
   "sections": {
     "overview": "0-overview.md",
     "problem": "1-problem.md",

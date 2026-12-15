@@ -20,4 +20,14 @@
       </div>
     </div>
   {{/if}}
+  {{#if references}}
+    <div class="case-references">
+      <h3 class="case-subhead">In their words</h3>
+      <div class="reference_list">
+        {{#each references}}
+          {{> molecules/reference-card reference=reference}}
+        {{/each}}
+      </div>
+    </div>
+  {{/if}}
 </section>

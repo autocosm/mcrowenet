@@ -1,0 +1,18 @@
+<figure class="reference_card">
+  <blockquote class="reference_quote">
+    {{#each paragraphs}}
+      <p>{{ text }}</p>
+    {{/each}}
+  </blockquote>
+  <figcaption class="reference_by">
+    {{#if photo}}<img class="reference_photo" src="{{ photo }}" alt="" width="56" height="56" loading="lazy" decoding="async">{{/if}}
+    <span class="reference_who">
+      {{#if href}}
+        <a class="reference_name" href="{{ href }}" target="_blank" rel="noopener">{{ name }}<span class="reference_ext" aria-hidden="true"></span><span class="visually-hidden"> on LinkedIn (opens in a new tab)</span></a>
+      {{else}}
+        <span class="reference_name">{{ name }}</span>
+      {{/if}}
+      {{#if relationship}}<span class="reference_role">{{ relationship }}</span>{{/if}}
+    </span>
+  </figcaption>
+</figure>

@@ -1538,5 +1538,25 @@
         "width": 1331
       }
     ]
+  },
+  "/assets/img/references/david-lewis.jpg": {
+    "width": 500,
+    "height": 500,
+    "variants": [
+      {
+        "src": "/assets/img/variants/references/david-lewis-500.webp",
+        "width": 500
+      }
+    ]
+  },
+  "/assets/img/references/patrick-bennett.jpg": {
+    "width": 800,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/assets/img/variants/references/patrick-bennett-800.webp",
+        "width": 800
+      }
+    ]
   }
 }

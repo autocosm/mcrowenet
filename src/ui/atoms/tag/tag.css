@@ -9,6 +9,12 @@
   object-fit: contain;
 }
 
+/* One SVG per topic (content/topics/<slug>.json `icon`). The Webflow
+   "faded" (30%) variant is this, not a second file. */
+.tag_icon.is-faded {
+  opacity: 0.3;
+}
+
 .tag {
   display: inline-block;
   font-weight: 500;

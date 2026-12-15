@@ -13,7 +13,7 @@
  * Not ported from the same head code: the floating "chapter-nav" dot rail.
  * Its script looks for #section1–#section8, which the live template no
  * longer has, so it never rendered on mcrowe.net. The sticky subnav does
- * that job. The original is in reference/webflow/.
+ * that job. The original is in refs/webflow/.
  */
 
 .rte-image-viewer__caption .ba-compare_zoom-label {

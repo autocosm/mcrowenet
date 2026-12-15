@@ -106,6 +106,12 @@
       "outcomeShort": "By delegating ownership, devs no longer bottleneck updates or releases for even small content updates."
     }
   ],
+  "references": [
+    {
+      "name": "Belinda Stanley-Majors",
+      "relationship": "Principal"
+    }
+  ],
   "sections": {
     "overview": "0-overview.md",
     "problem": "1-problem.md",

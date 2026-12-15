@@ -1,5 +1,5 @@
 // Design system page. Ported from the Webflow /design-system closing embed
-// (reference/webflow/design-system-footer.js) and the parts of System/Script
+// (refs/webflow/design-system-footer.js) and the parts of System/Script
 // the specimens need: copy chips, JSON blocks, the lens and toast demos, the
 // contents scrollspy, stacked tables, the accent hue demo and color ramps.
 import { say } from "../../molecules/toast/toast.js";
