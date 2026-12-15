@@ -7,7 +7,10 @@
 //       <slug>/index.json          an item with rich text: its fields, plus
 //       <slug>/<field>.md          one Markdown file per rich text field
 //
-// An item's slug is its file or folder name. In an item's JSON, a string
+// An item's slug is its file or folder name, minus an optional date prefix:
+// "20261212_building-this-portfolio" has the slug "building-this-portfolio"
+// and keeps "20261212" as `filedAs` (posts require it; see DATED below).
+// In an item's JSON, a string
 // value that names a .md file ("problem": "problem.md") is replaced at build
 // time by that file, rendered to HTML. The path is relative to the JSON file.
 
@@ -18,6 +21,13 @@ import { htmlToMarkdown } from "./html-to-markdown.mjs";
 import { normalizeEmbeds } from "./embeds.mjs";
 
 const MD_REF = /^[\w./-]+\.md$/;
+
+// yyyymmdd_ prefix that makes a folder listing sort by date.
+const DATE_PREFIX = /^(\d{8})_(.+)$/;
+
+// Collections whose items must be named yyyymmdd_<slug>, with the prefix
+// matching the item's `date` field.
+const DATED = new Set(["posts"]);
 
 const camel = (name) => name.replace(/-(\w)/g, (_, c) => c.toUpperCase());
 
@@ -49,12 +59,19 @@ function resolveMarkdown(value, dir, file) {
   return value;
 }
 
-function loadItem(file, slug) {
+function loadItem(file, name, collection) {
   const data = readJSON(file);
+  const m = name.match(DATE_PREFIX);
+  const slug = m ? m[2] : name;
+  if (DATED.has(collection)) {
+    const want = String(data.date || "").replace(/-/g, "");
+    if (!m) throw new Error(`${file}: ${collection} are named yyyymmdd_<slug> so the folder sorts by date. Rename "${name}" to "${want || "yyyymmdd"}_${name}".`);
+    if (want && m[1] !== want) throw new Error(`${file}: the name starts ${m[1]} but "date" is ${data.date}. Make them match.`);
+  }
   if (data.slug && data.slug !== slug) {
     throw new Error(`${file}: "slug" is "${data.slug}" but the file is named for "${slug}". The name sets the slug; remove "slug" or rename.`);
   }
-  return { slug, ...resolveMarkdown(data, path.dirname(file), file) };
+  return { slug, ...(m && { filedAs: m[1] }), ...resolveMarkdown(data, path.dirname(file), file) };
 }
 
 /**
@@ -74,8 +91,8 @@ export function loadContent(dir) {
       const items = [];
       for (const it of fs.readdirSync(full, { withFileTypes: true })) {
         if (it.name.startsWith(".") || it.name.startsWith("_")) continue;
-        if (it.isFile() && it.name.endsWith(".json")) items.push(loadItem(path.join(full, it.name), it.name.slice(0, -5)));
-        else if (it.isDirectory() && fs.existsSync(path.join(full, it.name, "index.json"))) items.push(loadItem(path.join(full, it.name, "index.json"), it.name));
+        if (it.isFile() && it.name.endsWith(".json")) items.push(loadItem(path.join(full, it.name), it.name.slice(0, -5), entry.name));
+        else if (it.isDirectory() && fs.existsSync(path.join(full, it.name, "index.json"))) items.push(loadItem(path.join(full, it.name, "index.json"), it.name, entry.name));
       }
       const seen = new Set();
       for (const item of items) {

@@ -4,6 +4,10 @@
 //   node tools/build.mjs                    site served from /
 //   node tools/build.mjs --base /mcrowenet  site served from a sub-path (GitHub Pages project site)
 //   node tools/build.mjs --out public_html  another output folder
+//   node tools/build.mjs --site-url https://autocosm.github.io/mcrowenet
+//                                           absolute URL of the host serving this
+//                                           build, for link previews (og:image, og:url);
+//                                           canonical links stay on site.json `url`
 //
 // What it does, in order:
 //
@@ -20,7 +24,9 @@
 //      exports `collection`).
 //   4. Replaces component tags (<site-header></site-header>…) with the
 //      component's HTML, and {{ site.x }} with values.
-//   5. Wraps each page in src/ui/templates/layout/layout.mjs and writes it
+//   5. Wraps each page in src/ui/templates/layout/layout.mjs, gives images
+//      listed in src/assets/img/images.json a srcset of their WebP variants
+//      (made beforehand by tools/images.mjs, not by the build), and writes it
 //      out, plus sitemap.xml and llms.txt. With --base, root-relative URLs
 //      get the prefix.
 //
@@ -32,6 +38,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { performance } from "node:perf_hooks";
 import { loadContent } from "./lib/content.mjs";
 import { loadUi } from "./lib/ui.mjs";
+import { MANIFEST, loadManifest, responsiveImages } from "./lib/images.mjs";
+import { specimens } from "./lib/specimens.mjs";
 import { indent } from "../src/lib/html.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -84,7 +92,7 @@ const listOf = (v) => (Array.isArray(v) ? v : String(v || "").split(/[\s,]+/).fi
 function copyAssets(out) {
   let count = 0;
   for (const f of walk(DIR.assets)) {
-    if (f.endsWith("README.md")) continue;
+    if (f.endsWith("README.md") || f === `img/${MANIFEST}`) continue;
     const to = path.join(out, "assets", f);
     fs.mkdirSync(path.dirname(to), { recursive: true });
     fs.copyFileSync(path.join(DIR.assets, f), to);
@@ -158,12 +166,23 @@ function interpolate(text, ctx, where) {
 
 // ---------------------------------------------------------------- URLs
 
-/** Prefix root-relative URLs (href="/x", src="/x", url(/x)) with the base path. */
-function withBase(text, base) {
+// Attributes that hold one URL. A new URL-bearing attribute goes here (and
+// nowhere else): withBase prefixes it, and tools/check.mjs checks it.
+// `content` is not here: meta tags carry absolute URLs (lib/seo.mjs `live`).
+export const URL_ATTRS = ["href", "src", "action", "formaction", "poster", "data", "data-src", "data-href", "data-poster", "xlink:href"];
+// Attributes that hold a comma-separated list of "url descriptor" entries.
+export const URL_LIST_ATTRS = ["srcset", "imagesrcset", "data-srcset"];
+
+const esc = (s) => s.replace(/[-:]/g, (c) => `\\${c}`);
+const ONE_URL = new RegExp(`(\\s(?:${URL_ATTRS.map(esc).join("|")})\\s*=\\s*)(["'])\\/(?!\\/)`, "gi");
+const URL_LIST = new RegExp(`(\\s(?:${URL_LIST_ATTRS.map(esc).join("|")})\\s*=\\s*)(["'])([^"']*)\\2`, "gi");
+
+/** Prefix root-relative URLs (URL_ATTRS, URL_LIST_ATTRS, CSS url()) with the base path. */
+export function withBase(text, base) {
   if (!base) return text;
   return text
-    .replace(/(\s(?:href|src|action|poster|data-src)\s*=\s*)(["'])\/(?!\/)/gi, `$1$2${base}/`)
-    .replace(/(\ssrcset\s*=\s*)(["'])([^"']*)\2/gi, (all, attr, q, list) => `${attr}${q}${list.replace(/(^|,\s*)\/(?!\/)/g, `$1${base}/`)}${q}`)
+    .replace(ONE_URL, `$1$2${base}/`)
+    .replace(URL_LIST, (all, attr, q, list) => `${attr}${q}${list.replace(/(^|,\s*)\/(?!\/)/g, `$1${base}/`)}${q}`)
     .replace(/url\(\s*(["']?)\/(?!\/)/gi, `url($1${base}/`);
 }
 
@@ -198,21 +217,28 @@ function checkLinks(out, pages, base) {
 
 // ---------------------------------------------------------------- build
 
-export async function build({ base = "", out = path.join(ROOT, "dist") } = {}) {
+export async function build({ base = "", out = path.join(ROOT, "dist"), siteUrl = "" } = {}) {
   const t0 = performance.now();
   base = base.replace(/\/+$/, "");
   if (base && !base.startsWith("/")) base = `/${base}`;
 
   const db = loadContent(DIR.content);
-  const site = db.site;
-  if (!site) throw new Error("content/site.json is missing");
+  if (!db.site) throw new Error("content/site.json is missing");
+  // deployUrl: where this build is served, for link previews (lib/seo.mjs `live`).
+  if (siteUrl && !/^https?:\/\/[^/]+/.test(siteUrl)) throw new Error(`--site-url must be an absolute URL, got "${siteUrl}"`);
+  const site = (db.site = { ...db.site, deployUrl: siteUrl.replace(/\/+$/, "") || db.site.url });
 
   const ui = await loadUi(DIR.ui);
 
   fs.rmSync(out, { recursive: true, force: true });
   const assetCount = copyAssets(out) + writeUi(out, ui);
 
+  // WebP variants made by tools/images.mjs (optional): srcset/sizes on <img>.
+  const images = loadManifest(path.join(DIR.assets, "img", MANIFEST));
+
   const components = ui.tags();
+  // Built in: the design system page's specimens, generated from the contracts.
+  components.set("ui-specimens", (attrs, ctx) => specimens(ui, ctx));
   const layout = (await importFresh(path.join(DIR.ui, "templates/layout/layout.mjs"))).default;
   const pages = [];
 
@@ -263,7 +289,7 @@ export async function build({ base = "", out = path.join(ROOT, "dist") } = {}) {
   for (const page of pages) {
     const ctx = { site, db, page };
     const body = expandComponents(page.body, components, ctx, page.source);
-    const doc = String(layout({ ...page, body }, ctx));
+    const doc = responsiveImages(String(layout({ ...page, body }, ctx)), images);
     write(path.join(out, outputFile(page.path)), withBase(doc, base));
   }
   if (base) {
@@ -337,9 +363,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     return eq ? eq.slice(name.length + 3) : undefined;
   };
   const base = opt("base") ?? process.env.BASE_PATH ?? "";
+  const siteUrl = opt("site-url") ?? process.env.SITE_URL ?? "";
   const out = opt("out") ? path.resolve(opt("out")) : path.join(ROOT, "dist");
   try {
-    const r = await build({ base, out });
+    const r = await build({ base, out, siteUrl });
     for (const w of r.warnings) console.warn(`  warning: ${w}`);
     console.log(`Built ${r.pages} pages and ${r.assets} assets into ${path.relative(process.cwd(), r.out) || "."}/${r.base ? ` for ${r.base}/` : ""} in ${r.ms} ms`);
   } catch (err) {

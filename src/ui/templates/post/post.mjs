@@ -4,14 +4,13 @@
 // Glue only, like case-study.mjs: the parts are components rendered with
 // ui(name, props):
 //
-//   organisms/subnav        "In this post" contents (h2s) with reading progress
 //   organisms/post-header   aurora band, title, summary, post-meta, hero image
 //   organisms/rich-text     the body (styles + behaviour; markup is Markdown)
 //   organisms/case-row      the post's related case study, full width
 //   organisms/post-card     next / previous post (compact)
 
 import { html, raw } from "../../../lib/html.mjs";
-import { abs, ids } from "../../../lib/seo.mjs";
+import { abs, ids, live } from "../../../lib/seo.mjs";
 import { figuresOf, headingsOf, pick, postProject, postHue, postUrl, publishedPosts } from "../../../lib/cms.mjs";
 
 export const collection = "posts";
@@ -50,7 +49,7 @@ export default function render(p, { db, site, ui }) {
         datePublished: p.date,
         dateModified: p.updated || p.date,
         mainEntityOfPage: { "@id": `${url}#webpage` },
-        image: abs(site, p.image?.src || site.ogImage),
+        image: live(site, p.image?.src || site.ogImage),
         author: { "@id": ids(site).person },
         publisher: { "@id": ids(site).person },
         keywords: tags.join(", "),
@@ -73,13 +72,12 @@ export default function render(p, { db, site, ui }) {
   <a class="visually-hidden" href="#main">Skip to content</a>
   <div class="page-wrapper post-page post-scope" id="top" style="--post-hue: ${hue};">
     <site-header></site-header>
-    ${body.items.length > 1 && ui("organisms/subnav", { label: "In this post", items: body.items })}
     <main class="main-wrapper" id="main">
       ${ui("organisms/post-header", { post: p, hue })}
       <section class="post-body_component">
         <div class="padding-global">
           <div class="container-large">
-            <article class="post-body_main case-prose w-richtext" data-read-target>${raw(body.html)}</article>
+            <article class="post-body_main case-prose w-richtext">${raw(body.html)}</article>
             <aside class="post-signoff" aria-label="About the author">
               <img class="post-signoff_avatar" src="${site.person.image}" alt="" width="64" height="64" loading="lazy">
               <div>

@@ -15,8 +15,23 @@
 // Every page gets the WebSite and Person nodes, so other nodes can point at
 // them by @id instead of repeating the person.
 
-/** Absolute URL on the canonical host. */
+/** Absolute URL on the canonical host (site.json `url`): canonical, sitemap, @ids. */
 export const abs = (site, u) => (!u ? "" : /^https?:\/\//.test(u) ? u : `${site.url}${u.startsWith("/") ? "" : "/"}${u}`);
+
+/**
+ * Absolute URL on the host that serves this build: og:image, og:url,
+ * twitter:image and JSON-LD images. Link-preview crawlers fetch these, so
+ * they must point at files that exist where the page is served. The build
+ * sets `site.deployUrl` from --site-url (GitHub Actions passes the Pages URL,
+ * https://autocosm.github.io/mcrowenet, and https://mcrowe.net once the
+ * domain moves); without it, this is the canonical host.
+ */
+export const live = (site, u) => {
+  if (!u) return "";
+  if (/^https?:\/\//.test(u)) return u;
+  const origin = (site.deployUrl || site.url).replace(/\/+$/, "");
+  return `${origin}${u.startsWith("/") ? "" : "/"}${u}`;
+};
 
 export const ids = (site) => ({
   website: `${site.url}/#website`,
@@ -35,7 +50,7 @@ export function personNode(site) {
     jobTitle: p.jobTitle,
     description: p.description || site.description,
     url: `${site.url}/`,
-    image: p.image ? abs(site, p.image) : undefined,
+    image: p.image ? live(site, p.image) : undefined,
     address: p.locality && {
       "@type": "PostalAddress",
       addressLocality: p.locality,
@@ -58,7 +73,7 @@ export function personNode(site) {
 export function jsonLd(page, site) {
   const url = abs(site, page.path);
   const id = ids(site);
-  const image = abs(site, page.image || site.ogImage);
+  const image = live(site, page.image || site.ogImage);
   const pageNode = {
     "@type": page.schema === "ProfilePage" ? "ProfilePage" : "WebPage",
     "@id": `${url}#webpage`,

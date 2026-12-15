@@ -10,7 +10,7 @@
  * (GET /v2/collections/:id/items → .items), named:
  *
  *   projects.json  personas.json  topics.json  positions.json
- *   workplaces.json  semantic-colors.json
+ *   workplaces.json  semantic-colors.json  references.json
  *
  * Each item becomes a file in its collection's folder, named for its slug:
  *
@@ -31,8 +31,10 @@
  * Re-running overwrites the items that are in the export and leaves every
  * other file alone, so hand-made items survive. No dependencies: Node 20+.
  *
+ * References are imported without their Phone and Email fields: those are
+ * private contact details of real people and never enter the repo.
+ *
  * Not imported on purpose:
- *   - References (contains private phone numbers and emails of real people)
  *   - Posts (Webflow template placeholder posts; template page unpublished)
  *   - Dynamic colors (legacy, superseded by Semantic colors)
  *   - Work samples and Sample categories (retired)
@@ -53,8 +55,6 @@ const outRoot = fileURLToPath(new URL("../content", import.meta.url));
 // Rich text fields per collection (after mapping), written as Markdown files.
 const RICH_TEXT = {
   projects: ["sections.*", "sections.gallery.*.content"],
-  topics: ["lede"],
-  workplaces: ["positions.*.inDepth"],
 };
 
 const load = (name) => {
@@ -69,6 +69,7 @@ const raw = {
   positions: load("positions"),
   workplaces: load("workplaces"),
   colors: load("semantic-colors"),
+  references: load("references"),
 };
 
 // Webflow item ID → slug, across every collection.
@@ -241,11 +242,9 @@ for (const it of raw.topics) {
     fullName: f["full-name"],
     sort: f["sort-order"],
     statement: f["lede-2"],
-    lede: html(f.desc),
     icons: {
       default: img(f.icon),
       faded: img(f["icon-black-50"]),
-      large: img(f["icon-enormous"]),
     },
   });
 }
@@ -268,7 +267,6 @@ const positionsOf = (workplaceId) =>
         withinOneYear: f["range-within-1-year"] ?? false,
         hideWorkLinks: f["hide-work-links"] ?? false,
         highlights: listItems(f.highlights),
-        inDepth: html(f["what-i-learned"]),
         webflowId: it.id,
       };
     });
@@ -288,7 +286,20 @@ for (const it of raw.workplaces) {
 // Positions with no workplace (personal projects) go under "Independent".
 const loose = positionsOf(null);
 if (loose.length) {
-  written += writeItem(outRoot, "workplaces", clean({ slug: "independent", name: "Independent", positions: loose }), RICH_TEXT.workplaces).length;
+  written += writeItem(outRoot, "workplaces", clean({ slug: "independent", name: "Independent", positions: loose })).length;
+}
+
+// References: name, LinkedIn, photo, and the quote as paragraphs. The Phone
+// and Email fields are dropped here on purpose (private contact details).
+for (const it of raw.references) {
+  const f = it.fieldData;
+  write("references", it, {
+    name: String(f.name || "").replace(/[\u200b-\u200d\ufeff]/g, ""),
+    slug: f.slug,
+    linkedin: f["linkedin-profile"],
+    photo: f.photo?.url ? { src: f.photo.url, alt: `Portrait of ${f.name}` } : null,
+    body: listItems(f["body-2"]),
+  });
 }
 
 const counts = Object.entries(raw).map(([k, v]) => `${k}: ${v.length}`).join(", ");

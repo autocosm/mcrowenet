@@ -14,7 +14,7 @@
 //   body         the page's <body> content
 //   path         the page's URL path, set by the build
 import { html, raw } from "../../../lib/html.mjs";
-import { abs, jsonLd } from "../../../lib/seo.mjs";
+import { abs, jsonLd, live } from "../../../lib/seo.mjs";
 
 // The site font: Plus Jakarta Sans from the Google Fonts API, variable weight
 // 300–800 in upright and italic (every weight the design system uses).
@@ -29,7 +29,9 @@ export default function layout(page, { site }) {
   const description = page.description || site.description;
   const scripts = ["/assets/ui/templates/layout/site.js", ...(page.scripts || [])];
   const ogTitle = page.ogTitle || page.title;
-  const image = abs(site, page.image || site.ogImage);
+  // Previews use the serving host (lib/seo.mjs `live`); canonical stays on site.url.
+  const image = live(site, page.image || site.ogImage);
+  const liveUrl = live(site, page.path);
   const imageAlt = page.imageAlt || (page.image ? "" : site.ogImageAlt) || ogTitle;
   const ogType = page.ogType || "website";
   const article = page.article || {};
@@ -52,7 +54,7 @@ export default function layout(page, { site }) {
   <meta property="og:type" content="${ogType}">
   <meta property="og:title" content="${ogTitle}">
   <meta property="og:description" content="${description}">
-  <meta property="og:url" content="${url}">
+  <meta property="og:url" content="${liveUrl}">
   <meta property="og:image" content="${image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">

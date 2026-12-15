@@ -186,10 +186,6 @@
   transform: scale(1.05);
 }
 
-.ds-page .case-card_component.is-hover .case-card_inset {
-  transform: rotate(0deg) translateY(-0.35em);
-}
-
 .ds-page .case-card_title a {
   color: var(--ink);
   text-decoration: none;
@@ -931,17 +927,6 @@ html.u-theme-dark .ds-page .case-card_component.hue-scope {
   }
 }
 
-.ds-page .case-hero_art .case-card_inset {
-  right: 6%;
-  bottom: 9%;
-  font-size: clamp(9px,2.25cqi,15px);
-  transform: rotate(-1.6deg);
-}
-
-.ds-page .case-hero_art.is-entering .case-card_inset {
-  animation: case-inset-in 700ms 180ms var(--ease-out) both;
-}
-
 .ds-page .metric_method p {
   margin: var(--space-2) 0 0;
   line-height: 1.5;
@@ -1123,8 +1108,7 @@ html.u-theme-dark .ds-page .case-card_component.hue-scope {
 }
 
 @media (prefers-reduced-motion:reduce) {
-  .ds-page .case-hero_art.is-entering .case-card_broll,
-  .ds-page .case-hero_art.is-entering .case-card_inset {
+  .ds-page .case-hero_art.is-entering .case-card_broll {
     animation: none;
   }
   .ds-page .artifact-index_link,
@@ -1808,3 +1792,11 @@ html:has(.ds-page) {
   .ds-page .ds-ramp_hex,
   .ds-page .ds-ramp.is-axis li span { display: none; }
 }
+
+/* Generated contract specimens (<ui-specimens>, tools/lib/specimens.mjs). */
+.ds-page .ds-contract { border-top: 1px solid var(--line, var(--color-line)); padding: var(--space-3) 0; }
+.ds-page .ds-contract > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); cursor: pointer; list-style-position: outside; }
+.ds-page .ds-contract_desc { flex: 1 1 24rem; color: var(--color-ink-soft); font-size: var(--step-small); }
+.ds-page .ds-contract[open] > summary { margin-bottom: var(--space-4); }
+.ds-page .ds-contract .ds-table, .ds-page .ds-contract .ds-note, .ds-page .ds-contract .ds-spec { margin-bottom: var(--space-4); }
+.ds-page .ds-contract_code { margin: 0; padding: var(--space-3) var(--space-4); overflow-x: auto; border-top: 1px solid var(--color-line); background: var(--color-code-bg); color: var(--color-code-ink); font-family: var(--font-mono); font-size: var(--step-tiny); line-height: 1.5; }

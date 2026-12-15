@@ -1,5 +1,5 @@
 // Color ramps: fills each empty [data-ramp="<hue>"] with nine OKLCH swatches
-// (System/Script in Webflow). Used by the design system page's inset specimens.
+// (System/Script in Webflow). Used by the design system page's ramp specimens.
 
 /** Nine-step lightness ramp at the element's hue (System/Script in Webflow). */
 export function fillRamps(root = document) {

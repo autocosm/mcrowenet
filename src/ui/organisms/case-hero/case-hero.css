@@ -169,33 +169,6 @@
   box-shadow:0 0 0 3px color-mix(in oklab,var(--accent) 18%,transparent);
 }
 
-.case-page .case-hero_art .case-card_inset {
-  right:6%;
-  bottom:9%;
-  font-size:clamp(9px,2.25cqi,15px);
-}
-
-.case-page .case-hero_art.is-entering .case-card_inset {
-  animation:case-inset-in 700ms 180ms cubic-bezier(.22,1,.36,1) both;
-}
-
-@keyframes case-inset-in {
-  from {
-    transform:translateY(1.5em) rotate(-4deg);
-    opacity:0;
-  }
-  to {
-    transform:rotate(-1.6deg);
-    opacity:1;
-  }
-}
-
-@media (prefers-reduced-motion:reduce) {
-  .case-page .case-hero_art.is-entering .case-card_inset {
-    animation:none;
-  }
-}
-
 /* ---- Case hero band and product carousel (from case template embed 7) ---- */
 
 /* Case hero: cinematic band + sliding product carousel (v5c, 2026-12-08).

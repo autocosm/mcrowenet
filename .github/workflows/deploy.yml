@@ -33,13 +33,18 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      # Gives the path the site is served from: /mcrowenet on
-      # autocosm.github.io, or empty once a custom domain is set.
+      # Gives the path the site is served from (base_path: /mcrowenet on
+      # autocosm.github.io, or empty once a custom domain is set) and the full
+      # URL (base_url), which link previews need for og:image and og:url.
       - id: pages
         uses: actions/configure-pages@v5
 
       - name: Build
-        run: node tools/build.mjs --base "${{ steps.pages.outputs.base_path }}"
+        run: node tools/build.mjs --base "${{ steps.pages.outputs.base_path }}" --site-url "${{ steps.pages.outputs.base_url }}"
+
+      # HTML basics on every page: head, one h1, alt text, links (no dependencies).
+      - name: Check
+        run: node tools/check.mjs
 
       - uses: actions/upload-pages-artifact@v3
         with:

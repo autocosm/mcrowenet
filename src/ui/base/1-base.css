@@ -199,13 +199,10 @@ h6 {
 }
 
 @media (prefers-reduced-motion:reduce) {
-  .case-card_broll, .case-card_inset, .case-card_component, .theme-switch_thumb, .button, .toast {
+  .case-card_broll, .case-card_component, .theme-switch_thumb, .button, .toast {
     transition:none!important;
   }
-  .case-card_component:hover .case-card_broll, .case-card_component:hover .case-card_inset {
-    transform:none;
-  }
-  .case-card_inset {
+  .case-card_component:hover .case-card_broll {
     transform:none;
   }
   html {
