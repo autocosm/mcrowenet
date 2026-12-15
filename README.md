@@ -115,6 +115,8 @@ content/                       the CMS: one file per item, as JSON and Markdown
   topics/<slug>.json           skill tags: hue (Writing tags) and one SVG icon
   references/<slug>.json       testimonials (no contact details), shown on the
                                case studies that list them in `references`
+  career.json                  the home page career map: lanes, layout, chapters,
+                               roles not in workplaces, tools per skill
 src/
   pages/                       hand-written pages: HTML with front matter
     index.html                 home page             -> /
@@ -205,6 +207,30 @@ To **add a case study**, copy a project folder, rename it to the new slug,
 and edit its files. To **hide one**, set `"status": "hidden"` in its
 `index.json`; `"status": "under-construction"` shows it with a Draft badge.
 `"sort"` sets its place in the list.
+
+### The career map
+
+The home page's Career section (`<career-map></career-map>`) reads
+`content/career.json`. Each entry in `roles` is either a position from
+`content/workplaces` (`"position": "mami-design-director"`, which brings its
+title, dates, dek and highlights; any of them can be overridden) or a role
+written out in full (`id`, `title`, `org`, `type`, `start`, `end` as
+`YYYY-MM`). Both add the map-only fields:
+
+- `x0`/`x1` place the block across the lanes (0 = left edge of Creative,
+  3 = right edge of Product). A block spanning two lanes fades between their
+  colors. `"rail": true` puts a course on the Courses rail instead.
+- `mix` is each lane's share (shown as a bar), `skills` are keys of
+  `skills` (the dropdown), `short` is the label on the block.
+- Case studies come from projects whose `positions` name the role, or from
+  `projects` on the role (`[]` for none).
+- `"music": true` keeps a role out of the whole-career total; `"approx": true`
+  prints its dates as years.
+
+`chapters` are the story steps in the panel, `threads` the lines between
+roles, `tools` the up-to-three bullets shown for each skill (`all` for no
+skill), and `quotes` short excerpts from `content/references` (the build
+fails if one isn't word for word). The map ends at the build date.
 
 ### A post (Writing)
 

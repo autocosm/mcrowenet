@@ -22,6 +22,7 @@ content/
   topics/ds.json                     data-only items: one file each
   workplaces/nuesoft.json
   references/sean-ogawa.json
+  career.json                        the home page career map (one file, not a collection)
 ```
 
 - **The slug is the file or folder name.** Rename the folder to change the URL.
@@ -133,6 +134,27 @@ shows them at the end of Validation.
 
 **Phone and Email are never imported.** They are private contact details
 of real people; the importer drops them and they stay only in Webflow.
+
+## Career map → `content/career.json` (no pages; repo only)
+
+One file that drives `organisms/career-map` on the home page. Not in Webflow.
+
+| Field | Notes |
+| --- | --- |
+| `start` | First year on the map. The map ends at the build date |
+| `lanes[]` | `{id, name, sub}`: Creative, Content, Product, left to right |
+| `types[]` | `{id, name}`: employee, client, independent, study (border style; the kind-of-work toggles) |
+| `skills{}` | key → dropdown label. Keys match `content/topics` where one exists |
+| `tools{}` | skill key (or `all`) → up to 3 strings shown under the experience figure |
+| `quotes{}` | reference name → excerpt, checked word for word against `content/references` |
+| `overviewQuote` | the reference quoted on the panel's overview |
+| `roles[]` | `position` (a slug in `content/workplaces`) or `id`, `title`, `org`, `type`, `start`, `end` (`YYYY-MM`); plus `x0`, `x1`, `mix{}`, `skills[]`, `short`, `dek`, `highlights[]`, `projects[]`, `rail`, `music`, `approx`, `links[]` (`{label, post}` or `{label, href}`) |
+| `threads[]` | `{from, to, synthesis?, label?}` role ids joined by a line |
+| `chapters[]` | `{years, from, to, title, body, roles[]}` the story steps |
+
+Positions map their `type` as employer → employee, school → study. A role's
+case studies are the projects whose `positions` name it, unless the role
+lists `projects` itself. Music roles are left out of the whole-career total.
 
 ## Posts → `content/posts/yyyymmdd_<slug>/` (pages at `/writing/<slug>/`)
 
