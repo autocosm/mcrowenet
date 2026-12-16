@@ -53,12 +53,12 @@ function setup(root) {
     roles.set(id, { id, el, ...JSON.parse(el.dataset.role) });
   }
 
-  const state = { skill: "", types: {}, view: "overview" };
-  for (const b of root.querySelectorAll("[data-career-type]")) state.types[b.dataset.careerType] = true;
+  const state = { skill: "", view: "overview" };
   let lastTrigger = null;
 
-  const matches = (r) => state.types[r.type] && (!state.skill || r.skills.includes(state.skill));
-  const filtersOn = () => !!state.skill || Object.values(state.types).some((v) => !v);
+  const matches = (r) => !state.skill || r.skills.includes(state.skill);
+  // A chapter highlights its years on the map, so it counts as a filter too.
+  const filtersOn = () => !!state.skill || state.view.startsWith("chapter-");
   const highlight = () => {
     const m = /^chapter-(\d+)$/.exec(state.view);
     return m ? data.chapters[m[1] - 1].roles : null;
@@ -78,7 +78,7 @@ function setup(root) {
     $("[data-stat-label]").textContent = state.skill ? `${data.skills[state.skill]} experience` : `Professional experience since ${data.start}`;
     $("[data-stat-meta]").textContent = hit.length
       ? [plural(nRoles, "role", "roles"), nStudy && plural(nStudy, "course", "courses"), nCases && plural(nCases, "case study", "case studies")].filter(Boolean).join(", ")
-      : "Nothing matches. Turn a kind of work back on.";
+      : "Nothing matches.";
     $("[data-stat-list-title]").textContent = state.skill ? "Top tools and skills" : "Core toolkit";
     const list = $("[data-stat-list]");
     list.replaceChildren(...tools.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
@@ -97,7 +97,6 @@ function setup(root) {
       r.el.classList.toggle("is-dim", !on);
       r.el.setAttribute("aria-current", state.view === `role-${r.id}` ? "true" : "false");
     }
-    for (const b of root.querySelectorAll("[data-career-type]")) b.setAttribute("aria-pressed", String(state.types[b.dataset.careerType]));
     for (const b of root.querySelectorAll("[data-skill-tag]")) b.setAttribute("aria-pressed", String(b.dataset.skillTag === state.skill));
     select.value = state.skill;
     threadState();
@@ -124,15 +123,6 @@ function setup(root) {
         const ty = b.top - oy + b.height / 2;
         const tx = b.left - ox;
         d = `M${sx} ${sy} L${sx} ${ty - 18} Q${sx} ${ty} ${sx + 18} ${ty} L${tx} ${ty}`;
-        if (t.label) {
-          const label = document.createElementNS(NS, "text");
-          label.setAttribute("class", "career-thread-label");
-          label.setAttribute("x", sx + 7);
-          label.setAttribute("y", sy + (ty - sy) * 0.42);
-          label.dataset.thread = i;
-          label.textContent = t.label;
-          svg.append(label);
-        }
       } else if (b.top - a.bottom < 18) {
         // Back to back in time: join the sides, like merged shapes
         const right = b.left + b.width / 2 > a.left + a.width / 2;
@@ -151,7 +141,7 @@ function setup(root) {
         d = `M${x1} ${y1} C${x1} ${y1 + dy} ${x2} ${y2 - dy} ${x2} ${y2}`;
       }
       const path = document.createElementNS(NS, "path");
-      path.setAttribute("class", `career-thread${t.synthesis ? " is-synthesis" : ""}`);
+      path.setAttribute("class", "career-thread");
       path.setAttribute("d", d);
       path.dataset.thread = i;
       svg.prepend(path);
@@ -168,7 +158,7 @@ function setup(root) {
       const inSet = !hl || hl.includes(t.from) || hl.includes(t.to);
       el.classList.toggle("is-dim", !both || !inSet);
       const lit = [sel, hoverId].some((id) => id && (t.from === id || t.to === id));
-      if (el.tagName === "path") el.classList.toggle("is-lit", lit);
+      el.classList.toggle("is-lit", lit);
     }
   }
 
@@ -200,6 +190,7 @@ function setup(root) {
     panel.scrollTop = 0;
     applyDim();
     setBand();
+    $("[data-career-reset]").hidden = !filtersOn();
     if (!fromHash) {
       const hash = view === "overview" ? location.pathname + location.search : `#${view}`;
       history.replaceState(null, "", hash);
@@ -219,6 +210,7 @@ function setup(root) {
   }
 
   function closeSheet() {
+    panel.style.transform = "";
     panel.classList.remove("is-open");
     scrim.classList.remove("is-open");
     panel.removeAttribute("role");
@@ -235,18 +227,13 @@ function setup(root) {
   root.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b || !root.contains(b)) return;
-    if (b.dataset.careerType) {
-      state.types[b.dataset.careerType] = !state.types[b.dataset.careerType];
-      if (!Object.values(state.types).some(Boolean)) state.types[b.dataset.careerType] = true;
-      return update();
-    }
     if (b.dataset.skillTag) {
       state.skill = state.skill === b.dataset.skillTag ? "" : b.dataset.skillTag;
       return update();
     }
     if (b.hasAttribute("data-career-reset")) {
       state.skill = "";
-      for (const k of Object.keys(state.types)) state.types[k] = true;
+      if (state.view.startsWith("chapter-")) go("overview");
       return update();
     }
     if (b.hasAttribute("data-career-close")) return closeSheet();
@@ -262,6 +249,32 @@ function setup(root) {
     update();
   });
   scrim.addEventListener("click", closeSheet);
+
+  // Phones: drag the sheet's handle down to close it.
+  const grip = $("[data-career-grip]");
+  let drag = null;
+  grip.addEventListener("pointerdown", (e) => {
+    if (!panel.classList.contains("is-open")) return;
+    drag = { y: e.clientY, t: e.timeStamp, dy: 0 };
+    grip.setPointerCapture(e.pointerId);
+    panel.classList.add("is-dragging");
+  });
+  grip.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    drag.dy = Math.max(0, e.clientY - drag.y);
+    panel.style.transform = `translateY(${drag.dy}px)`;
+  });
+  const endDrag = (e) => {
+    if (!drag) return;
+    const { dy, t } = drag;
+    drag = null;
+    panel.classList.remove("is-dragging");
+    const fast = dy / Math.max(1, e.timeStamp - t) > 0.5;
+    if (dy > Math.min(120, panel.offsetHeight / 4) || (fast && dy > 24)) closeSheet();
+    else panel.style.transform = "";
+  };
+  grip.addEventListener("pointerup", endDrag);
+  grip.addEventListener("pointercancel", endDrag);
 
   plot.addEventListener("pointerover", (e) => {
     const b = e.target.closest("[data-role]");

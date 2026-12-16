@@ -149,7 +149,7 @@ One file that drives `organisms/career-map` on the home page. Not in Webflow.
 | `quotes{}` | reference name → excerpt, checked word for word against `content/references` |
 | `overviewQuote` | the reference quoted on the panel's overview |
 | `roles[]` | `position` (a slug in `content/workplaces`) or `id`, `title`, `org`, `type`, `start`, `end` (`YYYY-MM`); plus `x0`, `x1`, `mix{}`, `skills[]`, `short`, `dek`, `highlights[]`, `projects[]`, `rail`, `music`, `approx`, `links[]` (`{label, post}` or `{label, href}`) |
-| `threads[]` | `{from, to, synthesis?, label?}` role ids joined by a line |
+| `threads[]` | `{from, to, synthesis?}` role ids joined by a line. `synthesis` routes the line down the lane and across to the target (for roles far apart in time); it looks like every other line |
 | `chapters[]` | `{years, from, to, title, body, roles[]}` the story steps |
 
 Positions map their `type` as employer → employee, school → study. A role's

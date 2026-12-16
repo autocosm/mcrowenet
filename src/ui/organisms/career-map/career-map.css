@@ -34,7 +34,6 @@ html.u-theme-dark .career-map {
 }
 
 .career-map_controls { display: grid; gap: var(--space-2); align-content: start; }
-.career-map_types { margin-top: var(--space-4); }
 
 .career-map_label {
   display: block;
@@ -73,10 +72,6 @@ html.u-theme-dark .career-map {
   color: var(--color-ink-soft);
 }
 
-.career-map_chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.career-map_type { gap: 0.45em; }
-.career-map_type[aria-pressed="false"] { opacity: 0.55; text-decoration: line-through; text-decoration-thickness: 1px; }
-.career-map_type[aria-pressed="false"] .career-map_swatch { filter: grayscale(1); }
 
 .career-map_swatch {
   flex: none;
@@ -312,17 +307,8 @@ html.u-theme-dark .career-map {
   stroke-dasharray: 3 4;
   transition: stroke var(--dur-fast), opacity var(--dur-base);
 }
-.career-thread.is-synthesis { stroke: var(--career-creative); stroke-width: 2; stroke-dasharray: 6 5; }
 .career-thread.is-lit { stroke: var(--color-ink); stroke-width: 2; stroke-dasharray: none; }
-.career-thread.is-dim,
-.career-thread-label.is-dim { opacity: 0.2; }
-.career-thread-label {
-  font: 650 11px/1 var(--font-sans);
-  fill: var(--career-creative);
-  paint-order: stroke;
-  stroke: var(--color-surface);
-  stroke-width: 4px;
-}
+.career-thread.is-dim { opacity: 0.2; }
 
 /* A role */
 .career-role {
@@ -440,7 +426,6 @@ html.u-theme-dark .career-map {
   .career-pin { left: 0; right: 0; gap: 4px; padding: 2px; }
   .career-pin_text { font-size: 0.66rem; overflow-wrap: anywhere; }
   .career-pin_text small { display: none; }
-  .career-thread-label { display: none; }
 }
 
 /* ---------------------------------------------------------------- the panel */
@@ -478,7 +463,23 @@ html.u-theme-dark .career-map {
     transition: transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
   }
   .career-panel.is-open { transform: none; visibility: visible; transition-delay: 0s; }
-  .career-panel_grip { display: block; width: 44px; height: 5px; margin: -8px auto var(--space-3); border-radius: 3px; background: var(--color-line); }
+  /* The handle: a tall, full-width strip that stays put while the sheet
+   * scrolls; drag it down to close (career-map.js). */
+  .career-panel_grip {
+    position: sticky;
+    top: calc(-1 * var(--space-5));
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-2);
+    padding: 12px 0 16px;
+    background: var(--color-surface);
+    cursor: grab;
+    touch-action: none;
+  }
+  .career-panel_grip span { width: 44px; height: 5px; border-radius: 3px; background: var(--color-line); }
+  .career-panel.is-dragging { transition: none; }
+  .career-panel.is-dragging .career-panel_grip { cursor: grabbing; }
   .career-panel_close {
     position: absolute;
     top: 12px;
@@ -575,7 +576,17 @@ html.u-theme-dark .career-map {
 .career-panel_skill:hover { border-color: var(--color-ink-soft); }
 .career-panel_skill[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
 
-.career-panel_quote { margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4); border-left: 3px solid var(--color-line); font-size: var(--step-tiny); }
+/* Testimonial: a square region with a thin accent rule, like a quote in a
+ * Writing post (overrides the base blockquote's thick rounded bar). */
+.career-panel_quote {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-4) + 10px);
+  border-left: 3px solid var(--accent, var(--color-brand));
+  border-radius: 0;
+  background: color-mix(in oklab, var(--accent, var(--color-brand)) 8%, var(--color-surface));
+  box-shadow: none;
+  font-size: var(--step-tiny);
+}
 .career-panel .career-panel_quote p { margin-bottom: 6px; font-style: italic; }
 .career-panel_quote footer { font-size: 0.8rem; font-weight: 650; }
 

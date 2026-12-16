@@ -1,0 +1,4 @@
+{
+  "level": "molecule",
+  "description": "TEMPORARY. A small font picker fixed to the bottom-left corner of every page, for trying fonts as the site font: Google Fonts (API), Fontshare (API; its license keeps the files out of this public repo) and Outfit (OFL, self-hosted in src/assets/fonts/outfit/). The choice is kept in localStorage (mc-font, mc-font-href) and applied before first paint by FONT_TRIAL_BOOT in templates/layout/layout.mjs. To remove: delete this folder, src/assets/fonts/ (unless Outfit is chosen), the FONT_TRIAL lines in layout.mjs and the initFontTrial lines in templates/layout/site.js."
+}

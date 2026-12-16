@@ -227,8 +227,8 @@ written out in full (`id`, `title`, `org`, `type`, `start`, `end` as
 - `"music": true` keeps a role out of the whole-career total; `"approx": true`
   prints its dates as years.
 
-`chapters` are the story steps in the panel, `threads` the lines between
-roles, `tools` the up-to-three bullets shown for each skill (`all` for no
+`chapters` are the story steps in the panel (an open chapter highlights its
+years; Clear filters clears it), `threads` the lines between roles, `tools` the up-to-three bullets shown for each skill (`all` for no
 skill), and `quotes` short excerpts from `content/references` (the build
 fails if one isn't word for word). The map ends at the build date.
 

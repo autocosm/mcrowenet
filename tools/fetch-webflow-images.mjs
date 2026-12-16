@@ -3,6 +3,10 @@
 //
 //   npm run fetch:webflow              download, then point content/ and src/ at the copies
 //   npm run fetch:webflow -- --dry-run list what it would download and where
+//   npm run fetch:webflow -- --from <dir>
+//                                      use files you saved yourself (e.g. from
+//                                      a browser) instead of downloading them;
+//                                      matched by Webflow asset id or file name
 //
 // It finds every cdn.prod.website-files.com / uploads-ssl.webflow.com URL in
 // content/ and src/ (JSON, Markdown, HTML, CSS, JS), downloads each once, and
@@ -26,6 +30,22 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const IMG = path.join(ROOT, "src/assets/img");
 const DRY = process.argv.includes("--dry-run");
+const fromIdx = process.argv.indexOf("--from");
+const FROM = fromIdx > 0 ? path.resolve(process.argv[fromIdx + 1] || ".") : null;
+// Saved files by asset id and by cleaned name, so a browser's file name works.
+const saved = new Map();
+if (FROM) {
+  for (const name of fs.readdirSync(FROM)) {
+    const id = name.match(/^([0-9a-f]{24})_/);
+    if (id) saved.set(id[1], path.join(FROM, name));
+    saved.set(name.replace(/^[0-9a-f]{24}_/, "").replace(/[^\w.-]+/g, "-"), path.join(FROM, name));
+  }
+}
+const savedFor = (url) => {
+  const last = decodeURIComponent(new URL(url).pathname.split("/").pop());
+  const id = last.match(/^([0-9a-f]{24})_/);
+  return (id && saved.get(id[1])) || saved.get(nameOf(url).short) || null;
+};
 const URL_RE = /https:\/\/(?:cdn\.prod\.website-files\.com|uploads-ssl\.webflow\.com|assets\.website-files\.com)\/[^\s"'()<>\\]+/g;
 const TEXT = /\.(json|md|html|css|mjs|js)$/;
 
@@ -93,7 +113,12 @@ for (const [url, rel] of target) {
   if (fs.existsSync(dest)) { ok++; continue; }
   let bytes = null;
   let reason = "";
-  for (const u of [...new Set(candidates(url))]) {
+  if (FROM) {
+    const local = savedFor(url);
+    if (local) bytes = fs.readFileSync(local);
+    else reason = `not in ${path.relative(ROOT, FROM) || FROM}`;
+  }
+  for (const u of FROM ? [] : [...new Set(candidates(url))]) {
     try {
       const res = await fetch(u, { redirect: "follow" });
       if (!res.ok) { reason = `HTTP ${res.status}`; continue; }

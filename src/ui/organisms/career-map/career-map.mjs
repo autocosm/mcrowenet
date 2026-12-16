@@ -295,7 +295,6 @@ export default (_, { db }) => {
     skillOptions: Object.entries(c.skills)
       .filter(([k]) => skillCounts[k])
       .map(([value, label]) => ({ value, label })),
-    types: c.types.map((t) => ({ id: t.id, name: t.name })),
     stat: {
       n: y0.n,
       unit: y0.unit,
