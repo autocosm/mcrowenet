@@ -10,9 +10,8 @@
   <div class="case-card_body">
     {{#if kicker}}<div class="case-pager_kicker">{{ kicker }}</div>{{/if}}
     <div class="case-card_meta">
-      {{#if badge}}<span class="badge is-draft">{{ badge }}</span>{{/if}}
-      <span class="case-card_client"><span class="case-card_marker"></span><span>{{ client }}</span></span>
-      {{#if years}}<span aria-hidden="true">/</span><span>{{ years }}</span>{{/if}}
+      <span class="case-card_marker"></span>
+      <span class="case-card_eyebrow">{{#if badge}}<span class="badge is-draft">{{ badge }}</span> {{/if}}{{ client }}{{#if years}} <span class="case-card_years"><span aria-hidden="true">/</span> {{ years }}</span>{{/if}}</span>
     </div>
     <h3 class="case-card_title"><a class="case-card_title-link" href="{{ href }}">{{ headline }}</a></h3>
     {{#if tldr}}<p class="case-card_problem">{{ tldr }}</p>{{/if}}
