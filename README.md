@@ -410,6 +410,6 @@ already skips `_webflow-export/`.
 
 ## Status
 
-What's left before the site can replace Webflow (images, fonts, the contact
-form backend, the custom domain) is in
+What's left before the site can replace Webflow (the custom domain; images,
+fonts and the contact form backend are done) is in
 [`docs/migration-notes.md`](docs/migration-notes.md).
