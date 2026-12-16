@@ -38,10 +38,10 @@
       "alt": "Illustration of a surgical team in scrubs, overlaid with a dark UI card showing type tokens and Save coding, Preview and Disabled buttons."
     },
     "hero": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a66af0476451e4c3524be5c_cs_irc-ui--00_splash.png"
+      "src": "/assets/img/projects/saas-design-system/cs_irc-ui--00_splash.png"
     },
     "screens": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a67dceb73c03f8bd4cfff77_irc-ui_screens.png"
+      "src": "/assets/img/projects/saas-design-system/irc-ui_screens.png"
     }
   },
   "carousel": [

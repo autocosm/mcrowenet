@@ -43,10 +43,10 @@
       "alt": "Black-and-white illustration of a cabin's screened porch with rocking chairs, looking out over mountain ridges."
     },
     "hero": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a66af3268d93d23da1f7a4d_cs_atrc-web--00_splash.png"
+      "src": "/assets/img/projects/small-biz-site/cs_atrc-web--00_splash.png"
     },
     "screens": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a67dd1e5a5f79115eeef6bd_atrc-web_screens.png"
+      "src": "/assets/img/projects/small-biz-site/atrc-web_screens.png"
     }
   },
   "carousel": [
