@@ -59,4 +59,7 @@ These references had no matching file in the export, so they still load from
 folder and rewrites the references; then run `npm run images`. Cloud sessions
 can only run it once `cdn.prod.website-files.com` and
 `uploads-ssl.webflow.com` are allowed in their network settings.
+Where those hosts are blocked, save the files from a browser into a folder
+and run `npm run fetch:webflow -- --from <folder>` instead (files are matched
+by their Webflow asset id or name).
 Find what's left with `grep -rn "website-files.com\|webflow.com" content src`.
