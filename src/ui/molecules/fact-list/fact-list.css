@@ -6,9 +6,8 @@
 
 .fact-list.is-accent {
   background-color: var(--accent-soft);
-  box-shadow: inset 3px 0 0 var(--card-accent);
   row-gap: var(--space-3);
-  padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + 2px);
+  padding: var(--space-4);
   border-radius: var(--radius-md);
 }
 

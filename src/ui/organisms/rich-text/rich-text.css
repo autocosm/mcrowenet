@@ -1037,12 +1037,15 @@ html .case-page .case-prose blockquote {
   padding:var(--space-4) var(--space-5) var(--space-4) calc(var(--space-5) + 10px);
   font-size:var(--step-0);
   line-height:1.3;
-  font-weight:300;
+  font-weight:400;
   color:var(--color-ink);
 }
 
+/* Bold in a case quote: a step heavier and in the case hue's ink (dark on
+ * light paper, light on dark). */
 html .case-page .case-prose blockquote strong, html .case-page .case-prose blockquote b {
-  font-weight:600;
+  font-weight:700;
+  color:var(--accent-ink);
 }
 
 .case-page .case-prose blockquote>:last-child {
