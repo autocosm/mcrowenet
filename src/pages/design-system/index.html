@@ -1,7 +1,8 @@
 ---
 # Design system: replicated from the Webflow /design-system page (Atomic Design).
-# Section content was each section's HTML embed on Webflow; it's kept as written,
-# including the Webflow handoff notes, and renders with the site's real classes.
+# Section content began as each section's HTML embed on Webflow and renders with
+# the site's real classes. The Webflow handoff sections were removed at launch
+# (December 2026); the last copy is in git history.
 # Page-only styles: css/pages/design-system.css. Behaviour: js/pages/design-system.js.
 title: Portfolio design system: tokens and components | Michael Crowe
 description: The design system behind this portfolio: color, type and spacing tokens and the components built from them, organized with Atomic Design.
@@ -29,20 +30,16 @@ scripts: /assets/ui/templates/design-system/design-system.js
       <a href="#organisms">Organisms <span>17</span></a>
       <a href="#templates">Templates <span>4</span></a>
       <a href="#contracts">Contracts (generated)</a>
-      <h2>Webflow handoff</h2>
-      <a href="#wf-variables">Variables and classes</a>
-      <a href="#wf-cms">CMS collections</a>
-      <a href="#wf-code">Custom code and data</a>
     </nav>
 
     <main class="ds-main" id="main">
       <section class="ds-hero" id="overview">
         <h1>The system behind mcrowe.net</h1>
-        <p>Tokens, components, and Webflow build notes for the portfolio: the home page and the case study template. Every specimen on this page is rendered with the real component classes, so what you see here is what the site uses.</p>
+        <p>Tokens and components for the portfolio: the home page, case studies and writing. Every specimen on this page is rendered with the real component classes, so what you see here is what the site uses.</p>
         <div class="ds-meta">
           <span><b>Version</b> 0.4, December 2026</span>
           <span><b>Source</b> home and case study prototypes</span>
-          <span><b>Target</b> Webflow, Client-First naming</span>
+          <span><b>Build</b> static HTML on GitHub Pages, Client-First naming</span>
           <span><b>Modes</b> Light, Dark, Auto</span>
         </div>
       </section>
@@ -513,7 +510,7 @@ scripts: /assets/ui/templates/design-system/design-system.js
         <p class='ds-lede'>Rendered live from content/posts by &lt;post-cards limit="2"&gt;. The newest post leads as a wide featured card on /writing/ (&lt;post-cards filter feature&gt;).</p>
         <div class='ds-spec'><div class='ds-stage' style='display:block'><post-cards limit="2"></post-cards></div><div class='ds-caption'><span><b>Elements</b> post-card_art (aurora is-soft + image, accent hairline), post-card_body: badge, title link (whole card is the target), summary, post-meta.</span><span><b>Variants</b> is-featured (image beside text, 768px and up), is-compact (no art; accent left border; used in the post pager). Posts with no hero image show the default placeholder image, tinted to the post’s hue (is-placeholder). Featured cards sit side by side from 1024px and stack below.</span><span><b>Accent</b> .post-scope turns --post-hue (the post’s hue, else its first topic’s) into --post-accent, -hi, -soft and -line.</span><span><b>Filter</b> post-cards renders topic chips and reuses hiring-filter (data-card, data-lenses, data-filter-item).</span></div></div>
         <h3 class='ds-h3'>Post figure <code class='ds-code' data-copy='post-figure'>.post-figure</code></h3>
-        <div class='ds-spec'><div class='ds-stage' style='display:block'><div class='post-scope post-body_main' style='--post-hue:195;margin:0;font-size:var(--step-0)'><figure class='post-figure' style='margin:0'><img src='/assets/img/posts/sample-tokens-before-components/token-layers.png' alt='Three stacked layers: swatches, named colors, components.' loading='lazy' decoding='async'><figcaption>Primitives at the bottom, semantic tokens in the middle, components on top.</figcaption></figure></div></div><div class='ds-caption'><span><b>Source</b> a Markdown image alone on its line in a post body, with the caption as its title: ![alt](src "Caption"). figuresOf() in src/lib/cms.mjs turns it into this figure.</span><span><b>Behaviour</b> numbered with a CSS counter in the post’s accent, as a hanging label: every caption line aligns left to the first; 3:2, rounded, accent-tinted shadow; 4rem wider than the text from 992px. No image viewer (case study images keep zoom).</span></div></div>
+        <div class='ds-spec'><div class='ds-stage' style='display:block'><div class='post-scope post-body_main' style='--post-hue:132;margin:0;font-size:var(--step-0)'><figure class='post-figure' style='margin:0'><img src='/assets/img/posts/building-this-portfolio/atomic-levels.png' alt='Individual interface elements assembled into progressively larger components and page layouts.' loading='lazy' decoding='async'><figcaption>Atoms, molecules, organisms, templates. Each level can only use its own level or lower.</figcaption></figure></div></div><div class='ds-caption'><span><b>Source</b> a Markdown image alone on its line in a post body, with the caption as its title: ![alt](src "Caption"). figuresOf() in src/lib/cms.mjs turns it into this figure.</span><span><b>Behaviour</b> numbered with a CSS counter in the post’s accent, as a hanging label: every caption line aligns left to the first; 3:2, rounded, accent-tinted shadow; 4rem wider than the text from 992px. No image viewer (case study images keep zoom).</span></div></div>
         <h3 class='ds-h3'>Case row <code class='ds-code' data-copy='case-row_component'>.case-row_component</code></h3>
         <p class='ds-lede'>Rendered live with &lt;case-row slug="saas-design-system"&gt;. One case study across the full content width.</p>
         <div class='ds-spec'><div class='ds-stage' style='display:block'><case-row slug="saas-design-system"></case-row></div><div class='ds-caption'><span><b>Layout</b> stacked on phones (art above, 16:9); art beside text from 768px (5:7); more room for the text from 1200px.</span><span><b>Accent</b> the case’s accent from caseMeta, as on case-card: marker, kicker, button, border, and a multiply tint on the line-art thumbnail.</span><span><b>Used by</b> templates/post, for the post’s one optional project.</span></div></div>
@@ -538,193 +535,12 @@ scripts: /assets/ui/templates/design-system/design-system.js
         <div class='ds-anatomy'><div class='ds-wire' aria-label='Wireframe of the post page'><div>site-header</div><div>subnav “In this post”: one link per h2, reading progress in the accent</div><div class='is-tall'>post-header: aurora band, back link, kicker, h1, summary, post-meta</div><div class='is-card'>post-header_figure: hero image overlapping the band</div><div class='is-tall'>post-body_main (rich-text): drop cap, accent h2 rules and links, serif pull quotes, numbered post-figure images with captions (no zoom); an opening blockquote is an editor’s note</div><div class='is-card'>post-signoff: avatar, author, Send me a note</div><div class='is-card'>case-row: the one related case study, full width</div><div class='w-2'><div class='is-card'>post-card is-compact (previous / next)</div></div><div class='is-dark'>site-contact-cta</div><div class='is-dark'>site-footer</div></div></div>
       </section>
 
-      <!-- ============================================================ Webflow handoff -->
+      <!-- ============================================================ Contracts and data -->
       <section class="ds-section" id="contracts">
         <h2>Component contracts</h2>
         <ui-specimens></ui-specimens>
       </section>
 
-      <section class="ds-section" id="wf-variables">
-        <h2>Variables and modes</h2>
-        <p class="ds-lede">Four collections; only Theme has modes. Every color that changes with the theme lives in Theme, because cross-collection references resolve to base values.</p>
-        <div class='ds-table-wrap'>
-        <table class='ds-table'>
-        <thead>
-        <tr><th>Collection</th><th>Modes</th><th>Contains</th><th>CSS name pattern</th></tr></thead>
-        <tbody>
-        <tr><td><b>Theme</b></td><td>Base mode (light), Dark</td><td>Color/paper … Color/spec (11), Shadow/soft, Shadow/deep, Shadow/highlight</td><td><code class='ds-code' data-copy='--_theme---color--ink'>--_theme---color--ink</code></td></tr>
-        <tr><td><b>Fixed</b></td><td>None</td><td>Color/signal, Color/live, Color/illustration-ink, Color/contact-surface</td><td><code class='ds-code' data-copy='--_fixed---color--signal'>--_fixed---color--signal</code></td></tr>
-        <tr><td><b>Size</b></td><td>None</td><td>Step/4 … Step/tiny, Leading/tight … Leading/caption (numbers), Space/1 … Space/9, Radius/sm … Radius/pill, Layout/page, measure, gutter</td><td><code class='ds-code' data-copy='--_size---space--5'>--_size---space--5</code></td></tr>
-        <tr><td><b>Font</b></td><td>None</td><td>Family/sans (Excon), Family/mono</td><td><code class='ds-code' data-copy='--_font---family--sans'>--_font---family--sans</code></td></tr>
-        </tbody>
-        </table></div>
-        <div class='ds-note is-webflow'><b>Dark mode is a class.</b> Theme’s Dark mode applies to <code class='ds-code' data-copy='u-theme-dark'>u-theme-dark</code>, which the theme switch sets on &lt;html&gt;. It follows the system and saves only a choice that differs.</div>
-        <div class='ds-note is-webflow'><b>OKLCH in, hex out.</b> Webflow color variables don’t accept oklch(), so each holds the hex fallback. Rename the Base mode to “Light” in the Variables panel if you like; the API can’t.</div>
-        <div class='ds-note is-webflow'><b>Shadows aren’t a variable type.</b> Their tint colors are Theme variables, so dark mode changes only the color.</div>
-      </section>
-      <section class="ds-section" id="wf-classes">
-        <h2>Class map</h2>
-        <p class="ds-lede">Prototype class names mapped to Webflow classes. Every page uses this set; util_ classes cover 404, Password, Search and the work sample template.</p>
-        <div class='ds-table-wrap'>
-        <table class='ds-table'>
-        <thead>
-        <tr><th>Prototype</th><th>Webflow class</th><th>Level</th><th>Combo classes</th></tr></thead>
-        <tbody>
-        <tr><td><span class='ds-sub'>.btn.btn-primary</span></td><td><code class='ds-code' data-copy='button' title='Copy'>button</code></td><td>Atom</td><td><code class='ds-code' data-copy='is-small' title='Copy'>is-small</code></td></tr>
-        <tr><td><span class='ds-sub'>.btn.btn-quiet</span></td><td><code class='ds-code' data-copy='button is-secondary' title='Copy'>button is-secondary</code></td><td>Atom</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.btn.btn-accent</span></td><td><code class='ds-code' data-copy='button is-accent' title='Copy'>button is-accent</code></td><td>Atom</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.case-links a</span></td><td><code class='ds-code' data-copy='text-link' title='Copy'>text-link</code></td><td>Atom</td><td><code class='ds-code' data-copy='is-accent' title='Copy'>is-accent</code></td></tr>
-        <tr><td><span class='ds-sub'>.chip</span></td><td><code class='ds-code' data-copy='chip' title='Copy'>chip</code></td><td>Atom</td><td><code class='ds-code' data-copy='is-active' title='Copy'>is-active</code></td></tr>
-        <tr><td><span class='ds-sub'>.skills li</span></td><td><code class='ds-code' data-copy='tag' title='Copy'>tag</code></td><td>Atom</td><td><code class='ds-code' data-copy='is-match' title='Copy'>is-match</code></td></tr>
-        <tr><td><span class='ds-sub'>.badge</span></td><td><code class='ds-code' data-copy='badge' title='Copy'>badge</code></td><td>Atom</td><td><code class='ds-code' data-copy='is-draft' title='Copy'>is-draft</code></td></tr>
-        <tr><td><span class='ds-sub'>.status, .status-dot</span></td><td><code class='ds-code' data-copy='status-pill' title='Copy'>status-pill</code><code class='ds-code' data-copy='status-pill_dot' title='Copy'>status-pill_dot</code></td><td>Atom</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.portrait</span></td><td><code class='ds-code' data-copy='avatar' title='Copy'>avatar</code></td><td>Atom</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.theme-switch + ::before</span></td><td><code class='ds-code' data-copy='theme-switch_component' title='Copy'>theme-switch_component</code><code class='ds-code' data-copy='theme-switch_thumb' title='Copy'>theme-switch_thumb</code><code class='ds-code' data-copy='theme-switch_button' title='Copy'>theme-switch_button</code></td><td>Molecule</td><td><code class='ds-code' data-copy='is-active' title='Copy'>is-active</code></td></tr>
-        <tr><td><span class='ds-sub'>.glance dl, .case-facts</span></td><td><code class='ds-code' data-copy='fact-list' title='Copy'>fact-list</code><code class='ds-code' data-copy='fact-list_row' title='Copy'>fact-list_row</code><code class='ds-code' data-copy='fact-list_label' title='Copy'>fact-list_label</code><code class='ds-code' data-copy='fact-list_value' title='Copy'>fact-list_value</code></td><td>Molecule</td><td><code class='ds-code' data-copy='is-accent' title='Copy'>is-accent</code><code class='ds-code' data-copy='is-result' title='Copy'>is-result</code></td></tr>
-        <tr><td><span class='ds-sub'>.lens</span></td><td><code class='ds-code' data-copy='lens_component' title='Copy'>lens_component</code></td><td>Molecule</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.principle</span></td><td><code class='ds-code' data-copy='principle_card' title='Copy'>principle_card</code><code class='ds-code' data-copy='principle_icon' title='Copy'>principle_icon</code></td><td>Molecule</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.toast</span></td><td><code class='ds-code' data-copy='toast' title='Copy'>toast</code></td><td>Molecule</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.case</span></td><td><code class='ds-code' data-copy='case-card_component' title='Copy'>case-card_component</code></td><td>Organism</td><td><code class='ds-code' data-copy='work_item is-hidden' title='Copy'>work_item is-hidden</code></td></tr>
-        <tr><td><span class='ds-sub'>.case-art + ::after</span></td><td><code class='ds-code' data-copy='case-card_art' title='Copy'>case-card_art</code><code class='ds-code' data-copy='case-card_scrim' title='Copy'>case-card_scrim</code></td><td>Organism</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.client::before</span></td><td><code class='ds-code' data-copy='case-card_marker' title='Copy'>case-card_marker</code></td><td>Organism</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.glance</span></td><td><code class='ds-code' data-copy='glance_component' title='Copy'>glance_component</code></td><td>Organism</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.site-header</span></td><td><code class='ds-code' data-copy='nav_component' title='Copy'>nav_component</code></td><td>Organism</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.contact</span></td><td><code class='ds-code' data-copy='section_contact' title='Copy'>section_contact</code></td><td>Organism</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.hero h1, .contact h2</span></td><td><code class='ds-code' data-copy='heading-style-display' title='Copy'>heading-style-display</code></td><td>Utility</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.section-head h2</span></td><td><code class='ds-code' data-copy='heading-style-h2' title='Copy'>heading-style-h2</code></td><td>Utility</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>.hero-lede</span></td><td><code class='ds-code' data-copy='text-size-large text-color-secondary' title='Copy'>text-size-large text-color-secondary</code></td><td>Utility</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>404, Password, Search, Work sample</span></td><td><code class='ds-code' data-copy='util_section' title='Copy'>util_section</code><code class='ds-code' data-copy='util_content' title='Copy'>util_content</code><code class='ds-code' data-copy='util_actions' title='Copy'>util_actions</code><code class='ds-code' data-copy='util_code' title='Copy'>util_code</code><code class='ds-code' data-copy='util_media' title='Copy'>util_media</code></td><td>Template</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>Password and Search forms</span></td><td><code class='ds-code' data-copy='util_form' title='Copy'>util_form</code><code class='ds-code' data-copy='util_label' title='Copy'>util_label</code><code class='ds-code' data-copy='util_input' title='Copy'>util_input</code><code class='ds-code' data-copy='util_error' title='Copy'>util_error</code><code class='ds-code' data-copy='util_search' title='Copy'>util_search</code></td><td>Molecule</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>Search results</span></td><td><code class='ds-code' data-copy='util_results' title='Copy'>util_results</code><code class='ds-code' data-copy='util_result' title='Copy'>util_result</code><code class='ds-code' data-copy='util_result-title' title='Copy'>util_result-title</code><code class='ds-code' data-copy='util_result-url' title='Copy'>util_result-url</code><code class='ds-code' data-copy='util_result-text' title='Copy'>util_result-text</code></td><td>Organism</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>case hero</span></td><td><code class='ds-code' data-copy='case-hero_component' title='Copy'>case-hero_component</code><code class='ds-code' data-copy='case-hero_grid' title='Copy'>case-hero_grid</code><code class='ds-code' data-copy='case-hero_art' title='Copy'>case-hero_art</code></td><td>Organism</td><td><code class='ds-code' data-copy='case-hero_note' title='Copy'>case-hero_note</code></td></tr>
-        <tr><td><span class='ds-sub'>summary</span></td><td><code class='ds-code' data-copy='case-summary_component' title='Copy'>case-summary_component</code><code class='ds-code' data-copy='case-summary_cell' title='Copy'>case-summary_cell</code><code class='ds-code' data-copy='case-summary_skills' title='Copy'>case-summary_skills</code><code class='ds-code' data-copy='case-summary_topics' title='Copy'>case-summary_topics</code></td><td>Organism</td><td><code class='ds-code' data-copy='is-role' title='Copy'>is-role</code></td></tr>
-        <tr><td><span class='ds-sub'>chapter</span></td><td><code class='ds-code' data-copy='case-chapter' title='Copy'>case-chapter</code><code class='ds-code' data-copy='case-chapter_header' title='Copy'>case-chapter_header</code><code class='ds-code' data-copy='case-prose' title='Copy'>case-prose</code></td><td>Organism</td><td><code class='ds-code' data-copy='is-overview' title='Copy'>is-overview</code><code class='ds-code' data-copy='is-aurora' title='Copy'>is-aurora</code></td></tr>
-        <tr><td><span class='ds-sub'>artifact</span></td><td><code class='ds-code' data-copy='artifact_component' title='Copy'>artifact_component</code><code class='ds-code' data-copy='artifact_header' title='Copy'>artifact_header</code><code class='ds-code' data-copy='artifact_eyebrow' title='Copy'>artifact_eyebrow</code><code class='ds-code' data-copy='artifact_title' title='Copy'>artifact_title</code></td><td>Organism</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>pager</span></td><td><code class='ds-code' data-copy='case-pager_component' title='Copy'>case-pager_component</code><code class='ds-code' data-copy='case-pager_head' title='Copy'>case-pager_head</code><code class='ds-code' data-copy='case-pager_title' title='Copy'>case-pager_title</code><code class='ds-code' data-copy='case-pager_grid' title='Copy'>case-pager_grid</code><code class='ds-code' data-copy='case-pager_kicker' title='Copy'>case-pager_kicker</code></td><td>Organism</td><td><code class='ds-code' data-copy='case-card is-wide' title='Copy'>case-card is-wide</code><code class='ds-code' data-copy='is-next' title='Copy'>is-next</code><code class='ds-code' data-copy='is-prev' title='Copy'>is-prev</code><code class='ds-code' data-copy='is-single' title='Copy'>is-single</code><code class='ds-code' data-copy='is-empty' title='Copy'>is-empty</code></td></tr>
-        <tr><td><span class='ds-sub'>prototype embed</span></td><td><code class='ds-code' data-copy='case-embed' title='Copy'>case-embed</code><code class='ds-code' data-copy='case-embed_frame' title='Copy'>case-embed_frame</code><code class='ds-code' data-copy='case-embed_handle' title='Copy'>case-embed_handle</code><code class='ds-code' data-copy='case-embed_grip' title='Copy'>case-embed_grip</code></td><td>Molecule</td><td><code class='ds-code' data-copy='is-resizing' title='Copy'>is-resizing</code></td></tr>
-        <tr><td><span class='ds-sub'>image group</span></td><td><code class='ds-code' data-copy='case-prose figure (Rich Text)' title='Copy'>case-prose figure (Rich Text)</code><code class='ds-code' data-copy='rte-image-viewer__nav' title='Copy'>rte-image-viewer__nav</code><code class='ds-code' data-copy='rte-image-viewer__nav-icon' title='Copy'>rte-image-viewer__nav-icon</code><code class='ds-code' data-copy='rte-image-viewer__dots' title='Copy'>rte-image-viewer__dots</code><code class='ds-code' data-copy='rte-image-viewer__dot' title='Copy'>rte-image-viewer__dot</code></td><td>Molecule</td><td><code class='ds-code' data-copy='is-grouped' title='Copy'>is-grouped</code><code class='ds-code' data-copy='is-group-first' title='Copy'>is-group-first</code><code class='ds-code' data-copy='is-group-last' title='Copy'>is-group-last</code><code class='ds-code' data-copy='is-group (viewer)' title='Copy'>is-group (viewer)</code><code class='ds-code' data-copy='is-current (dot)' title='Copy'>is-current (dot)</code></td></tr>
-        <tr><td><span class='ds-sub'>contact</span></td><td><code class='ds-code' data-copy='System / Contact: section_contact' title='Copy'>System / Contact: section_contact</code><code class='ds-code' data-copy='contact_heading' title='Copy'>contact_heading</code><code class='ds-code' data-copy='contact_text' title='Copy'>contact_text</code><code class='ds-code' data-copy='contact_actions' title='Copy'>contact_actions</code></td><td>Organism</td><td><code class='ds-code' data-copy='button is-on-dark' title='Copy'>button is-on-dark</code><code class='ds-code' data-copy='button is-ghost-dark' title='Copy'>button is-ghost-dark</code></td></tr>
-        <tr><td><span class='ds-sub'>metric</span></td><td><code class='ds-code' data-copy='metric_card' title='Copy'>metric_card</code><code class='ds-code' data-copy='metric_value' title='Copy'>metric_value</code><code class='ds-code' data-copy='metric_label' title='Copy'>metric_label</code><code class='ds-code' data-copy='metric_method' title='Copy'>metric_method</code></td><td>Molecule</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>persona</span></td><td><code class='ds-code' data-copy='case-personas' title='Copy'>case-personas</code><code class='ds-code' data-copy='case-subhead' title='Copy'>case-subhead</code><code class='ds-code' data-copy='persona_list' title='Copy'>persona_list</code><code class='ds-code' data-copy='persona_card' title='Copy'>persona_card</code><code class='ds-code' data-copy='persona_header' title='Copy'>persona_header</code><code class='ds-code' data-copy='persona_portrait' title='Copy'>persona_portrait</code><code class='ds-code' data-copy='persona_avatar' title='Copy'>persona_avatar</code><code class='ds-code' data-copy='persona_check' title='Copy'>persona_check</code><code class='ds-code' data-copy='persona_name' title='Copy'>persona_name</code><code class='ds-code' data-copy='persona_role' title='Copy'>persona_role</code><code class='ds-code' data-copy='persona_text' title='Copy'>persona_text</code></td><td>Molecule</td><td><code class='ds-code' data-copy='is-outcome' title='Copy'>is-outcome</code></td></tr>
-        <tr><td><span class='ds-sub'>reference</span></td><td><code class='ds-code' data-copy='case-references' title='Copy'>case-references</code><code class='ds-code' data-copy='reference_list' title='Copy'>reference_list</code><code class='ds-code' data-copy='reference_card' title='Copy'>reference_card</code><code class='ds-code' data-copy='reference_quote' title='Copy'>reference_quote</code><code class='ds-code' data-copy='reference_by' title='Copy'>reference_by</code><code class='ds-code' data-copy='reference_photo' title='Copy'>reference_photo</code><code class='ds-code' data-copy='reference_who' title='Copy'>reference_who</code><code class='ds-code' data-copy='reference_name' title='Copy'>reference_name</code><code class='ds-code' data-copy='reference_ext' title='Copy'>reference_ext</code><code class='ds-code' data-copy='reference_role' title='Copy'>reference_role</code></td><td>Molecule</td><td></td></tr>
-        <tr><td><span class='ds-sub'>subnav</span></td><td><code class='ds-code' data-copy='subnav_component' title='Copy'>subnav_component</code><code class='ds-code' data-copy='subnav_list' title='Copy'>subnav_list</code><code class='ds-code' data-copy='subnav_link' title='Copy'>subnav_link</code><code class='ds-code' data-copy='subnav_num' title='Copy'>subnav_num</code><code class='ds-code' data-copy='subnav_progress' title='Copy'>subnav_progress</code></td><td>Organism</td><td><code class='ds-code' data-copy='is-current' title='Copy'>is-current</code></td></tr>
-        <tr><td><span class='ds-sub'>card art link</span></td><td><code class='ds-code' data-copy='case-card_art-link' title='Copy'>case-card_art-link</code></td><td>Molecule</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>footer</span></td><td><code class='ds-code' data-copy='System / Footer: footer_component' title='Copy'>System / Footer: footer_component</code><code class='ds-code' data-copy='footer_row' title='Copy'>footer_row</code><code class='ds-code' data-copy='footer_link' title='Copy'>footer_link</code></td><td>Organism</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>data holder</span></td><td><code class='ds-code' data-copy='u-data-holder' title='Copy'>u-data-holder</code></td><td>Utility</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>header</span></td><td><code class='ds-code' data-copy='System / Header: nav_component' title='Copy'>System / Header: nav_component</code><code class='ds-code' data-copy='nav_brand' title='Copy'>nav_brand</code><code class='ds-code' data-copy='nav_actions' title='Copy'>nav_actions</code></td><td>Organism</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>artifact index</span></td><td><code class='ds-code' data-copy='artifact-index_list' title='Copy'>artifact-index_list</code><code class='ds-code' data-copy='artifact-index_link' title='Copy'>artifact-index_link</code></td><td>Molecule</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>case switcher</span></td><td><code class='ds-code' data-copy='case-switch' title='Copy'>case-switch</code><code class='ds-code' data-copy='case-switch_toggle' title='Copy'>case-switch_toggle</code><code class='ds-code' data-copy='case-switch_chev' title='Copy'>case-switch_chev</code><code class='ds-code' data-copy='case-switch_menu' title='Copy'>case-switch_menu</code><code class='ds-code' data-copy='case-switch_label' title='Copy'>case-switch_label</code><code class='ds-code' data-copy='case-switch_list' title='Copy'>case-switch_list</code><code class='ds-code' data-copy='case-switch_link' title='Copy'>case-switch_link</code><code class='ds-code' data-copy='case-switch_name' title='Copy'>case-switch_name</code><code class='ds-code' data-copy='case-hero_eyebrow' title='Copy'>case-hero_eyebrow</code></td><td>Molecule</td><td><code class='ds-code' data-copy='is-open' title='Copy'>is-open</code><code class='ds-code' data-copy='is-end' title='Copy'>is-end</code></td></tr>
-        <tr><td><span class='ds-sub'>topic</span></td><td><code class='ds-code' data-copy='tag' title='Copy'>tag</code><code class='ds-code' data-copy='tag_icon' title='Copy'>tag_icon</code></td><td>Atom</td><td><code class='ds-code' data-copy='is-icon' title='Copy'>is-icon</code></td></tr>
-        <tr><td><span class='ds-sub'>case art</span></td><td><code class='ds-code' data-copy='case-card_broll (img)' title='Copy'>case-card_broll (img)</code><code class='ds-code' data-copy='case-card_tone' title='Copy'>case-card_tone</code><code class='ds-code' data-copy='case-card_shade' title='Copy'>case-card_shade</code><code class='ds-code' data-copy='case-card_sheen' title='Copy'>case-card_sheen</code></td><td>Molecule</td><td><span class='ds-sub'>None</span></td></tr>
-        <tr><td><span class='ds-sub'>hero band and carousel</span></td><td><code class='ds-code' data-copy='case-stage' title='Copy'>case-stage</code><code class='ds-code' data-copy='case-stage_viewport' title='Copy'>case-stage_viewport</code><code class='ds-code' data-copy='case-stage_controls' title='Copy'>case-stage_controls</code><code class='ds-code' data-copy='case-slide' title='Copy'>case-slide</code><code class='ds-code' data-copy='case-slide_caption' title='Copy'>case-slide_caption</code><code class='ds-code' data-copy='case-device' title='Copy'>case-device</code><code class='ds-code' data-copy='case-device_bar' title='Copy'>case-device_bar</code><code class='ds-code' data-copy='case-device_screen' title='Copy'>case-device_screen</code><code class='ds-code' data-copy='case-device_img' title='Copy'>case-device_img</code></td><td>Organism</td><td><code class='ds-code' data-copy='data-hero (band)' title='Copy'>data-hero (band)</code><code class='ds-code' data-copy='data-orient' title='Copy'>data-orient</code></td></tr>
-        <tr><td><span class='ds-sub'>before/after (Rich Text embed)</span></td><td><code class='ds-code' data-copy='ba-compare' title='Copy'>ba-compare</code><code class='ds-code' data-copy='ba-compare_frame' title='Copy'>ba-compare_frame</code><code class='ds-code' data-copy='ba-compare_img' title='Copy'>ba-compare_img</code><code class='ds-code' data-copy='ba-compare_before' title='Copy'>ba-compare_before</code><code class='ds-code' data-copy='ba-compare_tag' title='Copy'>ba-compare_tag</code><code class='ds-code' data-copy='ba-compare_handle' title='Copy'>ba-compare_handle</code><code class='ds-code' data-copy='ba-compare_knob' title='Copy'>ba-compare_knob</code><code class='ds-code' data-copy='ba-compare_hint' title='Copy'>ba-compare_hint</code></td><td>Molecule</td><td><code class='ds-code' data-copy='is-before' title='Copy'>is-before</code><code class='ds-code' data-copy='is-after' title='Copy'>is-after</code><code class='ds-code' data-copy='is-dragging' title='Copy'>is-dragging</code><code class='ds-code' data-copy='is-touched' title='Copy'>is-touched</code></td></tr>
-        <tr><td><span class='ds-sub'>data table (Rich Text embed)</span></td><td><code class='ds-code' data-copy='rt-table' title='Copy'>rt-table</code><code class='ds-code' data-copy='rt-table_scroll' title='Copy'>rt-table_scroll</code><code class='ds-code' data-copy='rt-table_caption' title='Copy'>rt-table_caption</code><code class='ds-code' data-copy='rt-table_sort' title='Copy'>rt-table_sort</code></td><td>Molecule</td><td><code class='ds-code' data-copy='is-compact' title='Copy'>is-compact</code><code class='ds-code' data-copy='is-striped' title='Copy'>is-striped</code><code class='ds-code' data-copy='is-stack' title='Copy'>is-stack</code><code class='ds-code' data-copy='is-num' title='Copy'>is-num</code><code class='ds-code' data-copy='is-highlight' title='Copy'>is-highlight</code></td></tr>
-        </tbody>
-        </table></div>
-      </section>
-      <section class="ds-section" id="wf-cms">
-        <h2>CMS collections</h2>
-        <p class="ds-lede">Two collections feed the rebuilt pages: Home cards for the homepage, and the existing Projects collection for the case study template.</p>
-        <h3 class='ds-h3'>Home cards</h3>
-        <p class='ds-lede'>Home’s Selected work list reads Projects (Portfolio status ≠ Hidden, by Sort). The case page’s Keep reading and switcher use the same fields. Nested lists and a small embed turn references into card text.</p>
-        <div class='ds-table-wrap'>
-        <table class='ds-table'>
-        <thead>
-        <tr><th>Field</th><th>Type</th><th>Drives</th><th>Example</th></tr></thead>
-        <tbody>
-        <tr><td>h1 Headline</td><td>Plain text</td><td>case-card_title-link text</td><td>Give touring bands one shared source of truth</td></tr>
-        <tr><td>Which job? › Employer or Client › Name</td><td>Multi-reference</td><td>Meta line client (several joined with commas)</td><td>Nuesoft Technologies</td></tr>
-        <tr><td>Which job? › Date Start, Date End</td><td>Multi-reference</td><td>Meta line years: earliest start to latest end; no end reads “present”</td><td>2021–2024</td></tr>
-        <tr><td>TL;DR Subheadline</td><td>Plain text</td><td>case-card_problem</td><td>On self-managed tours…</td></tr>
-        <tr><td>Card: My role, Card: Result</td><td>Plain text ×2</td><td>fact-list rows</td><td>Solo product designer…</td></tr>
-        <tr><td>Card: Read time</td><td>Plain text</td><td>case-card_read-time</td><td>9 min read</td></tr>
-        <tr><td>Topics</td><td>Multi-reference</td><td>Lens tags and the hiring filter (Design System → systems, UX → research, Service → service, Dev → frontend, Product or Process → strategy, Writing or SEO → content)</td><td>Design System, UX</td></tr>
-        <tr><td>Portfolio status</td><td>Option</td><td>Hidden: not listed. Under Construction: Draft badge and “Read the draft” button. Ready: no badge</td><td>Ready</td></tr>
-        <tr><td>Color › C/7, E/D</td><td>Reference to Semantic colors</td><td>data-accent attributes, copied to --card-accent; falls back to OKLCH from Color › Hue°</td><td>#008EBA</td></tr>
-        <tr><td>Thumbnail Pic</td><td>Image</td><td>case-card_broll b-roll</td><td>Cel illustration</td></tr>
-        <tr><td>Sort</td><td>Number</td><td>Card order</td><td>2</td></tr>
-        <tr><td>Slug</td><td>Slug</td><td>Title link and button is-accent</td><td>daysheet-app</td></tr>
-        </tbody>
-        </table></div>
-        <div class='ds-note is-webflow'><b>Why the embed?</b> Color fields can’t bind to custom attributes, and nested lists can’t be joined in the Designer, so a short script reads hidden holders and writes the card attributes.</div>
-        <h3 class='ds-h3'>Hero carousel fields</h3>
-        <p class='ds-lede'>Projects group “Hero carousel” fills the three device frames in the case hero.</p>
-        <div class='ds-table-wrap'>
-        <table class='ds-table'>
-        <thead>
-        <tr><th>Field</th><th>Type</th><th>Drives</th><th>Example</th></tr></thead>
-        <tbody>
-        <tr><td>carousel-image-1-mobile, carousel-image-1-text</td><td>Image, Plain text</td><td>Slide 1: phone frame and caption</td><td>Day view</td></tr>
-        <tr><td>carousel-image-2-desktop, carousel-image-2-text</td><td>Image, Plain text</td><td>Slide 2: browser frame and caption</td><td>Admin dashboard</td></tr>
-        <tr><td>carousel-image-3, -3-orientation, -3-text</td><td>Image, Option (Mobile/Desktop), Plain text</td><td>Slide 3: frame type via data-orient, and caption</td><td>Mobile</td></tr>
-        </tbody>
-        </table></div>
-        <h3 class='ds-h3'>Projects template field map</h3>
-        <p class='ds-lede'>How Projects fields fill the case page.</p>
-        <div class='ds-table-wrap'>
-        <table class='ds-table'>
-        <thead>
-        <tr><th>Page area</th><th>Projects fields</th><th>Component</th><th>Notes</th></tr></thead>
-        <tbody>
-        <tr><td>Hero meta</td><td>Eyebrow; Which job? › dates; Portfolio status</td><td><code class='ds-code' data-copy='case-hero_meta'>case-hero_meta</code><code class='ds-code' data-copy='case-switch'>case-switch</code></td><td>The eyebrow is the switcher button; years come from Which job?; Under Construction adds a Draft badge</td></tr>
-        <tr><td>Case switcher</td><td>Projects (Portfolio status ≠ Hidden, by Sort) › Eyebrow, h1 Headline, Slug</td><td><code class='ds-code' data-copy='case-switch_menu'>case-switch_menu</code><code class='ds-code' data-copy='case-switch_link'>case-switch_link</code></td><td>Same list in the hero and Keep reading</td></tr>
-        <tr><td>Hero title and lede</td><td>h1 Headline, TL;DR Subheadline</td><td><code class='ds-code' data-copy='case-hero_title'>case-hero_title</code><code class='ds-code' data-copy='case-hero_lede'>case-hero_lede</code></td><td></td></tr>
-        <tr><td>Hero art</td><td>Thumbnail Pic; Hero carousel group</td><td><code class='ds-code' data-copy='case-hero_art'>case-hero_art</code></td><td>Recolored by --hue; product screens in device frames</td></tr>
-        <tr><td>Role facts</td><td>Which job? (first Position) › Job Title, Date Start, Date End; Employer or Client › Name, City &amp; State</td><td><code class='ds-code' data-copy='fact-list'>fact-list</code></td><td>Nested list; no end date reads “present”</td></tr>
-        <tr><td>Metrics</td><td>Outcome 1 and 2: Huge numeric, Stated metric, Methodology</td><td><code class='ds-code' data-copy='metric_card'>metric_card</code></td><td>Methodology is the small print</td></tr>
-        <tr><td>Differentiator, skills</td><td>Differentiator; Topics › Name, Icon Black</td><td><code class='ds-code' data-copy='case-summary_note'>case-summary_note</code><code class='ds-code' data-copy='tag is-icon'>tag is-icon</code></td><td>Topics in CMS order; pills wrap</td></tr>
-        <tr><td>Overview</td><td>0. Preamble</td><td><code class='ds-code' data-copy='case-chapter is-overview'>case-chapter is-overview</code></td><td>Text only</td></tr>
-        <tr><td>Chapters 1–3</td><td>1. PROBLEM, 2. INSIGHT, 3. DECISION; Personas › Avatar, Name, Role, Problem Short</td><td><code class='ds-code' data-copy='case-chapter'>case-chapter</code><code class='ds-code' data-copy='case-prose'>case-prose</code><code class='ds-code' data-copy='persona_card'>persona_card</code></td><td>“Who I designed for” follows Insight</td></tr>
-        <tr><td>4 Build</td><td>4a–4d GALLERY: Eyebrow, Heading, Content</td><td><code class='ds-code' data-copy='artifact_component'>artifact_component</code></td><td>Empty slots hide</td></tr>
-        <tr><td>5 Delivery</td><td>5. DELIVERY</td><td><code class='ds-code' data-copy='case-chapter'>case-chapter</code></td><td></td></tr>
-        <tr><td>6 Validation</td><td>6. VALIDATION; references[] › References (Photo, Name, LinkedIn, Body) + relationship</td><td><code class='ds-code' data-copy='case-chapter'>case-chapter</code><code class='ds-code' data-copy='reference_card'>reference_card</code></td><td>“In their words” (0–2 references) closes the chapter; not in the subnav</td></tr>
-        <tr><td>7 Impact</td><td>7. IMPACT; Personas › Outcome Short</td><td><code class='ds-code' data-copy='case-chapter'>case-chapter</code><code class='ds-code' data-copy='persona_card is-outcome'>persona_card is-outcome</code></td><td>“What changed for them” closes the chapter</td></tr>
-        <tr><td>8 Reflection</td><td>8. REFLECTION</td><td><code class='ds-code' data-copy='case-chapter is-aurora'>case-chapter is-aurora</code></td><td>Full-bleed hue aurora band</td></tr>
-        <tr><td>Keep reading</td><td>Projects (Portfolio status ≠ Hidden, by Sort) › Thumbnail Pic, Eyebrow, h1 Headline, TL;DR, Slug, Card: Read time; Which job? › dates; Color › C/7, E/D</td><td><code class='ds-code' data-copy='case-pager_component'>case-pager_component</code><code class='ds-code' data-copy='case-card_component'>case-card_component</code></td><td>Next and previous listed cases, wrapping</td></tr>
-        <tr><td>Color</td><td>Color › Hue°</td><td><code class='ds-code' data-copy='u-data-holder'>u-data-holder</code></td><td>Read into --hue from a hidden u-data-holder; cards use C/7 and E/D</td></tr>
-        <tr><td>Not shown</td><td>Name, Category, Redirect URL, Hero Banner Pic, Relationships Pic, Screens Pic, Outcome 1 and 2: Graphic, Legacy fields, RETIRED fields, DUMP</td><td><span class='ds-sub'>None</span></td><td>Sort and Portfolio status order and filter the switcher and pager. The pictures and Graphics stay in the CMS; Redirect URL held the retired slide decks.</td></tr>
-        </tbody>
-        </table></div>
-      </section>
-      <section class="ds-section" id="wf-code">
-        <h2>Custom code</h2>
-        <p class="ds-lede">What the Designer can’t do lives in five shared System components inside page-wrapper, plus a few page embeds. Tokens and the component manifest close the section as JSON.</p>
-        <div class='ds-table-wrap'>
-        <table class='ds-table'>
-        <thead>
-        <tr><th>Component</th><th>What it covers</th><th>Where</th></tr></thead>
-        <tbody>
-        <tr><td><b>System / Styles</b></td><td>Theme init before paint, short token aliases (<code class='ds-code' data-copy='--ink'>--ink</code> → <code class='ds-code' data-copy='--_theme---color--ink'>--_theme---color--ink</code>), card accents, layouts and hovers, Rich Text table styles (rt-table), focus rings, reduced motion.</td><td>First child of page-wrapper</td></tr>
-        <tr><td><b>System / Illustration library</b></td><td>Six B-roll scenes as &lt;template&gt;s, plus shared halftone patterns. (The six insets are retired.)</td><td>End of page-wrapper</td></tr>
-        <tr><td><b>System / Header</b></td><td>Brand, theme switch and Contact, plus the contact form: a native Modal holding a native Form. Its embed styles the modal and site-wide quotes, opens the form from any <code class='ds-code' data-copy='data-contact-open'>data-contact-open</code> button, runs subnav scroll-spy and reading progress, and smooths same-page links.</td><td>Before the page’s subnav_component</td></tr>
-        <tr><td><b>System / Footer</b></td><td>Credit line, Back to top and the Design system link.</td><td>After main-wrapper on every rebuilt page</td></tr>
-        <tr><td><b>System / Contact</b></td><td>Heading, line, Send a message, LinkedIn, Download resume. Always dark.</td><td>Home, and every case study between main-wrapper and System / Footer</td></tr>
-        <tr><td><b>System / Script</b></td><td>Icons, card hydration from CMS attributes, hiring filter, theme switch, resume links (open the PDF in a new tab), toast, and the Rich Text table helper: caption label, phone labels, sorting.</td><td>Last child of page-wrapper</td></tr>
-        </tbody>
-        </table></div>
-        <div class='ds-note is-webflow'><b>Tag styles are a clean base.</b> body: paper, ink, sans, Step/0, 400. h1–h6: no margin, 1.2 leading, 700; classes set sizes. Paragraphs and lists: no margin or indent. Links inherit color with no underline.</div>
-        <div class='ds-note is-webflow'><b>No email address on the site.</b> Messages go through the Contact form. Webflow emails each submission to the address in Site settings › Forms.</div>
-        <div class='ds-note is-webflow'><b>Scripts don’t run in the Designer.</b> B-roll, tags and accents appear in Preview and on the published site.</div>
-        <div class='ds-table-wrap'>
-        <table class='ds-table'>
-        <thead>
-        <tr><th>Page-level code</th><th>What it covers</th><th>Where</th></tr></thead>
-        <tbody>
-        <tr><td><b>Home: card links</b></td><td>Builds case links from the Project slug and colors the How I work icon tiles.</td><td>End of section_work</td></tr>
-        <tr><td><b>Home: cards from references</b></td><td>Turns Which job?, Topics, Portfolio status and Color into the card’s client, years, lenses, badge and accents.</td><td>After the Selected work list</td></tr>
-        <tr><td><b>Projects Template: case styles</b></td><td>Hue roles and dark values, rich text and figure rules, empty-chapter hiding and renumbering, video ratios.</td><td>Inside the case page-wrapper</td></tr>
-        <tr><td><b>Projects Template: hue</b></td><td>Reads Color › Hue° from a hidden bound text element (u-data-holder) into --hue.</td><td>End of the case page-wrapper</td></tr>
-        <tr><td><b>Projects Template: hero fixes</b></td><td>Summary border, client marker, ▲ captions, full-width videos, gallery spacing, media corners, image groups with a paging viewer, resizable prototype frames.</td><td>End of the case page-wrapper</td></tr>
-        <tr><td><b>Projects Template: CMS layout</b></td><td>Quote, methodology, persona, pager and switcher styles. Script: role years, empty-part hiding, persona filtering, the switcher, Next and Previous.</td><td>After hero fixes, in the case page-wrapper</td></tr>
-        <tr><td><b>Projects Template: page custom code</b></td><td>The image viewer (zoom, pan, pinch).</td><td>Page settings › Custom code</td></tr>
-        <tr><td><b>Projects Template: case selector bullets</b></td><td>Case-color dots in the case switcher and the accent outline on zoomable images.</td><td>End of the case page-wrapper</td></tr>
-        <tr><td><b>Projects Template: hero band and carousel</b></td><td>The dark hero band, the three-screen device carousel, and the switcher's bottom sheet on phones.</td><td>After the CMS layout embed</td></tr>
-        <tr><td><b>Projects Template: card data from references</b></td><td>The same reference mapping for the pager and switcher cards.</td><td>After the hidden card data list</td></tr>
-        <tr><td><b>Rich Text: before/after</b></td><td>Pasted per use; carries its own CSS and script (ba-compare).</td><td>Inside a Rich Text field</td></tr>
-        <tr><td><b>Design System page</b></td><td>Docs styles (two embeds), docs script, sidebar offset under the 68px header.</td><td>Inside ds-page</td></tr>
-        </tbody>
-        </table></div>
-      </section>
       <section class="ds-section" id="data">
         <h2>Machine-readable data</h2>
         <p class="ds-lede">Tokens as W3C Design Tokens–style JSON, plus a component manifest, built from the same source as this page.</p>

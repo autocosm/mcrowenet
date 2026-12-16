@@ -53,8 +53,8 @@ form without the slash.
    (`case-template-e7.js`), is `src/ui/organisms/case-hero/hero-carousel.js`.
 7. **Work sample template.** Dropped: Work samples are retired.
 8. **Design system page.** Ported. The Webflow handoff sections (variables,
-   class map, CMS, custom code) are kept as written; they describe the
-   Webflow build, so edit or drop them once Webflow is retired.
+   class map, CMS, custom code) were removed at launch; the last copy is in
+   git history.
 9. **Custom domain.** The site deploys to GitHub Pages
    (`.github/workflows/deploy.yml`). To move mcrowe.net off Webflow, add the
    domain in Settings > Pages; the workflow then builds without the
@@ -124,7 +124,7 @@ Webflow's `/design-system` page was built from HTML Embeds: one per section,
 plus three `<style>` embeds and a closing script. It's organized with Atomic
 Design: Overview, Foundations (color, accents, type, spacing, radius,
 elevation, motion, illustration), Components (8 atoms, 16 molecules,
-11 organisms, 2 templates) and Webflow handoff. Every specimen uses the real
+11 organisms, 2 templates) and Webflow handoff (since removed). Every specimen uses the real
 component classes.
 
 | Webflow | Here |

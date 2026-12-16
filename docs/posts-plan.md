@@ -69,9 +69,9 @@ a menu button is only needed if links are added.
 
 ## 4. Sample data
 
-Three sample posts in `content/posts/sample-*`. Each is titled "Sample post:",
-badged "Sample", noindex and left out of the sitemap, so none of it can be
-mistaken for real writing. Delete the folders before launch.
+The sample posts (titled "Sample post:", badged "Sample", noindex) were
+deleted before launch (December 2026). `"sample": true` still works for any
+future placeholder post.
 
 ## 5. Preview
 
@@ -118,6 +118,5 @@ Not done yet: RSS, OG images for posts, full-size hero images.
 - Standalone Markdown images in a post body become numbered, captioned
   `post-figure`s (`figuresOf()`), without the case study image viewer.
 - Posts may have no topics and no related projects; they use the brand hue
-  (or their own `hue`) and filter under "Other". Sample:
-  `sample-a-winter-morning-hike` (also shows the no-hero-image layout).
+  (or their own `hue`) and filter under "Other".
 - Body images are Figma AI placeholders, now at full size (1536×1024 PNG).
