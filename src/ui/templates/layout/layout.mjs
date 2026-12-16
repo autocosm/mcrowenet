@@ -16,15 +16,12 @@
 import { html, raw } from "../../../lib/html.mjs";
 import { abs, jsonLd, live } from "../../../lib/seo.mjs";
 
-// The site font: Plus Jakarta Sans from the Google Fonts API, variable weight
-// 300–800 in upright and italic (every weight the design system uses).
-// Used by --font-sans in src/ui/tokens/tokens.css.
-const FONTS_URL = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap";
-
-// FONT_TRIAL (temporary, molecules/font-trial): applies the font picked in
-// the corner picker before first paint (font-trial.js saves the name and
-// its stylesheet URL). Remove this and its <script> line when the font is chosen.
-const FONT_TRIAL_BOOT = `(function(){try{var f=localStorage.getItem('mc-font');if(!f)return;var h=localStorage.getItem('mc-font-href');if(h){var l=document.createElement('link');l.rel='stylesheet';l.dataset.fontTrial=f;l.href=h;document.head.appendChild(l)}document.documentElement.style.setProperty('--font-sans','"'+f+'", system-ui, sans-serif')}catch(e){}})();`;
+// The site font: Excon from the Fontshare API, one variable font (weights
+// 100–900, upright only; italics are slanted by the browser). Used by
+// --font-sans in src/ui/tokens/tokens.css. Excon is under the ITF Free Font
+// License, which allows it on this site but not as files in a public repo,
+// so it's served by Fontshare rather than from src/assets/.
+const FONTS_URL = "https://api.fontshare.com/v2/css?f[]=excon@1&display=swap";
 
 // Sets the theme class before first paint so there's no light flash.
 const THEME_BOOT = `(function(){try{var t=localStorage.getItem('mc-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('u-theme-dark')}catch(e){}})();`;
@@ -88,10 +85,9 @@ export default function layout(page, { site }) {
   ${(person.sameAs || []).map((u) => html`<link rel="me" href="${u}">
   `)}<link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <script>${raw(THEME_BOOT)}</script>
-  <script>${raw(FONT_TRIAL_BOOT)}</script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link rel="stylesheet" href="${FONTS_URL}">
   <link rel="stylesheet" href="/assets/css/main.css">
   ${scripts.map((src, i) => html`${i ? raw("\n  ") : ""}<script type="module" src="${src}"></script>`)}
