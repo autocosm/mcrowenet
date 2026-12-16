@@ -35,8 +35,10 @@ form without the slash.
    `src/assets/img/README.md`. Copy those before Webflow hosting ends.
 2. **Fonts.** The site font comes from the Google Fonts API (Plus Jakarta
    Sans for now), so nothing is self-hosted. A temporary picker
-   (`molecules/font-trial`) lets you try Figtree, Archivo, Jost and Xmind on
-   any page; once one is chosen, set it in `FONTS_URL` and `--font-sans` and
+   (`molecules/font-trial`) lets you try Figtree, Archivo, Jost and Xmind (Google
+   Fonts), Alpino, Author, Excon and Satoshi (Fontshare API; the Fontshare
+   license forbids putting the files in a public repo) and Outfit (OFL,
+   self-hosted in `src/assets/fonts/outfit/`) on any page; once one is chosen, set it in `FONTS_URL` and `--font-sans` and
    remove the picker (its `font-trial.json` says how).
 3. **Contact form.** Pick a backend (Formspree, Netlify Forms, a Cloudflare
    Worker…) and set `contactFormAction` in `content/site.json`. Until then the

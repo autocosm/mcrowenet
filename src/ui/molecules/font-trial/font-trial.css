@@ -28,3 +28,13 @@
   cursor: pointer;
 }
 @media print { .font-trial { display: none; } }
+
+/* Outfit (SIL Open Font License, src/assets/fonts/outfit/OFL.txt). Only
+ * downloaded when the picker sets --font-sans to it. */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/outfit/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

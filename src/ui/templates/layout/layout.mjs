@@ -22,9 +22,9 @@ import { abs, jsonLd, live } from "../../../lib/seo.mjs";
 const FONTS_URL = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap";
 
 // FONT_TRIAL (temporary, molecules/font-trial): applies the font picked in
-// the corner picker before first paint. Keep the list in step with FONTS in
-// font-trial.js. Remove this and its <script> line when the font is chosen.
-const FONT_TRIAL_BOOT = `(function(){try{var f=localStorage.getItem('mc-font');if(!f||['Figtree','Archivo','Jost','Xmind'].indexOf(f)<0)return;var l=document.createElement('link');l.rel='stylesheet';l.dataset.fontTrial=f;l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':ital,wght@0,300..800;1,300..800&display=swap';document.head.appendChild(l);document.documentElement.style.setProperty('--font-sans','"'+f+'", system-ui, sans-serif')}catch(e){}})();`;
+// the corner picker before first paint (font-trial.js saves the name and
+// its stylesheet URL). Remove this and its <script> line when the font is chosen.
+const FONT_TRIAL_BOOT = `(function(){try{var f=localStorage.getItem('mc-font');if(!f)return;var h=localStorage.getItem('mc-font-href');if(h){var l=document.createElement('link');l.rel='stylesheet';l.dataset.fontTrial=f;l.href=h;document.head.appendChild(l)}document.documentElement.style.setProperty('--font-sans','"'+f+'", system-ui, sans-serif')}catch(e){}})();`;
 
 // Sets the theme class before first paint so there's no light flash.
 const THEME_BOOT = `(function(){try{var t=localStorage.getItem('mc-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('u-theme-dark')}catch(e){}})();`;

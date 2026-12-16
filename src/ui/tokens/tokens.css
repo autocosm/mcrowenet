@@ -28,7 +28,9 @@
  * weights 300–800, upright and italic, which covers every weight the design
  * system uses (300, 400, 500, 600, 650, 700, 800). To change the site font,
  * change FONTS_URL and the first name in --font-sans. While the font trial
- * runs (molecules/font-trial), the corner picker overrides --font-sans. */
+ * runs (molecules/font-trial), the corner picker overrides --font-sans. Fontshare (ITF) fonts may be used
+ * on the site but not committed here: the repo is public, and their license
+ * forbids sharing the files through a public repository. */
 
 :root {
   /* ---------------------------------------------------------- Theme (light) */

@@ -134,7 +134,7 @@ src/
                                each folder: <name>.json contract, .hbs markup,
                                .mjs view model, .css, .js
   lib/                         build-time helpers: html``, SEO head, joins between collections
-  assets/                      copied into dist/assets/ as they are: img/ docs/
+  assets/                      copied into dist/assets/ as they are: img/ fonts/ docs/
     img/variants/, images.json WebP variants and their list (made by npm run images)
 tools/
   build.mjs                    the build
