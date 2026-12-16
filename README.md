@@ -285,8 +285,6 @@ a `body.md`:
   wider than the text on desktop. Post images don't open in the image
   viewer; case study images still do. Use 3:2 images, about 1500×1000.
 
-The `sample-*` posts are placeholders: delete them before launch.
-
 ### Writing Markdown
 
 The usual Markdown works: `### Headings`, `**bold**`, `*italic*`,

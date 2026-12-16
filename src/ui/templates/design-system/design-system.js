@@ -115,8 +115,7 @@ const PARENT = {
   accents: "color",
   radius: "spacing",
   elevation: "spacing",
-  "wf-classes": "wf-variables",
-  data: "wf-code",
+  data: "contracts",
 };
 
 if (nav && "IntersectionObserver" in window) {
