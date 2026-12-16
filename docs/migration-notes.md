@@ -29,10 +29,8 @@ form without the slash.
 
 ## To do before launch
 
-1. **Images.** Mostly done: the Webflow export is in `src/assets/img/` with
-   descriptive names, and content points at it. About 75 references had no
-   file in the export and still load from Webflow's CDN; the list is in
-   `src/assets/img/README.md`. Copy those before Webflow hosting ends.
+1. **Images.** Done: every image is in `src/assets/img/` and nothing loads
+   from Webflow's CDN (see `src/assets/img/README.md`).
 2. **Fonts.** Done: the brand font is Excon, served by the Fontshare API
    (`FONTS_URL` in `src/ui/templates/layout/layout.mjs`). Its license allows
    it on the site but not as files in this public repository.

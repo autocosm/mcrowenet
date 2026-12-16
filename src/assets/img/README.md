@@ -45,21 +45,14 @@ needs full resolution), and the build points the `<img>` at it with
 image, run it again and commit `variants/` and `images.json`. Skipped:
 `og/`, `brand/`, `icons/`, files that are already WebP and files under 40 KB.
 
-## Still on Webflow's CDN
+## Webflow's CDN
 
-These references had no matching file in the export, so they still load from
-`cdn.prod.website-files.com` / `uploads-ssl.webflow.com`:
-
-- The color GIF (`animcolor.gif`) on the design system page
-- Case card splash and screens images (`cs_*--00_splash.png`, `*_screens.png`,
-  `daysheet-hero__TEMP.png`) in each `content/projects/*/index.json`
-- About 20 gallery images in the `saas-design-system` case study
-
-`npm run fetch:webflow` downloads all of them (66 at last count) into this
-folder and rewrites the references; then run `npm run images`. Cloud sessions
-can only run it once `cdn.prod.website-files.com` and
-`uploads-ssl.webflow.com` are allowed in their network settings.
-Where those hosts are blocked, save the files from a browser into a folder
-and run `npm run fetch:webflow -- --from <folder>` instead (files are matched
-by their Webflow asset id or name).
-Find what's left with `grep -rn "website-files.com\|webflow.com" content src`.
+Nothing loads from Webflow anymore. The last 33 images (case card splash and
+screens images, and the `saas-design-system` gallery) were saved by hand and
+imported in December 2026 with
+`npm run fetch:webflow -- --from <folder>`, which matches files by their
+Webflow asset id or name (subfolders included) and rewrites the references.
+If a new Webflow URL turns up, the same command (or plain
+`npm run fetch:webflow` where `cdn.prod.website-files.com` and
+`uploads-ssl.webflow.com` are reachable) brings it in; then run
+`npm run images`.
