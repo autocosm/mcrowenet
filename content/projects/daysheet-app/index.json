@@ -41,10 +41,10 @@
       "alt": "Black-and-white illustration of a band and fans cheering together in a packed concert crowd under stage lights."
     },
     "hero": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a77c3ad466e2f3a4a747f2e_daysheet-hero__TEMP.png"
+      "src": "/assets/img/projects/daysheet-app/daysheet-hero__TEMP.png"
     },
     "screens": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6afe974c6cc848e2ea2fe691_daysheet-ux_screens.png"
+      "src": "/assets/img/projects/daysheet-app/daysheet-ux_screens.png"
     }
   },
   "carousel": [

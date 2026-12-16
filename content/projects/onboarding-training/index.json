@@ -39,10 +39,10 @@
       "alt": "Black-and-white illustration of two women at an office computer, one leaning in to help the other."
     },
     "hero": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a6cef9b1baf55e68b898928_cs_gopak-cx--00_splash.png"
+      "src": "/assets/img/projects/onboarding-training/cs_gopak-cx--00_splash.png"
     },
     "screens": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a6d778ed6c1be489ffe571a_nuemd-cx_screens.png"
+      "src": "/assets/img/projects/onboarding-training/nuemd-cx_screens.png"
     }
   },
   "carousel": [

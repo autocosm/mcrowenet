@@ -39,10 +39,10 @@
       "alt": "Illustration of martial arts students lined up in uniform, overlaid with a card showing the enrollment journey from search to first class."
     },
     "hero": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a66af18794e48c4cdb8abc3_cs_ima-digital--00_splash.png"
+      "src": "/assets/img/projects/martial-arts-digital-strategy/cs_ima-digital--00_splash.png"
     },
     "screens": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a67dcff6cddf8d9594c44f8_ima-digital_screens.png"
+      "src": "/assets/img/projects/martial-arts-digital-strategy/ima-digital_screens.png"
     }
   },
   "carousel": [

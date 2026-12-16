@@ -369,6 +369,26 @@
       }
     ]
   },
+  "/assets/img/projects/daysheet-app/daysheet-hero__TEMP.png": {
+    "width": 1619,
+    "height": 971,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/daysheet-app/daysheet-hero__TEMP-1619.webp",
+        "width": 1619
+      }
+    ]
+  },
+  "/assets/img/projects/daysheet-app/daysheet-ux_screens.png": {
+    "width": 1920,
+    "height": 1155,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/daysheet-app/daysheet-ux_screens-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
   "/assets/img/projects/daysheet-app/evidence-to-change.png": {
     "width": 1600,
     "height": 1200,
@@ -566,6 +586,26 @@
       {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/canva-brand-templates-1559.webp",
         "width": 1559
+      }
+    ]
+  },
+  "/assets/img/projects/martial-arts-digital-strategy/cs_ima-digital--00_splash.png": {
+    "width": 1800,
+    "height": 1013,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/cs_ima-digital--00_splash-1800.webp",
+        "width": 1800
+      }
+    ]
+  },
+  "/assets/img/projects/martial-arts-digital-strategy/ima-digital_screens.png": {
+    "width": 1920,
+    "height": 1155,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/ima-digital_screens-1920.webp",
+        "width": 1920
       }
     ]
   },
@@ -829,6 +869,16 @@
       }
     ]
   },
+  "/assets/img/projects/onboarding-training/cs_gopak-cx--00_splash.png": {
+    "width": 1800,
+    "height": 1013,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/onboarding-training/cs_gopak-cx--00_splash-1800.webp",
+        "width": 1800
+      }
+    ]
+  },
   "/assets/img/projects/onboarding-training/document-inventory.png": {
     "width": 1104,
     "height": 725,
@@ -896,6 +946,16 @@
       {
         "src": "/assets/img/variants/projects/onboarding-training/lesson-production-flow-540.webp",
         "width": 540
+      }
+    ]
+  },
+  "/assets/img/projects/onboarding-training/nuemd-cx_screens.png": {
+    "width": 1920,
+    "height": 1155,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/onboarding-training/nuemd-cx_screens-1920.webp",
+        "width": 1920
       }
     ]
   },
@@ -969,6 +1029,36 @@
       }
     ]
   },
+  "/assets/img/projects/saas-design-system/6500-issue02.png": {
+    "width": 1350,
+    "height": 634,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/6500-issue02-1350.webp",
+        "width": 1350
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/Markup-Tree.png": {
+    "width": 1337,
+    "height": 573,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/Markup-Tree-1337.webp",
+        "width": 1337
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/Screen-Shot-2024-01-21-at-11.38.00-AM.png": {
+    "width": 655,
+    "height": 497,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/Screen-Shot-2024-01-21-at-11.38.00-AM-655.webp",
+        "width": 655
+      }
+    ]
+  },
   "/assets/img/projects/saas-design-system/audit-home-after.jpg": {
     "width": 2880,
     "height": 2048,
@@ -999,6 +1089,66 @@
       }
     ]
   },
+  "/assets/img/projects/saas-design-system/case28.png": {
+    "width": 1178,
+    "height": 799,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/case28-1178.webp",
+        "width": 1178
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/cs_irc-ui--00_splash.png": {
+    "width": 1800,
+    "height": 1013,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/cs_irc-ui--00_splash-1800.webp",
+        "width": 1800
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/ds-publish.png": {
+    "width": 1326,
+    "height": 703,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/ds-publish-1326.webp",
+        "width": 1326
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/ds01.jpg": {
+    "width": 3642,
+    "height": 2731,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/ds01-3642.webp",
+        "width": 3642
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/ds02.jpg": {
+    "width": 3581,
+    "height": 2613,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/ds02-3581.webp",
+        "width": 3581
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/ds03.png": {
+    "width": 1318,
+    "height": 810,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/ds03-1318.webp",
+        "width": 1318
+      }
+    ]
+  },
   "/assets/img/projects/saas-design-system/handoff-workflow.png": {
     "width": 1342,
     "height": 586,
@@ -1006,6 +1156,66 @@
       {
         "src": "/assets/img/variants/projects/saas-design-system/handoff-workflow-1342.webp",
         "width": 1342
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/ir4.png": {
+    "width": 1905,
+    "height": 1162,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/ir4-1905.webp",
+        "width": 1905
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/ir5.png": {
+    "width": 1902,
+    "height": 1436,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/ir5-1902.webp",
+        "width": 1902
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/irc-ui_asset-01_buttons.png": {
+    "width": 1656,
+    "height": 1840,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/irc-ui_asset-01_buttons-1656.webp",
+        "width": 1656
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/irc-ui_screens.png": {
+    "width": 1920,
+    "height": 1155,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/irc-ui_screens-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/irc_case-header-compare.png": {
+    "width": 1852,
+    "height": 2917,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/irc_case-header-compare-1852.webp",
+        "width": 1852
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/irc_ui-colors--bg90.png": {
+    "width": 2106,
+    "height": 1283,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/irc_ui-colors--bg90-2106.webp",
+        "width": 2106
       }
     ]
   },
@@ -1059,6 +1269,26 @@
       }
     ]
   },
+  "/assets/img/projects/saas-design-system/screen-shot-2021-06-21.png": {
+    "width": 644,
+    "height": 783,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/screen-shot-2021-06-21-644.webp",
+        "width": 644
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/siteframe-code-target.png": {
+    "width": 1171,
+    "height": 671,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/siteframe-code-target-1171.webp",
+        "width": 1171
+      }
+    ]
+  },
   "/assets/img/projects/saas-design-system/volume-chart.jpg": {
     "width": 646,
     "height": 250,
@@ -1076,6 +1306,16 @@
       {
         "src": "/assets/img/variants/projects/small-biz-site/analytics-users-by-age-1039.webp",
         "width": 1039
+      }
+    ]
+  },
+  "/assets/img/projects/small-biz-site/atrc-web_screens.png": {
+    "width": 1920,
+    "height": 1155,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/small-biz-site/atrc-web_screens-1920.webp",
+        "width": 1920
       }
     ]
   },
@@ -1126,6 +1366,16 @@
       {
         "src": "/assets/img/variants/projects/small-biz-site/confirmation-email-816.webp",
         "width": 816
+      }
+    ]
+  },
+  "/assets/img/projects/small-biz-site/cs_atrc-web--00_splash.png": {
+    "width": 1800,
+    "height": 1013,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/small-biz-site/cs_atrc-web--00_splash-1800.webp",
+        "width": 1800
       }
     ]
   },
@@ -1309,6 +1559,16 @@
       }
     ]
   },
+  "/assets/img/projects/ux-wireframe-relaunch/cs_mami-web--00_splash.png": {
+    "width": 1800,
+    "height": 1013,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/cs_mami-web--00_splash-1800.webp",
+        "width": 1800
+      }
+    ]
+  },
   "/assets/img/projects/ux-wireframe-relaunch/home-layout-patterns.png": {
     "width": 2231,
     "height": 4563,
@@ -1366,6 +1626,16 @@
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/maintenance-page-848.webp",
         "width": 848
+      }
+    ]
+  },
+  "/assets/img/projects/ux-wireframe-relaunch/mami-web_screens.png": {
+    "width": 1920,
+    "height": 1155,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/mami-web_screens-1920.webp",
+        "width": 1920
       }
     ]
   },

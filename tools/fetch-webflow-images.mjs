@@ -7,6 +7,7 @@
 //                                      use files you saved yourself (e.g. from
 //                                      a browser) instead of downloading them;
 //                                      matched by Webflow asset id or file name
+//                                      (subfolders are searched too)
 //
 // It finds every cdn.prod.website-files.com / uploads-ssl.webflow.com URL in
 // content/ and src/ (JSON, Markdown, HTML, CSS, JS), downloads each once, and
@@ -35,10 +36,14 @@ const FROM = fromIdx > 0 ? path.resolve(process.argv[fromIdx + 1] || ".") : null
 // Saved files by asset id and by cleaned name, so a browser's file name works.
 const saved = new Map();
 if (FROM) {
-  for (const name of fs.readdirSync(FROM)) {
+  // Subfolders too (e.g. one per case study).
+  const list = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? list(path.join(dir, e.name)) : [path.join(dir, e.name)]);
+  for (const full of list(FROM)) {
+    const name = path.basename(full);
     const id = name.match(/^([0-9a-f]{24})_/);
-    if (id) saved.set(id[1], path.join(FROM, name));
-    saved.set(name.replace(/^[0-9a-f]{24}_/, "").replace(/[^\w.-]+/g, "-"), path.join(FROM, name));
+    if (id) saved.set(id[1], full);
+    saved.set(name.replace(/^[0-9a-f]{24}_/, "").replace(/[^\w.-]+/g, "-"), full);
   }
 }
 const savedFor = (url) => {

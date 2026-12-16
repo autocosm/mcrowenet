@@ -39,10 +39,10 @@
       "alt": "Black-and-white illustration of clinicians in a cardiac catheterization lab, working at monitors and imaging equipment."
     },
     "hero": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a66af25f6f7472625db208e_cs_mami-web--00_splash.png"
+      "src": "/assets/img/projects/ux-wireframe-relaunch/cs_mami-web--00_splash.png"
     },
     "screens": {
-      "src": "https://cdn.prod.website-files.com/5f7adb39bb40d193cbd0226f/6a67dd0e97583cc2a9dc2e80_mami-web_screens.png"
+      "src": "/assets/img/projects/ux-wireframe-relaunch/mami-web_screens.png"
     }
   },
   "carousel": [

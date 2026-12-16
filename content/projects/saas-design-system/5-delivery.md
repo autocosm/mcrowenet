@@ -2,7 +2,7 @@
 
 I owned the UI audit, system architecture, Figma components, prototypes, front-end code, documentation, and release coordination. Writing the HTML/CSS myself meant the design reached production as designed. Changes that touched many screens still went through Jira, engineering review, QA, and phased releases.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1318px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1318px"><div><img alt="Confluence page for the Button component spec, with sections on user experience, usability, consistency and responsive design." src="https://uploads-ssl.webflow.com/5f7adb39bb40d193cbd0226f/65ab34a005de67519207ca08_ds03.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1318px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1318px"><div><img alt="Confluence page for the Button component spec, with sections on user experience, usability, consistency and responsive design." src="/assets/img/projects/saas-design-system/ds03.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>Every component spec opened with an audit of what already existed, then covered rationale, states, usage rules, and code requirements. Designers, developers, managers, and QA reviewed it before it became a standard.</figcaption>
 </figure>
 
