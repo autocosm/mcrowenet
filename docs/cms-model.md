@@ -70,8 +70,7 @@ content/
 | `sections.delivery` | 4-build | `5-delivery.md` |
 | `sections.validation` | 5-proof | `6-validation.md` |
 | `sections.impact` | 6-reflection | `7-impact.md` |
-| `sections.reflection` | conclusion | `8-reflection.md` |
-| `sections.aspiration` | (repo only) | `9-aspiration.md`: the speculative next phase, one `###` headline + two paragraphs. Rendered last as the `is-aspiration` full-bleed aurora band with an "If it were up to me" kicker. Re-add after a Webflow import |
+| `sections.reflection` | conclusion | `8-reflection.md`. Rendered last on the full-bleed hue aurora band (`case-chapter.is-aurora`) |
 
 Empty chapters are skipped and the rest renumbered, as on Webflow.
 
