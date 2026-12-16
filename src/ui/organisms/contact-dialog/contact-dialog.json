@@ -4,6 +4,6 @@
   "uses": [
     "atoms/icon"
   ],
-  "description": "The contact form <dialog> (was a Webflow Modal + native form). Opened by any [data-contact-open]. Posts to contactFormAction in content/site.json; until that's set, submitting shows the error message. Behaviour: contact-dialog.js (initContact).",
-  "a11y": "Labelled by its title; focus returns to the opener on close; errors are role=alert."
+  "description": "The contact form <dialog> (was a Webflow Modal + native form). Opened by any [data-contact-open]. Posts to Formspree (contactFormAction in content/site.json) with fetch and shows sending, sent and not-sent states; without JS it posts natively. Spam: _gotcha honeypot, a 3-second time trap, cleaned and validated values. Behaviour: contact-dialog.js (initContact).",
+  "a11y": "Labelled by its title; focus returns to the opener on close; field errors are tied to inputs with aria-describedby and aria-invalid; a polite status line announces sending; the error box is role=alert; the honeypot is aria-hidden and out of the tab order."
 }

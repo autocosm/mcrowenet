@@ -34,9 +34,13 @@ form without the slash.
 2. **Fonts.** Done: the brand font is Excon, served by the Fontshare API
    (`FONTS_URL` in `src/ui/templates/layout/layout.mjs`). Its license allows
    it on the site but not as files in this public repository.
-3. **Contact form.** Pick a backend (Formspree, Netlify Forms, a Cloudflare
-   Worker…) and set `contactFormAction` in `content/site.json`. Until then the
-   form shows its error message on submit.
+3. **Contact form.** Done: posts to Formspree (`contactFormAction` in
+   `content/site.json`; the build only accepts a `https://formspree.io/f/<id>`
+   URL). Spam layers and states are described in
+   `src/ui/organisms/contact-dialog/contact-dialog.js`. Settings to keep on in
+   the Formspree dashboard: Restrict to Domain (`mcrowe.net`, once the domain
+   moves; leave it off while testing on `autocosm.github.io`), Formshield spam
+   filtering, and email notifications to the inbox you want.
 4. **Resume.** Done: `resumeUrl` in `content/site.json` points at
    `src/assets/docs/michael-crowe-resume.pdf` (December 2026 version).
 5. **Illustration library.** Retired. Webflow layered an inset illustration

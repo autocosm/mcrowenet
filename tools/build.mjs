@@ -224,6 +224,12 @@ export async function build({ base = "", out = path.join(ROOT, "dist"), siteUrl 
 
   const db = loadContent(DIR.content);
   if (!db.site) throw new Error("content/site.json is missing");
+  // The contact form posts straight from the browser, so only a Formspree form
+  // endpoint is accepted: a typo or a stray http:// link fails the build here.
+  const formAction = db.site.contactFormAction || "";
+  if (formAction && !/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]{6,12}$/.test(formAction)) {
+    throw new Error(`content/site.json contactFormAction must look like https://formspree.io/f/<form id>, got "${formAction}"`);
+  }
   // deployUrl: where this build is served, for link previews (lib/seo.mjs `live`).
   if (siteUrl && !/^https?:\/\/[^/]+/.test(siteUrl)) throw new Error(`--site-url must be an absolute URL, got "${siteUrl}"`);
   const site = (db.site = { ...db.site, deployUrl: siteUrl.replace(/\/+$/, "") || db.site.url });
