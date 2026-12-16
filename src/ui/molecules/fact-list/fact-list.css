@@ -12,10 +12,16 @@
   border-radius: var(--radius-md);
 }
 
+/* Key: a step smaller and heavier than the value, in caps, so it reads as a
+ * label (hero glance card, case card callouts, case summary). */
 .fact-list_label {
-  padding-top: 0.1em;
+  padding-top: 0.2em;
   color: var(--color-ink-soft);
-  font-size: var(--step-small);
+  font-size: var(--step-tiny);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: var(--leading-small);
+  text-transform: uppercase;
 }
 
 .fact-list_row.is-compact {
@@ -48,7 +54,7 @@
 
 .fact-list_row {
   display: grid;
-  grid-template-columns: 6.5rem 1fr;
+  grid-template-columns: 7.75rem 1fr;
   grid-template-rows: auto;
   column-gap: var(--space-3);
 }

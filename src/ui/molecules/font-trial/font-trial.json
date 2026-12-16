@@ -1,0 +1,4 @@
+{
+  "level": "molecule",
+  "description": "TEMPORARY. A small font picker fixed to the bottom-left corner of every page, for trying Google Fonts as the site font. The choice is kept in localStorage (mc-font) and applied before first paint by FONT_TRIAL_BOOT in templates/layout/layout.mjs. To remove: delete this folder, the FONT_TRIAL lines in layout.mjs and the initFontTrial lines in templates/layout/site.js."
+}

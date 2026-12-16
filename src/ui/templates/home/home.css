@@ -402,9 +402,9 @@
   border-top: 1px solid var(--color-line);
 }
 
-/* Clear the sticky site header (68px) and subnav (49px) */
+/* Clear the sticky site header (68px) */
 .page-home .career-map {
-  --career-sticky-offset: 117px;
+  --career-sticky-offset: 68px;
 }
 
 .page-home .toolkit_card {

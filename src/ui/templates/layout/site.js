@@ -6,9 +6,11 @@
 
 import { initTheme } from "../../molecules/theme-switch/theme-switch.js";
 import { initContact } from "../../organisms/contact-dialog/contact-dialog.js";
+import { initFontTrial } from "../../molecules/font-trial/font-trial.js"; // FONT_TRIAL (temporary)
 
 initTheme();
 initContact();
+initFontTrial(); // FONT_TRIAL (temporary)
 
 // Header links: mark the current section. /writing/ and its posts light up
 // "Writing"; the home page's links are in-page anchors, so none is current there.

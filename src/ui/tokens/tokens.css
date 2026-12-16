@@ -23,13 +23,12 @@
  */
 
 /* ---------------------------------------------------------------- Fonts */
-/* Plus Jakarta Sans, from the Google Fonts API, stands in for TT Norms Pro
- * until its licensed files are uploaded. It's loaded by a <link> in
+/* Plus Jakarta Sans, from the Google Fonts API, loaded by a <link> in
  * src/ui/templates/layout/layout.mjs (FONTS_URL) as one variable font per style:
  * weights 300–800, upright and italic, which covers every weight the design
- * system uses (300, 400, 500, 600, 650, 700, 800). To switch back, add
- * @font-face rules for TT Norms Pro here (see src/assets/fonts/README.md),
- * put "TTNormsPro" first in --font-sans, and drop the <link>. */
+ * system uses (300, 400, 500, 600, 650, 700, 800). To change the site font,
+ * change FONTS_URL and the first name in --font-sans. While the font trial
+ * runs (molecules/font-trial), the corner picker overrides --font-sans. */
 
 :root {
   /* ---------------------------------------------------------- Theme (light) */

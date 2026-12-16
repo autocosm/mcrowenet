@@ -1,24 +1,4 @@
 {
-  "/assets/img/about/avatar-webcam.png": {
-    "width": 256,
-    "height": 256,
-    "variants": [
-      {
-        "src": "/assets/img/variants/about/avatar-webcam-256.webp",
-        "width": 256
-      }
-    ]
-  },
-  "/assets/img/about/career-timeline.png": {
-    "width": 740,
-    "height": 680,
-    "variants": [
-      {
-        "src": "/assets/img/variants/about/career-timeline-740.webp",
-        "width": 740
-      }
-    ]
-  },
   "/assets/img/personas/andrew.png": {
     "width": 480,
     "height": 480,

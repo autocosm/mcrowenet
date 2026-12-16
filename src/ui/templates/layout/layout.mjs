@@ -21,6 +21,11 @@ import { abs, jsonLd, live } from "../../../lib/seo.mjs";
 // Used by --font-sans in src/ui/tokens/tokens.css.
 const FONTS_URL = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap";
 
+// FONT_TRIAL (temporary, molecules/font-trial): applies the font picked in
+// the corner picker before first paint. Keep the list in step with FONTS in
+// font-trial.js. Remove this and its <script> line when the font is chosen.
+const FONT_TRIAL_BOOT = `(function(){try{var f=localStorage.getItem('mc-font');if(!f||['Figtree','Archivo','Jost','Xmind'].indexOf(f)<0)return;var l=document.createElement('link');l.rel='stylesheet';l.dataset.fontTrial=f;l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':ital,wght@0,300..800;1,300..800&display=swap';document.head.appendChild(l);document.documentElement.style.setProperty('--font-sans','"'+f+'", system-ui, sans-serif')}catch(e){}})();`;
+
 // Sets the theme class before first paint so there's no light flash.
 const THEME_BOOT = `(function(){try{var t=localStorage.getItem('mc-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('u-theme-dark')}catch(e){}})();`;
 
@@ -83,6 +88,7 @@ export default function layout(page, { site }) {
   ${(person.sameAs || []).map((u) => html`<link rel="me" href="${u}">
   `)}<link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <script>${raw(THEME_BOOT)}</script>
+  <script>${raw(FONT_TRIAL_BOOT)}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
