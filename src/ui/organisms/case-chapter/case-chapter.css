@@ -70,21 +70,21 @@
   line-height:var(--leading-lede);
 }
 
-/* ---- Aspiration: the speculative next phase, set apart as a full-bleed band ----
+/* ---- Aurora band: the closing Reflection chapter, set apart as a full-bleed band ----
  * The text stays in the case column, aligned with every other chapter. Behind
  * it, case-chapter_aurora bleeds to both edges of the viewport (page-wrapper
  * clips the overflow): a vivid wash of the case hue, two neighbouring hues
  * (±50°) drifting as an aurora (::before), a diagonal sheen (::after) and a
  * gradient rule top and bottom. Everything derives from --hue. */
 
-.case-chapter.is-aspiration {
-  --asp-a: oklch(0.7 0.2 var(--hue));
-  --asp-b: oklch(0.78 0.17 calc(var(--hue) + 50));
-  --asp-c: oklch(0.68 0.2 calc(var(--hue) - 50));
-  --asp-wash-1: oklch(0.975 0.035 var(--hue));
-  --asp-wash-2: oklch(0.94 0.06 calc(var(--hue) + 30));
-  --asp-aurora: 0.55;
-  --asp-sheen: oklch(1 0 0 / 0.55);
+.case-chapter.is-aurora {
+  --aur-a: oklch(0.7 0.2 var(--hue));
+  --aur-b: oklch(0.78 0.17 calc(var(--hue) + 50));
+  --aur-c: oklch(0.68 0.2 calc(var(--hue) - 50));
+  --aur-wash-1: oklch(0.975 0.035 var(--hue));
+  --aur-wash-2: oklch(0.94 0.06 calc(var(--hue) + 30));
+  --aur-aurora: 0.55;
+  --aur-sheen: oklch(1 0 0 / 0.55);
   position: relative;
   isolation: isolate;
   padding-block: var(--space-8);
@@ -92,15 +92,15 @@
   margin-bottom: calc(-1 * var(--space-8));
 }
 
-html.u-theme-dark .case-chapter.is-aspiration {
-  --asp-wash-1: oklch(0.24 0.07 var(--hue));
-  --asp-wash-2: oklch(0.19 0.06 calc(var(--hue) + 30));
-  --asp-aurora: 0.7;
-  --asp-sheen: oklch(1 0 0 / 0.12);
+html.u-theme-dark .case-chapter.is-aurora {
+  --aur-wash-1: oklch(0.24 0.07 var(--hue));
+  --aur-wash-2: oklch(0.19 0.06 calc(var(--hue) + 30));
+  --aur-aurora: 0.7;
+  --aur-sheen: oklch(1 0 0 / 0.12);
 }
 
 /* The band replaces the rule between chapters. */
-.case-chapter + .case-chapter.is-aspiration {
+.case-chapter + .case-chapter.is-aurora {
   border-top: 0;
   padding-top: var(--space-8);
 }
@@ -112,9 +112,9 @@ html.u-theme-dark .case-chapter.is-aspiration {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(160deg, var(--asp-wash-1), var(--asp-wash-2));
+  background: linear-gradient(160deg, var(--aur-wash-1), var(--aur-wash-2));
   border-block: 1.5px solid transparent;
-  border-image: linear-gradient(90deg, var(--asp-c), var(--asp-a) 50%, var(--asp-b)) 1;
+  border-image: linear-gradient(90deg, var(--aur-c), var(--aur-a) 50%, var(--aur-b)) 1;
 }
 
 /* The aurora: three soft color fields that drift slowly behind the text. */
@@ -122,12 +122,12 @@ html.u-theme-dark .case-chapter.is-aspiration {
   content: "";
   position: absolute;
   inset: -30% -10%;
-  opacity: var(--asp-aurora);
+  opacity: var(--aur-aurora);
   filter: blur(56px) saturate(1.2);
   background:
-    radial-gradient(30% 40% at 15% 25%, var(--asp-a), transparent 70%),
-    radial-gradient(35% 45% at 85% 20%, var(--asp-b), transparent 70%),
-    radial-gradient(40% 45% at 55% 90%, var(--asp-c), transparent 70%);
+    radial-gradient(30% 40% at 15% 25%, var(--aur-a), transparent 70%),
+    radial-gradient(35% 45% at 85% 20%, var(--aur-b), transparent 70%),
+    radial-gradient(40% 45% at 55% 90%, var(--aur-c), transparent 70%);
   animation: case-aurora 22s ease-in-out infinite alternate;
 }
 
@@ -136,7 +136,7 @@ html.u-theme-dark .case-chapter.is-aspiration {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 30%, var(--asp-sheen) 46%, transparent 62%) 0 0 / 100% 55% no-repeat;
+  background: linear-gradient(115deg, transparent 30%, var(--aur-sheen) 46%, transparent 62%) 0 0 / 100% 55% no-repeat;
   mix-blend-mode: soft-light;
 }
 
@@ -150,31 +150,16 @@ html.u-theme-dark .case-chapter.is-aspiration {
   .case-chapter_aurora::before { animation: none; }
 }
 
-.case-chapter.is-aspiration .case-chapter_header {
+.case-chapter.is-aurora .case-chapter_header {
   flex-wrap: wrap;
 }
 
-.case-chapter.is-aspiration .case-chapter_number {
+.case-chapter.is-aurora .case-chapter_number {
   color: white;
-  background: linear-gradient(135deg, var(--asp-c), var(--asp-a));
+  background: linear-gradient(135deg, var(--aur-c), var(--aur-a));
   box-shadow: 0 6px 18px -6px var(--accent-glow);
 }
 
-/* Key:value label style: step-tiny, 600, uppercase, tracked 0.03em. */
-.case-chapter_kicker {
-  margin-left: auto;
-  padding: 0.25rem 0.625rem;
-  border-radius: 999px;
-  color: var(--accent-ink);
-  background: color-mix(in oklab, var(--color-surface) 70%, transparent);
-  box-shadow: inset 0 0 0 1px var(--accent-line);
-  font-size: var(--step-tiny);
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.case-chapter.is-aspiration .case-prose > :last-child {
+.case-chapter.is-aurora .case-prose > :last-child {
   margin-bottom: 0;
 }
