@@ -5,12 +5,12 @@
     "molecules/persona-card",
     "molecules/reference-card"
   ],
-  "description": "One case study chapter: number, label, rich text (or the Build chapter's gallery items), the personas after Insight and Impact, the project's references at the end of Validation, and the Aspiration chapter as a hue-shaded aurora panel.",
+  "description": "One case study chapter: number, label, rich text (or the Build chapter's gallery items), the personas after Insight and Impact, the project's references at the end of Validation, and the Aspiration chapter as a full-bleed hue aurora band.",
   "props": {
     "chapter": {
       "type": "object",
       "required": true,
-      "note": "{ id, label, num?, html?, gallery? }; id \"overview\" gets the unnumbered overview header; id \"aspiration\" gets the shaded aurora panel and the \"If it were up to me\" kicker"
+      "note": "{ id, label, num?, html?, gallery? }; id \"overview\" gets the unnumbered overview header; id \"aspiration\" gets the full-bleed aurora band behind the column and the \"If it were up to me\" kicker"
     },
     "personas": {
       "type": "array",

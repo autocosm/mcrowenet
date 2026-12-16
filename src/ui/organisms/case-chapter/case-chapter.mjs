@@ -1,7 +1,7 @@
 // View model for organisms/case-chapter. Personas show after Insight (their
 // problem) and after Impact (what changed for them). References (testimonials)
 // close the Validation chapter; they are not a chapter, so not in the subnav.
-// Aspiration (the speculative next phase) gets its own shaded panel.
+// Aspiration (the speculative next phase) sits on a full-bleed aurora band.
 import { raw } from "../../../lib/html.mjs";
 
 const PERSONAS_AFTER = { insight: false, impact: true };
