@@ -198,8 +198,8 @@ URL (`content/projects/daysheet-app/` → `/project/daysheet-app/`).
   chapter left out of `index.json`, or whose file is empty, is skipped, and
   the rest are renumbered.
 - `9-aspiration.md` is the speculative next phase ("If it were up to me"):
-  one `###` headline and two paragraphs, shown last on a hue-shaded aurora
-  panel so it reads as apart from the shipped work.
+  one `###` headline and two paragraphs, shown last on a full-bleed hue aurora band (text
+  stays in the case column) so it reads as apart from the shipped work.
 - `"references": [{ "name": "David Lewis", "relationship": "Technical Product Director" }]`
   shows up to two testimonials at the end of Validation ("In their words";
   not in the chapter subnav). `name` must match a file in
