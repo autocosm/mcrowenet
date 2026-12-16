@@ -6,38 +6,51 @@
   <p class="contact-modal_text">Tell me about the role or project. I’ll reply to the email you give.</p>
 
   <div class="contact-form">
-    <form class="contact-form_form" data-contact-form method="post"{{#if site.contactFormAction}} action="{{ site.contactFormAction }}"{{/if}}>
+    <form class="contact-form_form" data-contact-form method="post" accept-charset="utf-8"{{#if site.contactFormAction}} action="{{ site.contactFormAction }}"{{/if}}>
       <div class="contact-form_row">
         <div class="contact-form_field">
           <label class="contact-form_label" for="contact-name">Name</label>
-          <input class="contact-form_input" id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+          <input class="contact-form_input" id="contact-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="120" required aria-describedby="contact-name-error">
+          <p class="contact-form_field-error" id="contact-name-error" data-contact-field-error="name" hidden></p>
         </div>
         <div class="contact-form_field">
           <label class="contact-form_label" for="contact-email">Email</label>
-          <input class="contact-form_input" id="contact-email" name="email" type="email" autocomplete="email" maxlength="160" required>
+          <input class="contact-form_input" id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="160" required aria-describedby="contact-email-error">
+          <p class="contact-form_field-error" id="contact-email-error" data-contact-field-error="email" hidden></p>
         </div>
       </div>
       <div class="contact-form_field">
         <label class="contact-form_label" for="contact-company">Company or team (optional)</label>
-        <input class="contact-form_input" id="contact-company" name="company" type="text" autocomplete="organization" maxlength="160">
+        <input class="contact-form_input" id="contact-company" name="company" type="text" autocomplete="organization" maxlength="160" aria-describedby="contact-company-error">
+        <p class="contact-form_field-error" id="contact-company-error" data-contact-field-error="company" hidden></p>
       </div>
       <div class="contact-form_field">
         <label class="contact-form_label" for="contact-message">Message</label>
-        <textarea class="contact-form_input is-area" id="contact-message" name="message" maxlength="5000" required></textarea>
+        <textarea class="contact-form_input is-area" id="contact-message" name="message" minlength="10" maxlength="5000" required aria-describedby="contact-message-error"></textarea>
+        <p class="contact-form_field-error" id="contact-message-error" data-contact-field-error="message" hidden></p>
       </div>
+
+      <!-- Spam trap: people never see or reach this field; form-filling bots do. Formspree drops any submission where _gotcha has a value. -->
+      <div class="contact-form_trap" aria-hidden="true">
+        <label for="contact-gotcha">Leave this field empty</label>
+        <input id="contact-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <input type="hidden" name="_subject" value="New message from mcrowe.net" data-contact-subject>
+
       <div class="contact-form_actions">
-        <button class="button" type="submit">Send message</button>
+        <button class="button" type="submit" data-contact-submit><span class="contact-form_spinner" aria-hidden="true"></span><span data-contact-submit-label>Send message</span></button>
         <p class="contact-form_note">Used only to reply to you.</p>
       </div>
+      <p class="visually-hidden" data-contact-status role="status" aria-live="polite"></p>
     </form>
 
     <div class="contact-form_success" data-contact-success tabindex="-1" hidden>
-      <p class="contact-form_success-title">Message sent</p>
+      <p class="contact-form_success-title" data-contact-success-title>Message sent</p>
       <p class="contact-modal_text">Thanks for reaching out. I’ll reply to the email you gave.</p>
       <button class="button is-secondary" type="button" data-contact-close>Close</button>
     </div>
     <div class="contact-form_error" data-contact-error role="alert" hidden>
-      The message didn’t send. Check your connection and try again, or reach me on <a href="{{ site.linkedin }}">LinkedIn</a>.
+      <span data-contact-error-text>The message didn’t send. Check your connection and try again.</span> You can also reach me on <a href="{{ site.linkedin }}">LinkedIn</a>.
     </div>
   </div>
 </dialog>

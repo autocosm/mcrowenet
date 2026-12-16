@@ -69,6 +69,8 @@
 }
 
 .contact-form_input {
+  width: 100%;
+  min-width: 0;
   height: 48px;
   background-color: var(--color-surface-hi);
   color: var(--color-ink);
@@ -238,8 +240,57 @@ html:has(.contact-modal[open]) {
   resize: vertical;
 }
 
-.contact-form .contact-form_input:user-invalid {
+.contact-form .contact-form_input:user-invalid,
+.contact-form .contact-form_input[aria-invalid="true"] {
   border-color: var(--color-danger-line);
+}
+
+.contact-form_field-error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--step-tiny);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+/* Honeypot: off-screen rather than display:none, which some bots check for. */
+.contact-form_trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Sending: the button keeps its size, dims, and shows a spinner. */
+.contact-form_spinner {
+  display: none;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: cf-spin 0.7s linear infinite;
+}
+
+.contact-form .button.is-busy {
+  cursor: progress;
+  opacity: 0.8;
+  transform: none;
+}
+
+.contact-form .button.is-busy .contact-form_spinner {
+  display: inline-block;
+}
+
+.contact-form_form[aria-busy="true"] .contact-form_input {
+  opacity: 0.7;
+}
+
+@keyframes cf-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .contact-form button[type="submit"].button {
@@ -265,7 +316,8 @@ html:has(.contact-modal[open]) {
 
 /* Webflow toggled these with inline display; here [hidden] does the job. */
 .contact-form_success[hidden],
-.contact-form_error[hidden] {
+.contact-form_error[hidden],
+.contact-form_field-error[hidden] {
   display: none;
 }
 
@@ -289,5 +341,9 @@ html:has(.contact-modal[open]) {
   .contact-modal[open],
   .contact-modal[open]::backdrop {
     animation: none;
+  }
+
+  .contact-form_spinner {
+    animation-duration: 2s;
   }
 }
