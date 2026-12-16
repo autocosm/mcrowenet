@@ -33,11 +33,11 @@ form without the slash.
    descriptive names, and content points at it. About 75 references had no
    file in the export and still load from Webflow's CDN; the list is in
    `src/assets/img/README.md`. Copy those before Webflow hosting ends.
-2. **Fonts.** The site uses Plus Jakarta Sans from Google Fonts as a stand-in.
-   To switch to the licensed TT Norms Pro `.woff2` files, follow
-   `src/assets/fonts/README.md`. The repository is public, so files committed
-   here can be downloaded by anyone: check the license allows that, or keep
-   the fonts out of git and add them in the deploy workflow from a secret.
+2. **Fonts.** The site font comes from the Google Fonts API (Plus Jakarta
+   Sans for now), so nothing is self-hosted. A temporary picker
+   (`molecules/font-trial`) lets you try Figtree, Archivo, Jost and Xmind on
+   any page; once one is chosen, set it in `FONTS_URL` and `--font-sans` and
+   remove the picker (its `font-trial.json` says how).
 3. **Contact form.** Pick a backend (Formspree, Netlify Forms, a Cloudflare
    Worker…) and set `contactFormAction` in `content/site.json`. Until then the
    form shows its error message on submit.
