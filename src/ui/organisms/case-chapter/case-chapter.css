@@ -69,3 +69,107 @@
 .case-page .case-chapter.is-overview .case-prose {
   line-height:var(--leading-lede);
 }
+
+/* ---- Aspiration: the speculative next phase, set apart as a shaded panel ----
+ * A vivid wash of the case hue with two neighbouring hues (±50°) drifting
+ * behind it as an aurora, a diagonal sheen across the top, and a gradient
+ * rim. Everything derives from --hue, so each case study tints its own. */
+
+.case-chapter.is-aspiration {
+  --asp-a: oklch(0.7 0.2 var(--hue));
+  --asp-b: oklch(0.78 0.17 calc(var(--hue) + 50));
+  --asp-c: oklch(0.68 0.2 calc(var(--hue) - 50));
+  --asp-wash-1: oklch(0.975 0.035 var(--hue));
+  --asp-wash-2: oklch(0.94 0.06 calc(var(--hue) + 30));
+  --asp-aurora: 0.55;
+  --asp-sheen: oklch(1 0 0 / 0.55);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: var(--space-8);
+  padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  border: 1.5px solid transparent;
+  border-radius: var(--rt-radius, 18px);
+  background:
+    linear-gradient(160deg, var(--asp-wash-1), var(--asp-wash-2)) padding-box,
+    linear-gradient(135deg, var(--asp-a), var(--asp-b) 45%, var(--asp-c)) border-box;
+  box-shadow: 0 30px 70px -36px var(--accent-glow);
+}
+
+html.u-theme-dark .case-chapter.is-aspiration {
+  --asp-wash-1: oklch(0.24 0.07 var(--hue));
+  --asp-wash-2: oklch(0.19 0.06 calc(var(--hue) + 30));
+  --asp-aurora: 0.7;
+  --asp-sheen: oklch(1 0 0 / 0.12);
+}
+
+/* The aurora: three soft color fields that drift slowly behind the text. */
+.case-chapter_aurora {
+  position: absolute;
+  inset: -30% -20%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--asp-aurora);
+  filter: blur(48px) saturate(1.2);
+  background:
+    radial-gradient(40% 35% at 18% 22%, var(--asp-a), transparent 70%),
+    radial-gradient(45% 40% at 82% 18%, var(--asp-b), transparent 70%),
+    radial-gradient(50% 45% at 60% 88%, var(--asp-c), transparent 70%);
+  animation: case-aurora 22s ease-in-out infinite alternate;
+}
+
+/* The sheen: a diagonal band of light across the top of the panel. */
+.case-chapter.is-aspiration::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, var(--asp-sheen) 46%, transparent 62%) 0 0 / 100% 55% no-repeat;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes case-aurora {
+  0% { transform: translate3d(-4%, -2%, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(3%, 4%, 0) rotate(6deg) scale(1.08); }
+  100% { transform: translate3d(5%, -3%, 0) rotate(-4deg) scale(1.02); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-chapter_aurora { animation: none; }
+}
+
+.case-chapter.is-aspiration .case-chapter_header {
+  flex-wrap: wrap;
+}
+
+.case-chapter.is-aspiration .case-chapter_number {
+  color: white;
+  background: linear-gradient(135deg, var(--asp-c), var(--asp-a));
+  box-shadow: 0 6px 18px -6px var(--accent-glow);
+}
+
+/* Key:value label style: step-tiny, 600, uppercase, tracked 0.03em. */
+.case-chapter_kicker {
+  margin-left: auto;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  color: var(--accent-ink);
+  background: color-mix(in oklab, var(--color-surface) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  font-size: var(--step-tiny);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The panel draws its own edge, so it skips the rule between chapters. */
+.case-chapter + .case-chapter.is-aspiration {
+  border-top: 1.5px solid transparent;
+  padding-top: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+}
+
+.case-chapter.is-aspiration .case-prose > :last-child {
+  margin-bottom: 0;
+}

@@ -50,6 +50,7 @@ function chaptersOf(p) {
     { id: "validation", label: "Validation", html: s.validation },
     { id: "impact", label: "Impact", html: s.impact },
     { id: "reflection", label: "Reflection", html: s.reflection },
+    { id: "aspiration", label: "Aspiration", html: s.aspiration },
   ]
     .filter((c) => hasText(c.html) || c.gallery?.length)
     .map((c, i) => ({ ...c, num: i + 1 }));

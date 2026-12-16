@@ -192,11 +192,14 @@ URL (`content/projects/daysheet-app/` → `/project/daysheet-app/`).
 - Each chapter's text is a Markdown file next to it, numbered in page order:
   `0-overview.md`, `1-problem.md`, `2-insight.md`, `3-decision.md`,
   `4a-gallery.md`…`4d-gallery.md` (the Build chapter), `5-delivery.md`,
-  `6-validation.md`, `7-impact.md`, `8-reflection.md`. `index.json` names
+  `6-validation.md`, `7-impact.md`, `8-reflection.md`, `9-aspiration.md`. `index.json` names
   them in its `sections` object, in the same order
   (`"problem": "1-problem.md"`, `"gallery": [{…, "content": "4a-gallery.md"}]`). A
   chapter left out of `index.json`, or whose file is empty, is skipped, and
   the rest are renumbered.
+- `9-aspiration.md` is the speculative next phase ("If it were up to me"):
+  one `###` headline and two paragraphs, shown last on a hue-shaded aurora
+  panel so it reads as apart from the shipped work.
 - `"references": [{ "name": "David Lewis", "relationship": "Technical Product Director" }]`
   shows up to two testimonials at the end of Validation ("In their words";
   not in the chapter subnav). `name` must match a file in

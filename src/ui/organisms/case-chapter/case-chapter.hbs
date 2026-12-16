@@ -1,7 +1,9 @@
-<section class="case-chapter{{ overview ? ' is-overview' }}" id="{{ id }}">
+<section class="case-chapter{{ overview ? ' is-overview' }}{{ aspiration ? ' is-aspiration' }}" id="{{ id }}">
+  {{#if aspiration}}<div class="case-chapter_aurora" aria-hidden="true"></div>{{/if}}
   <header class="case-chapter_header">
     {{#unless overview}}<span class="case-chapter_number">{{ num }}</span>{{/unless}}
     <h2 class="case-chapter_label">{{ label }}</h2>
+    {{#if aspiration}}<span class="case-chapter_kicker">If it were up to me</span>{{/if}}
   </header>
   {{#if gallery}}
     {{#each gallery}}
