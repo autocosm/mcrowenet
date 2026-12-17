@@ -16,7 +16,7 @@ Markdown files it points to.
 | `title` | string | page `<h1>`, card title, og:title |
 | `summary` | string | card text, lede, meta description fallback |
 | `date` / `updated` | ISO date | sort order, `article:published_time`, BlogPosting dates |
-| `readTime` | string | "5 min read" (could be computed from the body later) |
+| _(read time)_ | computed | from the body at build time (`readingMinutes`); no field |
 | `status` | `published` \| `draft` \| `hidden` | hidden = no page; draft = page but noindex |
 | `sample` | boolean | placeholder content: "Sample" badge, noindex, out of sitemap |
 | `topics[]` | topic slugs | reuses `content/topics/`, same as projects; drives the filter |
