@@ -35,33 +35,33 @@
   },
   "images": {
     "thumbnail": {
-      "src": "/assets/img/projects/martial-arts-digital-strategy/illustration.webp",
+      "src": "images/illustration.webp",
       "alt": "Illustration of martial arts students lined up in uniform, overlaid with a card showing the enrollment journey from search to first class."
     },
     "hero": {
-      "src": "/assets/img/projects/martial-arts-digital-strategy/cs_ima-digital--00_splash.png"
+      "src": "images/cs_ima-digital--00_splash.png"
     },
     "screens": {
-      "src": "/assets/img/projects/martial-arts-digital-strategy/ima-digital_screens.png"
+      "src": "images/ima-digital_screens.png"
     }
   },
   "carousel": [
     {
-      "src": "/assets/img/projects/martial-arts-digital-strategy/hero-1-mobile.webp",
+      "src": "images/hero-1-mobile.webp",
       "alt": "Inspiration Martial Arts email on a phone announcing the spring session, with key dates for orientation and first class.",
       "caption": "Spring session email: the dates and the next step",
       "orientation": "mobile"
     },
     {
-      "src": "/assets/img/projects/martial-arts-digital-strategy/hero-2-trial-booking.gif",
-      "still": "/assets/img/projects/martial-arts-digital-strategy/hero-2-trial-booking.webp",
+      "src": "images/hero-2-trial-booking.gif",
+      "still": "images/hero-2-trial-booking.webp",
       "alt": "Inspiration Martial Arts website: a parent types her name, email and phone in the hero form, picks Kids and Kennesaw, chooses a Monday class time, confirms her details and books, ending on You're booked, Dana.",
       "caption": "From the hero form to a booked first class",
       "orientation": "desktop"
     },
     {
-      "src": "/assets/img/projects/martial-arts-digital-strategy/hero-3-content-cycle.gif",
-      "still": "/assets/img/projects/martial-arts-digital-strategy/hero-3-content-cycle.webp",
+      "src": "images/hero-3-content-cycle.gif",
+      "still": "images/hero-3-content-cycle.webp",
       "alt": "Content cycle simulator: picking days on the eight-week calendar shows each scheduled post on a phone, as a TikTok video, a YouTube video, a Facebook gear promo, the same promo on Instagram and a pre-enrollment post.",
       "caption": "Content cycle simulator: each day's post, channel by channel",
       "orientation": "desktop"
@@ -84,7 +84,7 @@
       "name": "Laci",
       "role": "Mom & Customer",
       "avatar": {
-        "src": "/assets/img/personas/laci.png"
+        "src": "images/personas/laci.png"
       },
       "problemShort": "Parent decision-makers comparing options, needing clarity, trust, and predictable next steps.",
       "outcomeShort": "The site clarified programs and offered a transparent flow for onboarding. Messaging is now timely and consistent."
@@ -93,7 +93,7 @@
       "name": "João",
       "role": "Adult Student",
       "avatar": {
-        "src": "/assets/img/personas/joao.png"
+        "src": "images/personas/joao.png"
       },
       "problemShort": "An adult looking for fitness or self-protection training; often skeptical and needs assurance before committing.",
       "outcomeShort": "Onboard sequences and ready content reduced anxiety by setting expectations with guided flows and clear next steps."
@@ -102,7 +102,7 @@
       "name": "Ron",
       "role": "Desk Staff",
       "avatar": {
-        "src": "/assets/img/personas/ron.png"
+        "src": "images/personas/ron.png"
       },
       "problemShort": "The internal user who relies on tried and true workflows, less chaos, and predictable communication.",
       "outcomeShort": "The automated workflow eliminated repetitive outreach, improved reliability, and produced social media content faster."

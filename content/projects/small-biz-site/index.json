@@ -39,33 +39,33 @@
   },
   "images": {
     "thumbnail": {
-      "src": "/assets/img/projects/small-biz-site/illustration.webp",
+      "src": "images/illustration.webp",
       "alt": "Black-and-white illustration of a cabin's screened porch with rocking chairs, looking out over mountain ridges."
     },
     "hero": {
-      "src": "/assets/img/projects/small-biz-site/cs_atrc-web--00_splash.png"
+      "src": "images/cs_atrc-web--00_splash.png"
     },
     "screens": {
-      "src": "/assets/img/projects/small-biz-site/atrc-web_screens.png"
+      "src": "images/atrc-web_screens.png"
     }
   },
   "carousel": [
     {
-      "src": "/assets/img/projects/small-biz-site/hero-1-mobile.webp",
+      "src": "images/hero-1-mobile.webp",
       "alt": "Above The Rest Cabins on a phone: search for dates, guests and bedrooms, quick filters, and a bottom tab bar.",
       "caption": "Mobile search with a tab bar in thumb reach",
       "orientation": "mobile"
     },
     {
-      "src": "/assets/img/projects/small-biz-site/hero-2-compare-cabins.gif",
-      "still": "/assets/img/projects/small-biz-site/hero-2-compare-cabins.webp",
+      "src": "images/hero-2-compare-cabins.gif",
+      "still": "images/hero-2-compare-cabins.webp",
       "alt": "Above The Rest prototype in dark mode: three cabins with three-night totals are ticked for comparison, the tray opens a Side by side table, and it scrolls to beds, amenities and seasonal rates.",
       "caption": "Pick three cabins and compare them side by side",
       "orientation": "desktop"
     },
     {
-      "src": "/assets/img/projects/small-biz-site/hero-3-book-deposit.gif",
-      "still": "/assets/img/projects/small-biz-site/hero-3-book-deposit.webp",
+      "src": "images/hero-3-book-deposit.gif",
+      "still": "images/hero-3-book-deposit.webp",
       "alt": "Above The Rest prototype in dark mode: filtering to three bedrooms with a game room, choosing January 24 to 27, opening Blue Ridge Bliss and reserving, continuing past extras, entering guest details, agreeing to the terms and paying a $233 deposit, ending on the trip confirmation.",
       "caption": "Filter, pick dates, and book with a deposit",
       "orientation": "desktop"
@@ -88,7 +88,7 @@
       "name": "Jan",
       "role": "Family Vacationer",
       "avatar": {
-        "src": "/assets/img/personas/jan.png"
+        "src": "images/personas/jan.png"
       },
       "problemShort": "Parent researching cabins, amenities, prices, and driving logistics; juggling seasonal availability and family needs.",
       "outcomeShort": "New listing layouts show key differences clearly, even links to nearby amenities. Cabin search can filter by preferences."
@@ -97,7 +97,7 @@
       "name": "Jordan",
       "role": "Solo Escapist",
       "avatar": {
-        "src": "/assets/img/personas/jordan.png"
+        "src": "images/personas/jordan.png"
       },
       "problemShort": "Individual wanting simplicity, clear booking flows, and trustworthy info; browses on mobile and books quickly.",
       "outcomeShort": "Simplified steps and cleaner UI removed avoidable friction. Calendars and real-time status made booking state easier to understand."
@@ -106,7 +106,7 @@
       "name": "Steve",
       "role": "Property Manager",
       "avatar": {
-        "src": "/assets/img/personas/steve.png"
+        "src": "images/personas/steve.png"
       },
       "problemShort": "Internal user who needs consistent branding and a site within platform constraints without operational friction.",
       "outcomeShort": "The CMS model made content edits easy and improved SEO. Less manual work is needed to book a guest."

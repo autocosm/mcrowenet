@@ -35,33 +35,33 @@
   },
   "images": {
     "thumbnail": {
-      "src": "/assets/img/projects/ux-wireframe-relaunch/illustration.webp",
+      "src": "images/illustration.webp",
       "alt": "Black-and-white illustration of clinicians in a cardiac catheterization lab, working at monitors and imaging equipment."
     },
     "hero": {
-      "src": "/assets/img/projects/ux-wireframe-relaunch/cs_mami-web--00_splash.png"
+      "src": "images/cs_mami-web--00_splash.png"
     },
     "screens": {
-      "src": "/assets/img/projects/ux-wireframe-relaunch/mami-web_screens.png"
+      "src": "images/mami-web_screens.png"
     }
   },
   "carousel": [
     {
-      "src": "/assets/img/projects/ux-wireframe-relaunch/hero-1-mobile.webp",
+      "src": "images/hero-1-mobile.webp",
       "alt": "Medical Asset Management home page on a phone: headline, consultation button and an I'm looking for list of products and services.",
       "caption": "Mobile home: \"I'm looking for…\" routes each visitor",
       "orientation": "mobile"
     },
     {
-      "src": "/assets/img/projects/ux-wireframe-relaunch/hero-2-search-to-checkout.gif",
-      "still": "/assets/img/projects/ux-wireframe-relaunch/hero-2-search-to-checkout.webp",
+      "src": "images/hero-2-search-to-checkout.gif",
+      "still": "images/hero-2-search-to-checkout.webp",
       "alt": "Medical Asset Management prototype: searching ceu finds a 1 CEU case scenario, it goes into the cart, the quantity goes to two, and Check out opens a one-page checkout.",
       "caption": "From site search to a one-page checkout",
       "orientation": "desktop"
     },
     {
-      "src": "/assets/img/projects/ux-wireframe-relaunch/hero-3-academy-quiz.gif",
-      "still": "/assets/img/projects/ux-wireframe-relaunch/hero-3-academy-quiz.webp",
+      "src": "images/hero-3-academy-quiz.gif",
+      "still": "images/hero-3-academy-quiz.webp",
       "alt": "Medical Asset Management Academy: opening Skill Challenges, typing CPT codes 36200 and 75630 for a case study and getting Correct, then answering two multiple-choice questions in the next knowledge check and seeing the explanations.",
       "caption": "Academy: code a case study, then take a knowledge check",
       "orientation": "desktop"
@@ -84,7 +84,7 @@
       "name": "Andrew",
       "role": "Hospital Prospect",
       "avatar": {
-        "src": "/assets/img/personas/andrew.png"
+        "src": "images/personas/andrew.png"
       },
       "problemShort": "Buyer researching company online to assess credibility, clarity, and whether product answers their pain points.",
       "outcomeShort": "Company web presence looks both mature and current. Clearer IA made product info easy to understand."
@@ -93,7 +93,7 @@
       "name": "Claudia",
       "role": "Existing Customer",
       "avatar": {
-        "src": "/assets/img/personas/claudia.png"
+        "src": "images/personas/claudia.png"
       },
       "problemShort": "Hospital staff user seeking training, docs, or cert materials; needs stable content and clear navigation.",
       "outcomeShort": "Training, docs, cert materials now live in stable locations. No more relearning how a site decided to rebuild itself."
@@ -102,7 +102,7 @@
       "name": "Dan",
       "role": "Technical Manager",
       "avatar": {
-        "src": "/assets/img/personas/dan.png"
+        "src": "images/personas/dan.png"
       },
       "problemShort": "Internal employee updating pages, syncing with devs, and needing stable IA and predictable site governance.",
       "outcomeShort": "By delegating ownership, devs no longer bottleneck updates or releases for even small content updates."

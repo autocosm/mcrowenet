@@ -18,10 +18,11 @@
 // Windows: `winget install ImageMagick.ImageMagick`.
 //
 // For each PNG or JPEG in src/assets/img/ (not og/, brand/, icons/ or
-// variants/), it writes one WebP at the original's full pixel size: lossless
+// variants/) and each content item's own PNG or JPEG (content/<collection>/
+// <item>/images/…, published under /assets/img/; see tools/lib/content.mjs), it writes one WebP at the original's full pixel size: lossless
 // for PNG (screenshots stay pixel-exact for zooming in), quality 90 for JPEG.
 // It's kept only if it's smaller than the original. Files go to
-// src/assets/img/variants/<same path>/<name>-<width>.webp, and
+// src/assets/img/variants/<same path as its URL>/<name>-<width>.webp, and
 // src/assets/img/images.json lists them. Commit both. The build reads
 // images.json and adds srcset/sizes (tools/lib/images.mjs). Originals are
 // never changed; they stay the src fallback. Animated GIFs are skipped.
@@ -31,6 +32,8 @@ import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { MANIFEST, VARIANTS_DIR, imageSize, loadManifest } from "./lib/images.mjs";
+import { loadContent } from "./lib/content.mjs";
+import { media } from "../src/lib/media.mjs";
 
 const args = process.argv.slice(2);
 function args0(name) {
@@ -88,12 +91,12 @@ function walk(dir) {
 
 const urlOf = (file) => `/assets/img/${path.relative(IMG, file).split(path.sep).join("/")}`;
 
-function plan(file) {
+function plan(file, url) {
   const size = imageSize(file);
   if (!size) return { file, skip: "unknown size" };
   const bytes = fs.statSync(file).size;
   if (bytes < MIN_BYTES) return { file, skip: "small file" };
-  const rel = path.relative(IMG, file);
+  const rel = url.slice("/assets/img/".length).split("/").join(path.sep);
   const base = path.join(OUT, path.dirname(rel), path.basename(rel, path.extname(rel)));
   const widths = WIDTHS.filter((w) => w < size.width);
   widths.push(size.width);
@@ -108,7 +111,12 @@ if (!encoder && !has("dry-run")) {
   process.exit(1);
 }
 
-const files = walk(IMG);
+// src/assets/img/ files, then content item images (loadContent registers them in `media`).
+loadContent(path.join(ROOT, "content"));
+const files = [
+  ...walk(IMG).map((file) => ({ file, url: urlOf(file) })),
+  ...[...media].filter(([, file]) => /\.(png|jpe?g)$/i.test(file)).map(([url, file]) => ({ file, url })),
+];
 const manifest = {};
 const old = loadManifest(MANIFEST_FILE);
 let made = 0;
@@ -116,10 +124,9 @@ let kept = 0;
 let before = 0;
 let after = 0;
 
-for (const file of files) {
-  const p = plan(file);
+for (const { file, url } of files) {
+  const p = plan(file, url);
   if (p.skip) continue;
-  const url = urlOf(file);
   const variants = [];
   for (const o of p.outputs) {
     const fresh = fs.existsSync(o.out) && fs.statSync(o.out).mtimeMs >= fs.statSync(file).mtimeMs;

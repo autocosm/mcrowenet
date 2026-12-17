@@ -1,14 +1,15 @@
 # CMS model
 
 How the Webflow CMS collections map to files in `content/`. Each collection
-is a folder with one file per CMS item, named for the item's slug. Two shapes:
+is a folder with one folder per CMS item, named for the item's slug. Every
+collection has the same shape: `<slug>/index.json` plus everything else that
+defines the item, its Markdown and its images. Items with no Markdown or
+images yet are still folders, so one can be added later without moving
+anything. The build fails on a loose `.json` or image in a collection folder.
 
-- **Collections that make pages** (projects, posts) keep each item in a
-  folder, because their rich text is Markdown files next to the JSON.
-- **Data-only collections** (topics, workplaces, references) are one
-  `<slug>.json` per item, with no folder and no Markdown. Rich text there is
-  an array of strings (one per paragraph or bullet; inline Markdown allowed),
-  like a position's `highlights` or a reference's `body`.
+Data-only collections (topics, workplaces, references) have no Markdown
+files: rich text there is an array of strings (one per paragraph or bullet;
+inline Markdown allowed), like a position's `highlights` or a reference's `body`.
 
 ```
 content/
@@ -19,9 +20,12 @@ content/
       0-overview.md  1-problem.md  …   one Markdown file per rich text field, in page order
   posts/
     20261120_tokens-first/           Writing posts: yyyymmdd_<slug>/, index.json + body.md
-  topics/ds.json                     data-only items: one file each
-  workplaces/nuesoft.json
-  references/sean-ogawa.json
+  topics/
+    ds/                              index.json + icon.svg
+  references/
+    sean-ogawa/                      index.json + photo.jpg
+  workplaces/
+    nuesoft/                         index.json (no Markdown or images yet)
   career.json                        the home page career map (one file, not a collection)
 ```
 
@@ -57,10 +61,10 @@ content/
 | `positions[]` | Which job? → Positions | Position slugs from `workplaces/*`: role, company, place, years |
 | `topics[]` | Topics → Topics | Skill tags and home page lenses |
 | `card.role`, `card.result`, `card.readTime` | card fields | Home page card |
-| `images.thumbnail/hero/screens` | images | `{src, alt}`; thumbnail is the card/hero art |
+| `images.thumbnail/hero/screens` | images | `{src, alt}`; thumbnail is the card/hero art. `src` is relative to the case folder (`images/…`); every case image lives in `content/projects/<slug>/images/` |
 | `carousel[]` | hero carousel slides | `{src, alt, caption, orientation: mobile/desktop}`. An animated slide sets `src` to a GIF and `still` to a WebP of its first frame: the page loads the still, and the carousel plays the GIF from the start when the slide comes up and holds it for the GIF's length (read from the file at build time). Reduced motion keeps the still |
 | `outcomes[]` | outcome 1–2 | `{value, label, method}` metric cards |
-| `personas[]` | Personas (Case study project → this project), by sort | `{name, role, avatar{src}, problemShort, outcomeShort}`; Problem short shows after Insight, Outcome short after Impact |
+| `personas[]` | Personas (Case study project → this project), by sort | `{name, role, avatar{src}, problemShort, outcomeShort}` (`avatar.src` like `images/personas/priya.png`); Problem short shows after Insight, Outcome short after Impact |
 | `references[]` | (repo only) | 0–2 `{name, relationship}`. `name` must match a `content/references/` item (the build fails otherwise); `relationship` is their role on this project. Shown as testimonials (molecules/reference-card) at the end of the Validation chapter, not in the subnav. Re-add after a Webflow import |
 | `sections.overview` | stage-content | Rich text: `0-overview.md` |
 | `sections.problem` | 1-problem | `1-problem.md` |
@@ -78,7 +82,7 @@ The 11 other Semantic colors swatches (nav-bg, grid-*, menu-link…) and the
 color's name were not used by any page and were dropped. Missing swatches
 fall back to `oklch(0.57 0.195 <hue>)` and `oklch(0.85 0.16 <hue>)`.
 
-## Workplaces → `content/workplaces/<slug>.json` (no pages)
+## Workplaces → `content/workplaces/<slug>/` (no pages)
 
 `name, location, description, startYear, positions[]`, one file per
 workplace.
@@ -103,13 +107,14 @@ site shows no in-depth content for positions.
 The position with no Webflow workplace (Personal Project) is under
 `independent.json`.
 
-## Topics → `content/topics/<slug>.json` (no pages)
+## Topics → `content/topics/<slug>/` (no pages)
 
 `name, fullName, sort, hue, statement, icon`, one file per topic. Webflow's
 `desc` rich text (`lede`) and the `huge_*` icon aren't kept: nothing used
 them.
 
-`icon` is one canonical SVG per topic, `/assets/img/icons/topics/<slug>.svg`
+`icon` is one canonical SVG per topic, `content/topics/<slug>/icon.svg` next to
+its `index.json` (`"icon": "icon.svg"`, published at `/assets/img/topics/<slug>/icon.svg`)
 (dark `#111` fill; dark mode inverts it). Webflow kept a second, 30% "faded"
 file; here the faded look is the same SVG with `.tag_icon.is-faded`
 (atoms/tag), so there is never a second copy. Pages use it on the case
@@ -118,7 +123,7 @@ summary skill tags.
 `hue` (repo only, OKLCH degrees) tints the topic's tags in post-meta and the
 /writing/ filter. It no longer sets a post's accent: posts carry their own.
 
-## References → `content/references/<slug>.json` (no pages)
+## References → `content/references/<slug>/` (no pages)
 
 Testimonials from the Webflow References collection. A project lists the
 ones that speak to it in its `references[]` (by `name`), and the case study
@@ -128,7 +133,7 @@ shows them at the end of Validation.
 | --- | --- | --- |
 | `name` | Name | |
 | `linkedin` | LinkedIn profile | |
-| `photo{src, alt}` | Photo | `/assets/img/references/<slug>.jpg` (stored in the repo) |
+| `photo{src, alt}` | Photo | `"photo.jpg"`: `content/references/<slug>/photo.jpg`, next to its `index.json` |
 | `body[]` | Body | One string per paragraph |
 | `webflowId` | item id | |
 
@@ -172,7 +177,7 @@ placeholders). Rendered by `src/ui/templates/post/post.mjs`; listed on
 | `topics[]` | topic slugs: tags and the /writing/ filter. May be empty for personal posts (filtered under "Other") |
 | `project` | one project slug (optional): the Related case study row (organisms/case-row) |
 | `hue` | the post's accent (OKLCH degrees, 0–359). Every post stores one. `npm run new:post` writes the default, the previous post's hue + 137.5° (golden angle), so neighbours never look alike; `--hue` picks your own. A post without one gets the same default at build time, with a warning |
-| `image{src, alt, credit}` | hero and card image, og:image; optional (cards fall back to `POST_PLACEHOLDER`) |
+| `image{src, alt, credit}` | hero and card image, og:image; optional (cards fall back to `POST_PLACEHOLDER`). `src` is relative to the post folder (`images/hero.png`) |
 | `seo{title, description}` | optional overrides |
 | `body [body.md]` | the post; `##` headings get ids (no contents bar); a standalone `![alt](src "Caption")` becomes a captioned figure |
 | `filedAs` | set by the loader from the folder's `yyyymmdd_` prefix; must equal `date` |

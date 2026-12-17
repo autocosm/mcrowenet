@@ -3,24 +3,54 @@
 //   content/
 //     site.json                    site-wide settings (any top-level .json is loaded by name)
 //     <collection>/                one folder per CMS collection
-//       <slug>.json                an item with only structured fields
-//       <slug>/index.json          an item with rich text: its fields, plus
+//       <slug>/index.json          an item: its fields, plus
 //       <slug>/<field>.md          one Markdown file per rich text field
+//       <slug>/<image>             the item's own images (see "Item images" below);
+//       <slug>/images/…            items with many keep them in images/
 //
-// An item's slug is its file or folder name, minus an optional date prefix:
+// Every item in every collection is a folder, so one shape fits all and an
+// image or a Markdown field can be added to any item later. A loose .json
+// or image in a collection folder fails the build.
+//
+// An item's slug is its folder name, minus an optional date prefix:
 // "20261212_building-this-portfolio" has the slug "building-this-portfolio"
 // and keeps "20261212" as `filedAs` (posts require it; see DATED below).
 // In an item's JSON, a string
 // value that names a .md file ("problem": "problem.md") is replaced at build
 // time by that file, rendered to HTML. The path is relative to the JSON file.
+//
+// Item images: an image that belongs to one item lives with it, not in
+// src/assets/. A string value that is a relative path to an image
+// ("src": "images/hero-1.png", "icon": "icon.svg") is replaced by the
+// image's public URL, and so is a relative src/href in a Markdown file
+// (![alt](images/diagram.png)). Paths are relative to the file that holds
+// them, so editors and GitHub preview them. A path that names a missing image
+// fails the build, and so does an image loose in a collection folder. Every
+// image file in an item's folder is published under
+// /assets/img/<collection>/<slug>/, without a leading images/:
+//
+//   content/projects/daysheet-app/images/hero-1.png  -> /assets/img/projects/daysheet-app/hero-1.png
+//   content/posts/20261212_x/images/hero.png         -> /assets/img/posts/x/hero.png
+//   content/references/steve-wooten/photo.jpg        -> /assets/img/references/steve-wooten/photo.jpg
+//   content/topics/ux/icon.svg                       -> /assets/img/topics/ux/icon.svg
+//
+// The build copies them there (src/lib/media.mjs maps each URL back to its
+// file), and tools/images.mjs makes their WebP variants like any other image.
 
 import fs from "node:fs";
 import path from "node:path";
 import { markdown } from "./markdown.mjs";
 import { htmlToMarkdown } from "./html-to-markdown.mjs";
 import { normalizeEmbeds } from "./embeds.mjs";
+import { media } from "../../src/lib/media.mjs";
 
 const MD_REF = /^[\w./-]+\.md$/;
+
+// The optional folder for an item's images (left out of their URLs), and what counts as an image.
+export const IMAGES_DIR = "images";
+const IMAGE_EXT = /\.(png|jpe?g|gif|webp|avif|svg)$/i;
+// A relative path (no scheme, not root-relative, no query) ending in an image extension.
+const IMAGE_REF = /^(?![a-z][\w+.-]*:|\/|#)[^\s?#"]+\.(png|jpe?g|gif|webp|avif|svg)$/i;
 
 // yyyymmdd_ prefix that makes a folder listing sort by date.
 const DATE_PREFIX = /^(\d{8})_(.+)$/;
@@ -42,24 +72,79 @@ function readJSON(file) {
   }
 }
 
-/** Replace "*.md" string values with rendered Markdown, anywhere in the value. */
-function resolveMarkdown(value, dir, file) {
+/**
+ * Replace "*.md" string values with rendered Markdown, and relative image
+ * paths (in values and in that Markdown) with public URLs, anywhere in the value.
+ * `urlOf(absFile)` returns an item image's URL, or undefined.
+ */
+function resolveRefs(value, dir, file, urlOf) {
   if (typeof value === "string") {
-    if (!MD_REF.test(value)) return value;
-    const mdFile = path.join(dir, value);
-    if (!fs.existsSync(mdFile)) throw new Error(`${file}: "${value}" not found (looked for ${mdFile})`);
-    return normalizeEmbeds(markdown(fs.readFileSync(mdFile, "utf8")));
+    if (MD_REF.test(value)) {
+      const mdFile = path.join(dir, value);
+      if (!fs.existsSync(mdFile)) throw new Error(`${file}: "${value}" not found (looked for ${mdFile})`);
+      const html = normalizeEmbeds(markdown(fs.readFileSync(mdFile, "utf8")));
+      return imageUrlsIn(html, path.dirname(mdFile), mdFile, urlOf);
+    }
+    if (IMAGE_REF.test(value)) {
+      const url = urlOf(path.join(dir, value));
+      if (!url) throw new Error(`${file}: image "${value}" not found (looked for ${path.join(dir, value)}; an item's images go in its folder)`);
+      return url;
+    }
+    return value;
   }
-  if (Array.isArray(value)) return value.map((v) => resolveMarkdown(v, dir, file));
+  if (Array.isArray(value)) return value.map((v) => resolveRefs(v, dir, file, urlOf));
   if (value && typeof value === "object") {
     const out = {};
-    for (const [k, v] of Object.entries(value)) out[k] = resolveMarkdown(v, dir, file);
+    for (const [k, v] of Object.entries(value)) out[k] = resolveRefs(v, dir, file, urlOf);
     return out;
   }
   return value;
 }
 
-function loadItem(file, name, collection) {
+/** Relative src/href/… attribute values in rendered Markdown that name an item image -> its URL. */
+function imageUrlsIn(html, dir, file, urlOf) {
+  return html.replace(/(\s[\w:-]+\s*=\s*)(["'])([^"']*)\2/g, (all, attr, q, value) => {
+    let rel;
+    try {
+      rel = decodeURI(value.replace(/&amp;/g, "&"));
+    } catch {
+      return all;
+    }
+    if (!IMAGE_REF.test(rel)) return all;
+    const url = urlOf(path.join(dir, rel));
+    if (!url) throw new Error(`${file}: image "${value}" not found (looked for ${path.join(dir, rel)})`);
+    return `${attr}${q}${url}${q}`;
+  });
+}
+
+/** Every file under dir, as paths relative to it (forward slashes). */
+function walkFiles(dir, base = dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    if (e.name.startsWith(".")) return [];
+    const full = path.join(dir, e.name);
+    return e.isDirectory() ? walkFiles(full, base) : [path.relative(base, full).split(path.sep).join("/")];
+  });
+}
+
+/**
+ * Register an item's images in src/lib/media.mjs `media` (URL -> file) and
+ * `byFile` (file -> URL): every image file anywhere in the item's folder.
+ */
+function registerImages(collection, colDir, it, slug, byFile) {
+  const add = (file, url) => {
+    if (media.has(url) && media.get(url) !== file) throw new Error(`${file} and ${media.get(url)} would both be published at ${url}`);
+    media.set(url, file);
+    byFile.set(file, url);
+  };
+  const dir = path.join(colDir, it.name);
+  for (const rel of walkFiles(dir).filter((f) => IMAGE_EXT.test(f))) {
+    const at = rel.startsWith(`${IMAGES_DIR}/`) ? rel.slice(IMAGES_DIR.length + 1) : rel;
+    add(path.join(dir, rel), `/assets/img/${collection}/${slug}/${at}`);
+  }
+}
+
+function loadItem(file, name, collection, urlOf) {
   const data = readJSON(file);
   const m = name.match(DATE_PREFIX);
   const slug = m ? m[2] : name;
@@ -71,7 +156,7 @@ function loadItem(file, name, collection) {
   if (data.slug && data.slug !== slug) {
     throw new Error(`${file}: "slug" is "${data.slug}" but the file is named for "${slug}". The name sets the slug; remove "slug" or rename.`);
   }
-  return { slug, ...(m && { filedAs: m[1] }), ...resolveMarkdown(data, path.dirname(file), file) };
+  return { slug, ...(m && { filedAs: m[1] }), ...resolveRefs(data, path.dirname(file), file, urlOf) };
 }
 
 /**
@@ -81,22 +166,36 @@ function loadItem(file, name, collection) {
  * db["case-notes"] === db.caseNotes.
  */
 export function loadContent(dir) {
+  dir = path.resolve(dir);
   const db = {};
+  media.clear();
+  const byFile = new Map();
+  const urlOf = (file) => byFile.get(path.resolve(file));
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isFile() && entry.name.endsWith(".json")) {
       const name = entry.name.slice(0, -5);
-      db[name] = db[camel(name)] = resolveMarkdown(readJSON(full), dir, full);
+      db[name] = db[camel(name)] = resolveRefs(readJSON(full), dir, full, urlOf);
     } else if (entry.isDirectory() && !entry.name.startsWith(".") && !entry.name.startsWith("_")) {
       const items = [];
-      for (const it of fs.readdirSync(full, { withFileTypes: true })) {
-        if (it.name.startsWith(".") || it.name.startsWith("_")) continue;
-        if (it.isFile() && it.name.endsWith(".json")) items.push(loadItem(path.join(full, it.name), it.name.slice(0, -5), entry.name));
-        else if (it.isDirectory() && fs.existsSync(path.join(full, it.name, "index.json"))) items.push(loadItem(path.join(full, it.name, "index.json"), it.name, entry.name));
+      const entries = fs.readdirSync(full, { withFileTypes: true }).filter((it) => !it.name.startsWith(".") && !it.name.startsWith("_"));
+      // Every item is a folder with an index.json; nothing else sits in a collection folder.
+      for (const it of entries) {
+        if (it.isFile() && it.name.endsWith(".json")) {
+          throw new Error(`${path.join(full, it.name)}: items are folders. Move it to content/${entry.name}/${it.name.slice(0, -".json".length)}/index.json.`);
+        }
+        if (it.isFile() && IMAGE_EXT.test(it.name)) {
+          throw new Error(`${path.join(full, it.name)}: images belong to an item. Move it into that item's folder (content/${entry.name}/<slug>/).`);
+        }
       }
+      const isItem = (it) => it.isDirectory() && fs.existsSync(path.join(full, it.name, "index.json"));
+      const slugOf = (it) => it.name.match(DATE_PREFIX)?.[2] ?? it.name;
+      // Images first, so an item can name another item's image.
+      for (const it of entries.filter(isItem)) registerImages(entry.name, full, it, slugOf(it), byFile);
+      for (const it of entries.filter(isItem)) items.push(loadItem(path.join(full, it.name, "index.json"), it.name, entry.name, urlOf));
       const seen = new Set();
       for (const item of items) {
-        if (seen.has(item.slug)) throw new Error(`${full}: two items are named "${item.slug}" (a .json file and a folder?)`);
+        if (seen.has(item.slug)) throw new Error(`${full}: two items have the slug "${item.slug}" (one with a date prefix?)`);
         seen.add(item.slug);
       }
       db[entry.name] = db[camel(entry.name)] = items.sort(bySort);
@@ -154,8 +253,8 @@ function mdName(keys, data) {
 
 /**
  * Write one item into content/<collection>/. Fields matching `richText`
- * patterns (HTML strings) become Markdown files next to an index.json;
- * an item without rich text is a single <slug>.json. `nameFor(keys)` may
+ * patterns (HTML strings) become Markdown files next to its index.json, in
+ * content/<collection>/<slug>/. `nameFor(keys)` may
  * return a file name for a field (else mdName decides). Returns the files written.
  */
 export function writeItem(dir, collection, item, richText = [], nameFor = () => null) {
@@ -177,18 +276,13 @@ export function writeItem(dir, collection, item, richText = [], nameFor = () => 
   const json = `${JSON.stringify(data, null, 2)}\n`;
   const written = [];
 
-  if (md.size || fs.existsSync(path.join(folder, "index.json"))) {
-    fs.mkdirSync(folder, { recursive: true });
-    fs.writeFileSync(path.join(folder, "index.json"), json);
-    written.push(path.join(folder, "index.json"));
-    for (const [name, text] of md) {
-      fs.writeFileSync(path.join(folder, name), text);
-      written.push(path.join(folder, name));
-    }
-    fs.rmSync(path.join(colDir, `${slug}.json`), { force: true });
-  } else {
-    fs.writeFileSync(path.join(colDir, `${slug}.json`), json);
-    written.push(path.join(colDir, `${slug}.json`));
+  fs.mkdirSync(folder, { recursive: true });
+  fs.writeFileSync(path.join(folder, "index.json"), json);
+  written.push(path.join(folder, "index.json"));
+  for (const [name, text] of md) {
+    fs.writeFileSync(path.join(folder, name), text);
+    written.push(path.join(folder, name));
   }
+  fs.rmSync(path.join(colDir, `${slug}.json`), { force: true });
   return written;
 }

@@ -6,6 +6,6 @@ The first opportunity was the paperwork. Several departments were collecting the
 
 That result gave me a case for a training budget. I pitched it to leadership as Media 2.0: move the recurring instruction into videos and self-paced LMS courses, and keep trainers for the clients who needed them. The tradeoff was that paper and digital ran side by side longer than I'd recommend today.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1600px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1600px"><div><img alt="Business case: training by calendar cost $140,528, led by client training at $71,922, compared with projected self-serve costs starting with a $5,995 LMS platform." src="/assets/img/projects/onboarding-training/business-case.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1600px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1600px"><div><img alt="Business case: training by calendar cost $140,528, led by client training at $71,922, compared with projected self-serve costs starting with a $5,995 LMS platform." src="images/business-case.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>The business case that won the LMS budget. "Today's pain" is actual yearly training spend under the old process: $140,528. "Tomorrow's relief" is projected, starting from a $5,995 LMS platform.</figcaption>
 </figure>

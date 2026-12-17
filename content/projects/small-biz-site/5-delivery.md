@@ -2,7 +2,7 @@
 
 The client, mid-acquisition, tended to pull work back into revisions. Managing tasks in Trello gave the project a shared progress. One shared source of truth, firm review boundaries, and running documentation of brand, pattern, copy, and code decisions kept the project shippable. The site launched four months into the engagement.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1161px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1161px"><div><img alt="Trello board for the 3.0 web launch, with lists for the next round, each owner's to-dos, and done." src="/assets/img/projects/small-biz-site/trello-launch-board.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1161px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1161px"><div><img alt="Trello board for the 3.0 web launch, with lists for the next round, each owner's to-dos, and done." src="images/trello-launch-board.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>The project management tool Trello <strong>enforced the boundary system</strong> that kept parties from stalling each other.</figcaption>
 </figure>
 
@@ -10,7 +10,7 @@ The client, mid-acquisition, tended to pull work back into revisions. Managing t
 
 The Webflow prototype held the approved design in a form the vendor could build from. Around the booking flow, I wrote the guest copy: driving directions, arrival instructions, and pages for offers and packages. The owners approved business content. LiveRez controlled the templates and reservation logic.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1320px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1320px"><div><img alt="Prototype home page reading Enjoy a better kind of cabin fever over a deck view of the mountains, with a booking bar." src="/assets/img/projects/small-biz-site/home-prototype.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1320px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1320px"><div><img alt="Prototype home page reading Enjoy a better kind of cabin fever over a deck view of the mountains, with a booking bar." src="images/home-prototype.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>The Webflow <strong>high-fidelity prototype</strong> could be reviewed by clients and handed off to developers.</figcaption>
 </figure>
 

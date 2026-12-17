@@ -9,10 +9,10 @@ Low-fidelity flows covered the riskiest interactions before any visual styling:
 
 **Status describes the show. Users don't set it.** When required information is missing, the app shows what's blocking confirmation and the shortest next step.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:2708px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="2708px"><div><img alt="Graph-paper sketches of low-fidelity screens: welcome, today, tour overview, inbox, sharing a day sheet, and a can't-confirm error." src="/assets/img/projects/daysheet-app/paper-sketches.jpg" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:2708px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="2708px"><div><img alt="Graph-paper sketches of low-fidelity screens: welcome, today, tour overview, inbox, sharing a day sheet, and a can't-confirm error." src="images/paper-sketches.jpg" width="auto" height="auto" loading="lazy"></div>
 <figcaption>Low-fidelity screens tested the riskiest flows before visual styling: day-of retrieval, unresolved requirements, and recovery from blocked confirmation.</figcaption>
 </figure>
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1670px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1670px"><div><img alt="Seven phone screens of the day view across a tour, with nine numbered notes on status, day-to-day navigation, off days and missing details." src="/assets/img/projects/daysheet-app/prototype-day-view.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1670px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1670px"><div><img alt="Seven phone screens of the day view across a tour, with nine numbered notes on status, day-to-day navigation, off days and missing details." src="images/prototype-day-view.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>Across seven tour days, one day view handles confirmed shows, off days, missing details, alternate first stops, and unresolved times, with the same layout every day.</figcaption>
 </figure>

@@ -12,7 +12,7 @@
   ],
   "project": "saas-design-system",
   "image": {
-    "src": "/assets/img/posts/building-this-portfolio/hero.png",
+    "src": "images/hero.png",
     "alt": "A website assembled from floating blocks, half interface and half code structure, with a key passing from an ornate building to a small house.",
     "credit": "Illustration generated with Figma AI"
   },

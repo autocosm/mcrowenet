@@ -13,7 +13,9 @@
 //
 //   1. Loads content/ (JSON items, Markdown rich text) into `db`, and the
 //      components in src/ui/ (tools/lib/ui.mjs checks their contracts).
-//   2. Copies src/assets/ (images, fonts, documents) to dist/assets/. Bundles
+//   2. Copies src/assets/ (images, fonts, documents) to dist/assets/, and each
+//      content item's own images (content/<collection>/<item>/images/…) to
+//      the URL tools/lib/content.mjs gave them (/assets/img/<collection>/<slug>/…). Bundles
 //      every stylesheet in src/ui/ into dist/assets/css/main.css in Atomic
 //      Design order (tokens, base, atoms, molecules, organisms, templates),
 //      so the browser makes one request for CSS, and copies the components'
@@ -41,6 +43,7 @@ import { loadUi } from "./lib/ui.mjs";
 import { MANIFEST, loadManifest, responsiveImages } from "./lib/images.mjs";
 import { specimens } from "./lib/specimens.mjs";
 import { indent } from "../src/lib/html.mjs";
+import { media } from "../src/lib/media.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIR = {
@@ -99,6 +102,17 @@ function copyAssets(out) {
     count++;
   }
   return count;
+}
+
+/** Copy content item images (registered by loadContent) to their public URLs. */
+function copyMedia(out) {
+  for (const [url, file] of media) {
+    const to = path.join(out, url);
+    if (fs.existsSync(to)) throw new Error(`${path.relative(ROOT, file)} and src${url} are both published at ${url}. Keep one.`);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.copyFileSync(file, to);
+  }
+  return media.size;
 }
 
 /** One stylesheet from every component, in cascade order, and the browser modules. */
@@ -237,7 +251,7 @@ export async function build({ base = "", out = path.join(ROOT, "dist"), siteUrl 
   const ui = await loadUi(DIR.ui);
 
   fs.rmSync(out, { recursive: true, force: true });
-  const assetCount = copyAssets(out) + writeUi(out, ui);
+  const assetCount = copyAssets(out) + copyMedia(out) + writeUi(out, ui);
 
   // WebP variants made by tools/images.mjs (optional): srcset/sizes on <img>.
   const images = loadManifest(path.join(DIR.assets, "img", MANIFEST));

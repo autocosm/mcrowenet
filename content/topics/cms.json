@@ -1,9 +1,0 @@
-{
-  "name": "CMS",
-  "fullName": "Data & CMS",
-  "sort": 4,
-  "hue": 225,
-  "statement": "Structure is the design decision that outlives every redesign",
-  "icon": "/assets/img/icons/topics/cms.svg",
-  "webflowId": "60585169590b8c28f989a3af"
-}

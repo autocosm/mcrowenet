@@ -52,7 +52,7 @@ I understand the business case. But if an AI could build a website inside Webflo
 
 It actually started inside Webflow. The image zoom and case study navigation I mentioned were early experiments with AI-written code, pasted into embeds. They worked, and they quietly proved I could own more of the site than I'd thought.
 
-![A before-and-after slider being dragged, then one side opening full screen, zooming in, panning and paging to the other side.](/assets/img/posts/building-this-portfolio/image-viewer.gif "The image viewer began as AI-written code in a Webflow embed. Ported to the new site: a before-and-after slider, then zoom, pan and paging between images.")
+![A before-and-after slider being dragged, then one side opening full screen, zooming in, panning and paging to the other side.](images/image-viewer.gif "The image viewer began as AI-written code in a Webflow embed. Ported to the new site: a before-and-after slider, then zoom, pan and paging between images.")
 
 What held me back was everything Webflow handled for me: SEO, metadata, security, sanitizing what visitors submit. Leaving meant owning all of it. So I set four objectives:
 
@@ -73,7 +73,7 @@ Apparently, I needed to build the website three times to figure out how to build
 
 **Attempt #3: Build it ourselves.** A small Node.js script reads the content, applies templates, assembles components, and writes complete HTML for GitHub Pages to serve. Browser JavaScript only handles interactions like themes, filters, and carousels.
 
-![Content files entering a single build process and emerging as finished web pages.](/assets/img/posts/building-this-portfolio/content-build-pages.png "Content in files, one small build, plain HTML out. Nothing to install.")
+![Content files entering a single build process and emerging as finished web pages.](images/content-build-pages.png "Content in files, one small build, plain HTML out. Nothing to install.")
 
 The first version, including the Markdown renderer, template engine, and component registry, was about 1,400 lines. Third-party dependencies in `package.json`: **zero.** Yes, deciding a static site generator was too much to maintain and then writing my own is a little absurd. I traded maintenance for control over complexity, and I'm comfortable with that trade.
 
@@ -96,7 +96,7 @@ So I let the architecture do some of the governing, organized by Brad Frost's [A
 | Organisms | Case study cards, page sections | 16 |
 | Templates | Page layouts, collection templates | 6 |
 
-![Individual interface elements assembled into progressively larger components and page layouts.](/assets/img/posts/building-this-portfolio/atomic-levels.png "Atoms, molecules, organisms, templates. Each level can only use its own level or lower.")
+![Individual interface elements assembled into progressively larger components and page layouts.](images/atomic-levels.png "Atoms, molecules, organisms, templates. Each level can only use its own level or lower.")
 
 Each component has its own folder with its markup, styles, data logic, optional script, and a JSON contract stating what it accepts and which components it may use. Put an organism inside an atom, pass the wrong data type, or use an undeclared component, and _the build fails_. I spent years writing specs and hoping someone followed them. Now a mechanism catches certain violations before the site is even published. And since I'm delegating most of the implementation to an AI, having the computer check the work of the computer seems especially prudent.
 
@@ -122,7 +122,7 @@ Every change went through a GitHub pull request describing what changed and how 
 
 Getting the site working locally and actually untangling it from Webflow were two different jobs. Most of the remainder was inventory.
 
-![A designer and an AI assistant moving website assets from a rented storefront into a house.](/assets/img/posts/building-this-portfolio/moving-day.png "Moving day: images, content, styles and scripts, out of a rented storefront and into a house I own.")
+![A designer and an AI assistant moving website assets from a rented storefront into a house.](images/moving-day.png "Moving day: images, content, styles and scripts, out of a rented storefront and into a house I own.")
 
 - **Images.** Every asset came down from Webflow's CDN, matched to its original ID, and converted to WebP. Nothing loads from Webflow anymore.
 - **Custom code.** The embeds moved into their components. Hiding empty chapters and renumbering the rest now happens at build time.
@@ -140,7 +140,7 @@ The result is the latest [mcrowe.net](https://www.mcrowe.net/): six case studies
 - This **Writing section**, where each post gets its own accent hue, spaced around the color wheel by the golden angle so neighbors never match, and a reading time calculated from its text.
 - A **404 page** with an Atlanta skyline drawn in inline SVG.
 
-![The home page career map filtered by skill, then a role opened in the side panel with its highlights.](/assets/img/posts/building-this-portfolio/career-map.gif "The career map on the home page: pick a skill to see the years behind it, then open a role for its highlights and case studies.")
+![The home page career map filtered by skill, then a role opened in the side panel with its highlights.](images/career-map.gif "The career map on the home page: pick a skill to see the years behind it, then open a role for its highlights and case studies.")
 
 Adding this blog meant defining one more content collection and assembling a few components from existing pieces. I didn't have to start a new website because I had something to say. That's the return I want from a design system.
 
