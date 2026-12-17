@@ -7,7 +7,7 @@ renamed to describe what they show. Content and pages reference them as
 | Folder | What |
 | --- | --- |
 | `mc-av.webp` | Home page avatar |
-| `projects/<slug>/` | One folder per case study: `illustration.webp` (card art), `hero-N-mobile` / `hero-N-desktop` (hero carousel), `compare-*-before` / `-after` (before/after sliders), and descriptively named gallery and rich-text images |
+| `projects/<slug>/` | One folder per case study: `illustration.webp` (card art), `hero-N-mobile` / `hero-N-desktop` (hero carousel; an animated slide is `hero-N-<feature>.gif` plus a `.webp` still of its first frame, and the screenshot it replaced is kept, unreferenced, as `hero-N-<orientation>.backup.webp`), `compare-*-before` / `-after` (before/after sliders), and descriptively named gallery and rich-text images |
 | `personas/` | Persona portraits, named after the persona |
 | `brand/` | `logo-mark-tile.svg` (favicon, the mark on its tile), `logo-mark-notile.svg` (the bare mark in `currentColor`, so CSS colors it), PNG favicons |
 | `icons/topics/` | One SVG per topic, `<topic slug>.svg` (the topic's `icon`). The faded look is CSS (`.tag_icon.is-faded`), not a second file |

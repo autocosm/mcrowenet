@@ -58,7 +58,7 @@ content/
 | `topics[]` | Topics → Topics | Skill tags and home page lenses |
 | `card.role`, `card.result`, `card.readTime` | card fields | Home page card |
 | `images.thumbnail/hero/screens` | images | `{src, alt}`; thumbnail is the card/hero art |
-| `carousel[]` | hero carousel slides | `{src, alt, caption, orientation: mobile/desktop}` |
+| `carousel[]` | hero carousel slides | `{src, alt, caption, orientation: mobile/desktop}`. An animated slide sets `src` to a GIF and `still` to a WebP of its first frame: the page loads the still, and the carousel plays the GIF from the start when the slide comes up and holds it for the GIF's length (read from the file at build time). Reduced motion keeps the still |
 | `outcomes[]` | outcome 1–2 | `{value, label, method}` metric cards |
 | `personas[]` | Personas (Case study project → this project), by sort | `{name, role, avatar{src}, problemShort, outcomeShort}`; Problem short shows after Insight, Outcome short after Impact |
 | `references[]` | (repo only) | 0–2 `{name, relationship}`. `name` must match a `content/references/` item (the build fails otherwise); `relationship` is their role on this project. Shown as testimonials (molecules/reference-card) at the end of the Validation chapter, not in the subnav. Re-add after a Webflow import |

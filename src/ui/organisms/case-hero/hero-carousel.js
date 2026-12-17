@@ -16,6 +16,11 @@
 //   hidden, or with the pause button. Arrow keys and swipes move slides.
 // - With reduced motion: no autoplay, no scrolling (the phone screen
 //   scrolls by hand instead), and slides change without the swipe.
+// - Animated slides (img[data-anim], a GIF with a still as its src) show
+//   the still until they are active. Then the GIF plays from its first
+//   frame (a fresh blob URL restarts it) and the slide stays up for the
+//   GIF's length (data-dwell, from the build). Leaving the slide, or reduced
+//   motion, puts the still back. GIFs are fetched once, after page load.
 
 const DWELL = 5200;
 const ICON = {
@@ -57,6 +62,8 @@ export function initHeroCarousel(root = document) {
   let busy = false;
   let prog = null;
   let raf = 0;
+  let runId = 0;
+  const blobs = new Map();
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const canAnim = typeof document.body.animate === "function";
 
@@ -69,6 +76,7 @@ export function initHeroCarousel(root = document) {
     s.setAttribute("aria-label", `${k + 1} of ${n}`);
     const cap = s.querySelector(".case-slide_caption");
     if (cap && !cap.textContent.trim()) cap.remove();
+    if (im.dataset.anim) im.dataset.still = im.getAttribute("src");
     im.draggable = false;
     im.loading = "eager";
     s.classList.toggle("is-active", k === 0);
@@ -146,7 +154,43 @@ export function initHeroCarousel(root = document) {
     return Math.max(0, Math.round(im.offsetHeight - screen.clientHeight));
   }
 
+  // Fetch an animated slide's GIF once; resolves to a Blob or null.
+  function gifBlob(im) {
+    let p = blobs.get(im);
+    if (!p) {
+      p = fetch(im.dataset.anim)
+        .then((r) => (r.ok ? r.blob() : null))
+        .catch(() => null);
+      blobs.set(im, p);
+    }
+    return p;
+  }
+
+  // Start the GIF from its first frame; resolves true once it shows.
+  function playGif(im) {
+    return gifBlob(im).then(
+      (b) =>
+        new Promise((res) => {
+          if (!b) return res(false);
+          if (im._gif) URL.revokeObjectURL(im._gif);
+          im._gif = URL.createObjectURL(b);
+          im.onload = () => res(true);
+          im.onerror = () => res(false);
+          im.src = im._gif;
+        }),
+    );
+  }
+
+  function stillGif(s) {
+    const im = s.querySelector("img[data-anim]");
+    if (!im || !im._gif) return;
+    im.src = im.dataset.still;
+    URL.revokeObjectURL(im._gif);
+    im._gif = null;
+  }
+
   function stopTimer() {
+    runId++;
     cancelAnimationFrame(raf);
     if (prog) {
       prog.onfinish = null;
@@ -160,7 +204,19 @@ export function initHeroCarousel(root = document) {
     const s = slides[i];
     const screen = s.querySelector(".case-device_screen");
     if (screen) screen.scrollTop = 0;
-    if (still.matches || !canAnim) return;
+    if (still.matches || !canAnim) {
+      stillGif(s);
+      return;
+    }
+
+    const gif = s.querySelector("img[data-anim]");
+    if (gif) {
+      const id = runId;
+      playGif(gif).then((ok) => {
+        if (id === runId) time(ok ? Number(gif.dataset.dwell) + 400 || DWELL : DWELL, 0, screen);
+      });
+      return;
+    }
 
     let dwell = DWELL;
     let d = 0;
@@ -173,7 +229,11 @@ export function initHeroCarousel(root = document) {
       if (d > 8) dwell = Math.min(12000, Math.max(6500, 1800 + d * 9));
       else d = 0;
     }
+    time(dwell, d, screen);
+  }
 
+  // The progress bar is the slide's timer; d is how far a phone screen scrolls.
+  function time(dwell, d, screen) {
     const bar = segs[i] ? segs[i].querySelector("b") : live;
     prog = bar.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
       duration: dwell,
@@ -232,6 +292,7 @@ export function initHeroCarousel(root = document) {
       cur.style.transform = "";
       const screen = cur.querySelector(".case-device_screen");
       if (screen) screen.scrollTop = 0;
+      stillGif(cur);
       busy = false;
     };
     if (quick) done();
@@ -317,6 +378,10 @@ export function initHeroCarousel(root = document) {
   stage.setAttribute("aria-roledescription", "carousel");
   stage.classList.add("is-ready", "is-intro");
   sync();
-  if (document.readyState === "complete") run();
-  else addEventListener("load", run, { once: true });
+  const start = () => {
+    run();
+    if (!still.matches) stage.querySelectorAll("img[data-anim]").forEach(gifBlob);
+  };
+  if (document.readyState === "complete") start();
+  else addEventListener("load", start, { once: true });
 }

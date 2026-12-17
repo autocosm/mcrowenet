@@ -53,15 +53,17 @@
       "orientation": "mobile"
     },
     {
-      "src": "/assets/img/projects/onboarding-training/hero-2-desktop.webp",
-      "alt": "GO!Pak Welcome and practice profile: practice name, tax ID, address, NPI and phone already on file, plus service toggles.",
-      "caption": "Practice details arrive prefilled from the sales agreement",
+      "src": "/assets/img/projects/onboarding-training/hero-2-training-check.gif",
+      "still": "/assets/img/projects/onboarding-training/hero-2-training-check.webp",
+      "alt": "GO!Pak training: playing a billing services video, opening the next lesson, answering both questions in the block check for 100 percent, then choosing a time and booking a coach Q&A instead of skipping the call, which unlocks Support.",
+      "caption": "Training: pass the check, then skip the call or book a coach",
       "orientation": "desktop"
     },
     {
-      "src": "/assets/img/projects/onboarding-training/hero-3-desktop.webp",
-      "alt": "GO!Pak dashboard with enrollment, training and support status, a day-by-day two-week runway, and the chapters in this practice's pack.",
-      "caption": "Dashboard: enrollment, training and the two-week runway",
+      "src": "/assets/img/projects/onboarding-training/hero-3-services-toggle.gif",
+      "still": "/assets/img/projects/onboarding-training/hero-3-services-toggle.webp",
+      "alt": "GO!Pak practice profile: turning EHR on adds EHR chapters to the sidebar, turning Billing services off removes its chapters, and Continue saves the profile and opens Login credentials.",
+      "caption": "Each service you turn on adds its chapters to the pack",
       "orientation": "desktop"
     }
   ],
