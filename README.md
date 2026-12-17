@@ -409,9 +409,5 @@ page's title, description and body.
 
 ## Open items
 
-- Formspree: turn on **Restrict to Domain** (`mcrowe.net`) now that the
-  domain has moved, and keep Formshield spam filtering on.
-- Vimeo: add `mcrowe.net` to each case study video's domain allow-list, if
-  a player shows "Sorry, we're having a little trouble".
 - Writing: an RSS/Atom feed (`/writing/feed.xml`) and link-preview images
   for posts.
