@@ -406,8 +406,3 @@ To give another collection its own pages, add
 `src/ui/templates/<name>/<name>.mjs` modelled on `case-study.mjs`: it names
 the collection, which items get pages, each page's path, and returns the
 page's title, description and body.
-
-## Open items
-
-- Writing: an RSS/Atom feed (`/writing/feed.xml`) so readers can follow
-  new posts in a feed reader.
