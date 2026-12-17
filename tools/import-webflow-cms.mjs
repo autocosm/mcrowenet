@@ -16,7 +16,9 @@
  *
  *   content/projects/daysheet-app/index.json   structured fields
  *   content/projects/daysheet-app/problem.md   one Markdown file per rich text field
- *   content/topics/ds.json                     an item with no rich text
+ *   content/topics/ds/index.json               an item with no rich text (topics and
+ *                                              references are folders, for their image)
+ *   content/workplaces/mami.json               ...or a single file (workplaces)
  *
  * Webflow field slugs are mapped to clearer names (see FIELD MAPS below and
  * docs/cms-model.md). Rich text (HTML) is converted to Markdown; anything
@@ -243,8 +245,8 @@ for (const it of raw.topics) {
     sort: f["sort-order"],
     statement: f["lede-2"],
     // One canonical SVG per topic; fade it with CSS (.tag_icon.is-faded).
-    // The importer keeps Webflow's URL; `npm run fetch:webflow` saves it as
-    // content/topics/<slug>.svg and sets `icon` to "<slug>.svg".
+    // The importer keeps Webflow's URL; `npm run fetch:webflow` saves it in
+    // content/topics/<slug>/ (rename it icon.svg, like the others).
     icon: f.icon?.url,
   });
 }

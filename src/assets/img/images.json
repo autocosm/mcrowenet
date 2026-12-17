@@ -1679,22 +1679,22 @@
       }
     ]
   },
-  "/assets/img/references/david-lewis.jpg": {
+  "/assets/img/references/david-lewis/photo.jpg": {
     "width": 500,
     "height": 500,
     "variants": [
       {
-        "src": "/assets/img/variants/references/david-lewis-500.webp",
+        "src": "/assets/img/variants/references/david-lewis/photo-500.webp",
         "width": 500
       }
     ]
   },
-  "/assets/img/references/patrick-bennett.jpg": {
+  "/assets/img/references/patrick-bennett/photo.jpg": {
     "width": 800,
     "height": 800,
     "variants": [
       {
-        "src": "/assets/img/variants/references/patrick-bennett-800.webp",
+        "src": "/assets/img/variants/references/patrick-bennett/photo-800.webp",
         "width": 800
       }
     ]

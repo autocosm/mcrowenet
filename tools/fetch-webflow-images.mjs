@@ -14,13 +14,14 @@
 // rewrites the references. An image that one content item uses goes with that
 // item (tools/lib/content.mjs, "Item images") and is referenced by a relative path:
 //
-//   content/<collection>/<item>/...  content/<collection>/<item>/images/<name>   "images/<name>"
-//   content/<collection>/<item>.json content/<collection>/<item>.<ext>          "<item>.<ext>"
-//   anything else                    src/assets/img/webflow/<name>              "/assets/img/webflow/<name>"
+//   content/<collection>/<item>/...  its images/ folder if it has one   "images/<name>"
+//                                    else the item folder               "<name>"
+//   anything else                    src/assets/img/webflow/<name>      "/assets/img/webflow/<name>"
 //
 // File names drop Webflow's 24-character asset id prefix
 // ("6026ead01de6a7892f117c8e_ref-lewis.jpeg" -> "ref-lewis.jpeg"); a clash
-// keeps the id. A data-only item (topic, reference) has one image, named after it. Run it where those hosts are reachable (your own machine,
+// keeps the id. Rename a topic's to icon.svg or a reference's to photo.jpg
+// afterwards to match the others. Run it where those hosts are reachable (your own machine,
 // or a cloud session whose network allows them). No dependencies: Node 20+.
 
 import fs from "node:fs";
@@ -62,16 +63,13 @@ function walk(dir) {
   });
 }
 
-/** Where an image used by `file` goes: { dir, ref(name), named? } (named: the file name is fixed). */
+/** Where an image used by `file` goes: { key, dir, ref(name) }. */
 function folderFor(file) {
   const rel = path.relative(ROOT, file).split(path.sep);
   if (rel[0] === "content" && rel.length >= 4) {
     const item = path.join(ROOT, "content", rel[1], rel[2]);
-    return { key: item, dir: path.join(item, "images"), ref: (name) => `images/${name}` };
-  }
-  if (rel[0] === "content" && rel.length === 3 && rel[2].endsWith(".json")) {
-    const item = rel[2].slice(0, -".json".length);
-    return { key: file, dir: path.join(ROOT, "content", rel[1]), ref: (name) => name, named: item };
+    if (fs.existsSync(path.join(item, "images"))) return { key: item, dir: path.join(item, "images"), ref: (name) => `images/${name}` };
+    return { key: item, dir: item, ref: (name) => name };
   }
   return { key: "webflow", dir: path.join(IMG, "webflow"), ref: (name) => `/assets/img/webflow/${name}` };
 }
@@ -105,9 +103,9 @@ const taken = new Set();
 const target = new Map();
 for (const [url, info] of found) {
   const { short, full } = nameOf(url);
-  const { dir, ref, named } = info.folder;
-  let name = named ? `${named}${path.extname(short)}` : short;
-  if (!named && (taken.has(path.join(dir, name)) || (fs.existsSync(path.join(dir, name)) && !DRY))) name = full;
+  const { dir, ref } = info.folder;
+  let name = short;
+  if (taken.has(path.join(dir, name)) || (fs.existsSync(path.join(dir, name)) && !DRY)) name = full;
   taken.add(path.join(dir, name));
   target.set(url, { dest: path.join(dir, name), ref: ref(name) });
 }
