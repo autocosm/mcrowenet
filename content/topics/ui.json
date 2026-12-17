@@ -3,6 +3,6 @@
   "fullName": "User interface design",
   "sort": 7,
   "statement": "Users perceive attractive products as more usable",
-  "icon": "/assets/img/icons/topics/ui.svg",
+  "icon": "ui.svg",
   "webflowId": "60585169590b8c7c6b89a3aa"
 }

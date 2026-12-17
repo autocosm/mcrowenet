@@ -1,13 +1,13 @@
 The first interactive version tested whether people could spot missing information and recover from a blocked confirmation. Later versions kept track of state, with a test panel that changes the current person, date, time, connectivity, theme, and how complete the data is. The question moved from "Can someone click through it?" to "**Does it still make sense when people change it and break it?**"
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:2270px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="2270px"><div><img alt="Wireframe flow for Task 4, Change the plan: four phone screens where a load-in time is edited and the change is logged." src="/assets/img/projects/daysheet-app/task-4-change-the-plan.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:2270px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="2270px"><div><img alt="Wireframe flow for Task 4, Change the plan: four phone screens where a load-in time is edited and the change is logged." src="images/task-4-change-the-plan.png" width="auto" height="auto" loading="lazy"></div>
 </figure>
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:2850px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="2850px"><div><img alt="Wireframe flow for Task 5, Confirm and send: six phone screens taking a show from needing info to confirmed and shared." src="/assets/img/projects/daysheet-app/task-5-confirm-and-send.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:2850px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="2850px"><div><img alt="Wireframe flow for Task 5, Confirm and send: six phone screens taking a show from needing info to confirmed and shared." src="images/task-5-confirm-and-send.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption><strong>High-fidelity wireframes</strong> for two test tasks: changing a load-in time, and taking a show from Needs Info to confirmed and shared.</figcaption>
 </figure>
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1987px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1987px"><div><img alt="Browser prototype with a panel for switching between band members, beside a phone view of the Fall run tour and each show's status." src="/assets/img/projects/daysheet-app/prototype-role-switcher.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1987px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1987px"><div><img alt="Browser prototype with a panel for switching between band members, beside a phone view of the Fall run tour and each show's status." src="images/prototype-role-switcher.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>I brought wireframes to life in the browser using <strong>Claude Code</strong>, allowing a tester to choose a user context and navigate through pages, field entry, and conditional states.</figcaption>
 </figure>
 

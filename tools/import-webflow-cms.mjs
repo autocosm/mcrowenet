@@ -243,8 +243,8 @@ for (const it of raw.topics) {
     sort: f["sort-order"],
     statement: f["lede-2"],
     // One canonical SVG per topic; fade it with CSS (.tag_icon.is-faded).
-    // The importer keeps Webflow's URL; store the file in
-    // src/assets/img/icons/topics/<slug>.svg and point `icon` there.
+    // The importer keeps Webflow's URL; `npm run fetch:webflow` saves it as
+    // content/topics/<slug>.svg and sets `icon` to "<slug>.svg".
     icon: f.icon?.url,
   });
 }

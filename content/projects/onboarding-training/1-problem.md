@@ -6,7 +6,7 @@ A new practice signed several agreements, supplied clinical details for setup, t
 
 Enrollment, implementation, training, and sales each sent their own materials and asked for information the client had already given. Support stayed locked until all five sessions were done, so onboarding stretched to a month.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:747px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="747px"><div><img alt="Open three-ring binder of the printed training manual, turned to the Appointment Finder chapter." src="/assets/img/projects/onboarding-training/training-manual-binder.jpg" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:747px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="747px"><div><img alt="Open three-ring binder of the printed training manual, turned to the Appointment Finder chapter." src="images/training-manual-binder.jpg" width="auto" height="auto" loading="lazy"></div>
 <figcaption>The printed manual was the center of training.</figcaption>
 </figure>
 

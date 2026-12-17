@@ -69,3 +69,4 @@ fs.writeFileSync(
 );
 fs.writeFileSync(path.join(dir, "body.md"), "Opening paragraph.\n\n## First heading\n\nBody text.\n");
 console.log(`Created ${path.relative(ROOT, dir)}/ (draft, hue ${hue}). URL: /writing/${slug}/`);
+console.log(`Its images go in ${path.relative(ROOT, dir)}/images/; refer to them as images/<file> ("image" field, ![alt](images/<file> "Caption") in body.md).`);

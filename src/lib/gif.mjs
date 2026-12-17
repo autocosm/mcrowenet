@@ -2,13 +2,13 @@
 //
 //   gifDuration("/assets/img/projects/x/clip.gif")  -> total play time in ms
 //
-// Reads the file under src/ and adds up the frame delays in its Graphic
-// Control Extensions. Returns 0 when the file is missing or not a GIF.
+// Reads the file behind the URL (media.mjs fileOf: content/ or src/) and adds
+// up the frame delays in its Graphic Control Extensions. Returns 0 when the
+// file is missing or not a GIF.
 
 import fs from "node:fs";
-import { fileURLToPath } from "node:url";
+import { fileOf } from "./media.mjs";
 
-const SRC = fileURLToPath(new URL("..", import.meta.url));
 const cache = new Map();
 
 export function gifDuration(src) {
@@ -16,7 +16,7 @@ export function gifDuration(src) {
   if (cache.has(src)) return cache.get(src);
   let ms = 0;
   try {
-    const b = fs.readFileSync(SRC + src.replace(/^\//, ""));
+    const b = fs.readFileSync(fileOf(src));
     if (b.toString("latin1", 0, 3) === "GIF") {
       // Walk the blocks: a byte scan would also match inside image data.
       const table = (flags) => (flags & 0x80 ? 3 * 2 ** ((flags & 7) + 1) : 0);

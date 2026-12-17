@@ -1,184 +1,4 @@
 {
-  "/assets/img/personas/andrew.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/andrew-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/claudia.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/claudia-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/dan.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/dan-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/dana.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/dana-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/elena.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/elena-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/evan.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/evan-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/jan.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/jan-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/joao.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/joao-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/jordan.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/jordan-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/josef.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/josef-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/laci.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/laci-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/marcus.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/marcus-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/priya.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/priya-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/riley.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/riley-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/ron.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/ron-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/scott.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/scott-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/steve.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/steve-480.webp",
-        "width": 480
-      }
-    ]
-  },
-  "/assets/img/personas/theo.png": {
-    "width": 480,
-    "height": 480,
-    "variants": [
-      {
-        "src": "/assets/img/variants/personas/theo-480.webp",
-        "width": 480
-      }
-    ]
-  },
   "/assets/img/posts/building-this-portfolio/atomic-levels.png": {
     "width": 1536,
     "height": 1024,
@@ -326,6 +146,36 @@
       {
         "src": "/assets/img/variants/projects/daysheet-app/paper-sketches-2708.webp",
         "width": 2708
+      }
+    ]
+  },
+  "/assets/img/projects/daysheet-app/personas/evan.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/daysheet-app/personas/evan-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/assets/img/projects/daysheet-app/personas/riley.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/daysheet-app/personas/riley-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/assets/img/projects/daysheet-app/personas/theo.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/daysheet-app/personas/theo-480.webp",
+        "width": 480
       }
     ]
   },
@@ -546,6 +396,36 @@
       {
         "src": "/assets/img/variants/projects/martial-arts-digital-strategy/old-website-1215.webp",
         "width": 1215
+      }
+    ]
+  },
+  "/assets/img/projects/martial-arts-digital-strategy/personas/joao.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/personas/joao-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/assets/img/projects/martial-arts-digital-strategy/personas/laci.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/personas/laci-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/assets/img/projects/martial-arts-digital-strategy/personas/ron.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/martial-arts-digital-strategy/personas/ron-480.webp",
+        "width": 480
       }
     ]
   },
@@ -889,6 +769,36 @@
       }
     ]
   },
+  "/assets/img/projects/onboarding-training/personas/dana.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/onboarding-training/personas/dana-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/assets/img/projects/onboarding-training/personas/elena.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/onboarding-training/personas/elena-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/assets/img/projects/onboarding-training/personas/marcus.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/onboarding-training/personas/marcus-480.webp",
+        "width": 480
+      }
+    ]
+  },
   "/assets/img/projects/onboarding-training/production-matrix.png": {
     "width": 1334,
     "height": 663,
@@ -1116,6 +1026,36 @@
       {
         "src": "/assets/img/variants/projects/saas-design-system/legacy-css-audit-1528.webp",
         "width": 1528
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/personas/josef.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/personas/josef-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/personas/priya.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/personas/priya-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/assets/img/projects/saas-design-system/personas/scott.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/saas-design-system/personas/scott-480.webp",
+        "width": 480
       }
     ]
   },
@@ -1369,6 +1309,36 @@
       }
     ]
   },
+  "/assets/img/projects/small-biz-site/personas/jan.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/small-biz-site/personas/jan-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/assets/img/projects/small-biz-site/personas/jordan.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/small-biz-site/personas/jordan-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/assets/img/projects/small-biz-site/personas/steve.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/small-biz-site/personas/steve-480.webp",
+        "width": 480
+      }
+    ]
+  },
   "/assets/img/projects/small-biz-site/revision-requests.png": {
     "width": 1922,
     "height": 1126,
@@ -1556,6 +1526,36 @@
       {
         "src": "/assets/img/variants/projects/ux-wireframe-relaunch/paper-wireframes-912.webp",
         "width": 912
+      }
+    ]
+  },
+  "/assets/img/projects/ux-wireframe-relaunch/personas/andrew.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/personas/andrew-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/assets/img/projects/ux-wireframe-relaunch/personas/claudia.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/personas/claudia-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/assets/img/projects/ux-wireframe-relaunch/personas/dan.png": {
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/assets/img/variants/projects/ux-wireframe-relaunch/personas/dan-480.webp",
+        "width": 480
       }
     ]
   },

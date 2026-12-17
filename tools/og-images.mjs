@@ -20,10 +20,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadContent } from "./lib/content.mjs";
 import { accentFor, caseStudies } from "../src/lib/cms.mjs";
 import { escape } from "../src/lib/html.mjs";
+import { fileOf } from "../src/lib/media.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const OUT = path.join(ROOT, "src/assets/img/og");
-const ASSETS = path.join(ROOT, "src/assets");
 
 const LOGO = (fill) =>
   `<svg viewBox="0 0 150 120" width="45" height="36" aria-hidden="true"><g fill="${fill}"><path d="M145.187 0L89.4272 0C86.2006 0 78.4636 0 74.3224 2.69336C68.2145 6.6658 68.716 12 69.8784 15.4883L105.332 120H150C108.842 97.5 101.204 59.5 103.738 39.9925C106.14 21.5 118.874 7.06149 145.187 0Z"/><path d="M2.93156 0.0085659C2.94401 0.0029211 2.95753 0 2.97121 0H42.9137C47.6441 0 51.8798 2.8126 53.5481 7.06149L91.9936 120H57.6313L37.5807 55.8525C31.1505 35.2807 19.6109 17.0117 2.54079 3.31192C1.4093 2.40384 1.60926 0.608016 2.93156 0.0085659Z"/><path d="M14.0648 86.4615C10.4614 100.196 0 120 0 120H44.1687L17.2435 36.9231C17.2435 36.9231 18.9854 67.7069 14.0648 86.4615Z"/></g></svg>`;
@@ -157,7 +157,7 @@ const db = loadContent(path.join(ROOT, "content"));
 const only = process.argv[2];
 const chrome = findChrome();
 fs.mkdirSync(OUT, { recursive: true });
-const img = (src) => (src?.startsWith("/assets/") ? pathToFileURL(path.join(ASSETS, src.slice("/assets/".length))).href : src);
+const img = (src) => (src?.startsWith("/assets/") ? pathToFileURL(fileOf(src)).href : src);
 const cases = caseStudies(db.projects).map((p) => ({ p, a: accentFor(p.color) }));
 
 for (const { p, a } of cases) {

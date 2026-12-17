@@ -37,32 +37,32 @@
   },
   "images": {
     "thumbnail": {
-      "src": "/assets/img/projects/daysheet-app/illustration.webp",
+      "src": "images/illustration.webp",
       "alt": "Black-and-white illustration of a band and fans cheering together in a packed concert crowd under stage lights."
     },
     "hero": {
-      "src": "/assets/img/projects/daysheet-app/daysheet-hero__TEMP.png"
+      "src": "images/daysheet-hero__TEMP.png"
     },
     "screens": {
-      "src": "/assets/img/projects/daysheet-app/daysheet-ux_screens.png"
+      "src": "images/daysheet-ux_screens.png"
     }
   },
   "carousel": [
     {
-      "src": "/assets/img/projects/daysheet-app/hero-1-mobile.webp",
+      "src": "images/hero-1-mobile.webp",
       "alt": "DaySheet Today screen for Knoxville: the next radio session at 1:45 PM, venue address, contact and a Wi-Fi field still to fill.",
       "caption": "Today: the next call, address and contacts in one place",
       "orientation": "mobile"
     },
     {
-      "src": "/assets/img/projects/daysheet-app/hero-2-role-preview.gif",
-      "still": "/assets/img/projects/daysheet-app/hero-2-role-preview.webp",
+      "src": "images/hero-2-role-preview.gif",
+      "still": "images/hero-2-role-preview.webp",
       "alt": "DaySheet prototype: switching Viewing As from Evan to Theo hides the edit controls, Lena the venue contact sees only her Chattanooga date, and Evan sees the same date with two required details missing.",
       "caption": "The tour, previewed as each band member or guest",
       "orientation": "desktop"
     },
     {
-      "src": "/assets/img/projects/daysheet-app/hero-3-mobile.webp",
+      "src": "images/hero-3-mobile.webp",
       "alt": "DaySheet day sheet for Chattanooga: 9 of 11 details entered, with Load-in flagged as the next thing to add.",
       "caption": "Each show says what is missing and what to add next",
       "orientation": "mobile"
@@ -85,7 +85,7 @@
       "name": "Evan",
       "role": "Tour Manager",
       "avatar": {
-        "src": "/assets/img/personas/evan.png"
+        "src": "images/personas/evan.png"
       },
       "problemShort": "An experienced musician who absorbed planning because somebody had to. He needs to maintain the tour without becoming the human lookup table for everyone else.",
       "outcomeShort": "Can scan which dates still need attention without manually auditing every record."
@@ -94,7 +94,7 @@
       "name": "Riley",
       "role": "Road-Seasoned Member",
       "avatar": {
-        "src": "/assets/img/personas/riley.png"
+        "src": "images/personas/riley.png"
       },
       "problemShort": "An experienced member who depends on the itinerary but doesn't maintain it. Reliable dates and changes matter because touring commitments intersect with work and family obligations.",
       "outcomeShort": "Can retrieve current tour details without routing the question through the planner."
@@ -103,7 +103,7 @@
       "name": "Theo",
       "role": "First-Time Tourer",
       "avatar": {
-        "src": "/assets/img/personas/theo.png"
+        "src": "images/personas/theo.png"
       },
       "problemShort": "A musician booking an early tour without an experienced road manager's accumulated knowledge. He needs the product to expose what's missing rather than assume that expertise already exists.",
       "outcomeShort": "Can see which information a show still requires instead of relying on experience they do not yet have."

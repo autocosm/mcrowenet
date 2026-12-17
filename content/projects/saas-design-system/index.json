@@ -34,33 +34,33 @@
   },
   "images": {
     "thumbnail": {
-      "src": "/assets/img/projects/saas-design-system/illustration.webp",
+      "src": "images/illustration.webp",
       "alt": "Illustration of a surgical team in scrubs, overlaid with a dark UI card showing type tokens and Save coding, Preview and Disabled buttons."
     },
     "hero": {
-      "src": "/assets/img/projects/saas-design-system/cs_irc-ui--00_splash.png"
+      "src": "images/cs_irc-ui--00_splash.png"
     },
     "screens": {
-      "src": "/assets/img/projects/saas-design-system/irc-ui_screens.png"
+      "src": "images/irc-ui_screens.png"
     }
   },
   "carousel": [
     {
-      "src": "/assets/img/projects/saas-design-system/hero-1-mobile.webp",
+      "src": "images/hero-1-mobile.webp",
       "alt": "iRCoder design system on a phone: the Contrast section listing approved text pairings with ratios and AA passes.",
       "caption": "Contrast ratios computed live from the tokens",
       "orientation": "mobile"
     },
     {
-      "src": "/assets/img/projects/saas-design-system/hero-2-design-system-tour.gif",
-      "still": "/assets/img/projects/saas-design-system/hero-2-design-system-tour.webp",
+      "src": "images/hero-2-design-system-tour.gif",
+      "still": "images/hero-2-design-system-tour.webp",
       "alt": "iRCoder design system documentation: the chapter nav jumps to Form layout, where a last and first name are typed and a hospital setting chosen, then to App header, where hovering Cases, Reports, Inventory and Admin opens each menu, then scrolls through Templates and Pages.",
       "caption": "The documentation: live form fields, header menus and page templates",
       "orientation": "desktop"
     },
     {
-      "src": "/assets/img/projects/saas-design-system/hero-3-legacy-redesign.gif",
-      "still": "/assets/img/projects/saas-design-system/hero-3-legacy-redesign.webp",
+      "src": "images/hero-3-legacy-redesign.gif",
+      "still": "images/hero-3-legacy-redesign.webp",
       "alt": "iRCoder prototype in the redesigned layout: logging in, the Home dashboard, Start coding to the case header, typing a patient name, saving to Other coronary procedures, checking Closure Devices to reveal its follow-up, the coronary confirmation tables, then Finish case back to Home.",
       "caption": "The redesigned app, from login through one coded case",
       "orientation": "desktop"
@@ -83,7 +83,7 @@
       "name": "Josef",
       "role": "Power User",
       "avatar": {
-        "src": "/assets/img/personas/josef.png"
+        "src": "images/personas/josef.png"
       },
       "problemShort": "Long-time expert who knows the system deeply but struggles with UI drift and lack of standardization.",
       "outcomeShort": "UI improvements did not require downtime nor slow or interfere with established, familiar user experience."
@@ -92,7 +92,7 @@
       "name": "Priya",
       "role": "Clinical Tech",
       "avatar": {
-        "src": "/assets/img/personas/priya.png"
+        "src": "images/personas/priya.png"
       },
       "problemShort": "Daily user entering procedure data, relying on clarity, consistency, and speed under time pressure.",
       "outcomeShort": "Even with a new look-and-feel, everything was in its familiar place with no difficult renderings or legibility."
@@ -101,7 +101,7 @@
       "name": "Scott",
       "role": "Staff Developer",
       "avatar": {
-        "src": "/assets/img/personas/scott.png"
+        "src": "images/personas/scott.png"
       },
       "problemShort": "Spends too much time rebuilding redundant patterns and troubleshooting bugs caused by inconsistent markup.",
       "outcomeShort": "Delegating front-end code ownership and reusing components from a single source of truth eliminated redundant effort."

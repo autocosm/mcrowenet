@@ -6,11 +6,11 @@ I came in knowing the domain well, which was useful and risky: I already had opi
 - **A competitive review of five tools** showed where they left gaps. It couldn't show that bands would choose DaySheet.
 - **Proto-personas and journey maps** turned my assumptions into three roles to test against: the planner, the member who depends on the planner, and the first-timer.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1398px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1398px"><div><img alt="Three columns comparing what I knew from experience, what I was assuming, and what the audit revealed, with three points in each." src="/assets/img/projects/daysheet-app/knew-assumed-learned.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1398px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1398px"><div><img alt="Three columns comparing what I knew from experience, what I was assuming, and what the audit revealed, with three points in each." src="images/knew-assumed-learned.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>I separated what I knew from what I was assuming. The riskiest assumptions became things the research had to challenge.</figcaption>
 </figure>
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:960px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="960px"><div><img alt="Research slide of four pain points: fragmented tour information, everyone depends on the planner, no standard confirmation checklist, and no real-time expense visibility." src="/assets/img/projects/daysheet-app/research-pain-points.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:960px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="960px"><div><img alt="Research slide of four pain points: fragmented tour information, everyone depends on the planner, no standard confirmation checklist, and no real-time expense visibility." src="images/research-pain-points.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>While one person assumes the burden of logistics, others operate with incomplete information</figcaption>
 </figure>
 
@@ -20,7 +20,7 @@ The planner usually had the information. Everyone else had to wait for the plann
 
 Experienced tourers carry a mental checklist of what makes a date ready. Newer musicians don't know which missing detail matters. DaySheet had to be fast for the first group and carry part of that checklist for the second.
 
-<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1314px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1314px"><div><img alt="Comparison table rating Master Tour, Artist Growth, Bandsintown for Artists, Notion and DaySheet on shared visibility, confirmation, routing, ease of use, cost and printable day sheets." src="/assets/img/projects/daysheet-app/competitive-audit.png" width="auto" height="auto" loading="lazy"></div>
+<figure class="w-richtext-figure-type-image w-richtext-align-fullwidth" style="max-width:1314px" data-rt-type="image" data-rt-align="fullwidth" data-rt-max-width="1314px"><div><img alt="Comparison table rating Master Tour, Artist Growth, Bandsintown for Artists, Notion and DaySheet on shared visibility, confirmation, routing, ease of use, cost and printable day sheets." src="images/competitive-audit.png" width="auto" height="auto" loading="lazy"></div>
 <figcaption>Purpose-built tools offered depth and DIY tools offered flexibility. None offered light structure for bands that shouldn't have to invent their own touring system.</figcaption>
 </figure>
 
