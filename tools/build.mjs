@@ -2,9 +2,9 @@
 // Build the static site into dist/. No dependencies: Node 20+ only.
 //
 //   node tools/build.mjs                    site served from /
-//   node tools/build.mjs --base /mcrowenet  site served from a sub-path (GitHub Pages project site)
+//   node tools/build.mjs --base /mcrowenet  site served from a sub-path (a Pages site with no custom domain)
 //   node tools/build.mjs --out public_html  another output folder
-//   node tools/build.mjs --site-url https://autocosm.github.io/mcrowenet
+//   node tools/build.mjs --site-url https://mcrowe.net
 //                                           absolute URL of the host serving this
 //                                           build, for link previews (og:image, og:url);
 //                                           canonical links stay on site.json `url`

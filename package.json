@@ -8,22 +8,20 @@
     "og": "node tools/og-images.mjs",
     "images": "node tools/images.mjs",
     "new:post": "node tools/new-post.mjs",
-    "fetch:webflow": "node tools/fetch-webflow-images.mjs",
     "start": "node tools/serve.mjs",
-    "dev": "node tools/serve.mjs",
-    "import:webflow": "node tools/import-webflow-cms.mjs"
+    "dev": "node tools/serve.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/autocosm/mcrowenet.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Michael Crowe",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/autocosm/mcrowenet/issues"
   },
-  "homepage": "https://autocosm.github.io/mcrowenet/",
+  "homepage": "https://mcrowe.net/",
   "private": true,
   "type": "module",
   "engines": {

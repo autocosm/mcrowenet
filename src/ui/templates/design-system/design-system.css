@@ -1,7 +1,5 @@
 /* ui/templates/design-system/design-system.css
- * Ported from the Webflow site (mcrowe.net). Generated from Webflow class styles
- * and custom-code embeds; tokens renamed to tokens.css names. Refine freely.
- * Breakpoints match Webflow: 991px (tablet), 767px (phone landscape), 479px (phone).
+ * Breakpoints: 991px (tablet), 767px (phone landscape), 479px (phone).
  */
 
 .ds-code {
@@ -65,11 +63,11 @@
 }
 
 /* ==========================================================================
- * Design system page embeds (Webflow /design-system, HTML Embed <style> blocks).
+ * Design system page styles.
  * Everything is scoped under .ds-page, since main.css loads page styles on
  * every page. Case-template rules repeated here render specimens outside a
  * .case-page. Unused rules (the prototype's own top bar, chips, toast) are
- * left out; the raw embeds are in refs/webflow/.
+ * left out.
  * ========================================================================== */
 
 /* ---- Page embed 1: layout, specimens, docs-only state classes ---- */
@@ -400,11 +398,6 @@
 
 .ds-page .ds-note b {
   font-weight: 600;
-}
-
-.ds-page .ds-note.is-webflow {
-  background: color-mix(in oklab,var(--brand) 10%,var(--surface));
-  box-shadow: inset 3px 0 0 var(--brand);
 }
 
 .ds-page .ds-list {
@@ -986,16 +979,6 @@ html.u-theme-dark .ds-page .case-card_component.hue-scope {
 
 .ds-page .persona_avatar.is-missing {
   color: transparent;
-}
-
-.ds-page .case-prose figure:has(img.is-missing)::after,
-.ds-page .case-figure:has(img.is-missing)::after {
-  content: "Image loads from the Webflow CDN";
-  position: absolute;
-  left: var(--space-4);
-  top: var(--space-4);
-  font-size: var(--tiny);
-  color: var(--ink-soft);
 }
 
 .ds-page .case-figure {

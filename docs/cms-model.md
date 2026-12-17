@@ -1,7 +1,7 @@
 # CMS model
 
-How the Webflow CMS collections map to files in `content/`. Each collection
-is a folder with one folder per CMS item, named for the item's slug. Every
+The content model: what each collection in `content/` holds. Each collection
+is a folder with one folder per item, named for the item's slug. Every
 collection has the same shape: `<slug>/index.json` plus everything else that
 defines the item, its Markdown and its images. Items with no Markdown or
 images yet are still folders, so one can be added later without moving
@@ -35,59 +35,55 @@ content/
   `content/posts/` lists oldest to newest (`npm run new:post` names them).
 - **Rich text** lives in `.md` files. In `index.json`, the field holds the file
   name (`"problem": "problem.md"`) and the build swaps in the rendered HTML.
-  Rich text that plain Markdown can't express (figures with Webflow classes,
+  Rich text that plain Markdown can't express (classed figures,
   before/after sliders, embeds, captioned tables) is kept as HTML inside the `.md`
   file, which Markdown allows.
 - **References** between collections are stored as **slugs** of the other
   collection's items.
 - Items are ordered by `sort`, then title.
-- Produced by `tools/import-webflow-cms.mjs`; every item keeps its
-  `webflowId` so a re-import can be matched up.
 
 ## Projects → `content/projects/<slug>/` (pages at `/project/<slug>/`)
 
-| Field | Webflow field | Notes |
-| --- | --- | --- |
-| `title`, `slug`, `sort` | Name, Slug, sort | `sort` orders cards, switcher and pager |
-| `status` | Portfolio status | `ready`, `under-construction` (Draft badge), `hidden` (no page, no card) |
-| `eyebrow` | eyebrow | Client/product name in the hero |
-| `headline`, `tldr` | H1 headline, subtitle | Hero title and lede; also used on cards |
-| `differentiator` | differentiator | "What sets this work apart" |
-| `seo.title`, `seo.description` | (repo only) | `<title>` and meta description; fall back to title + tldr. Optional `seo.metric` `{value, label}` (or `false`) replaces outcome 1 on the link-preview image. Re-running the Webflow import drops these, so re-add after an import |
-| `color.hue` | Color → Semantic colors › Hue° | Accent hue for the page and card (`--hue`) |
-| `color.accent` | Semantic colors › button | Card and page accent (`--accent`) |
-| `color.accentHi` | Semantic colors › laser-shaft | Highlight (`--accent-hi`, `--rte-glow-bright`) |
-| `color.glow` | Semantic colors › laser-glow | Ambient glow on rich text media (`--rte-glow-ambient`) |
-| `positions[]` | Which job? → Positions | Position slugs from `workplaces/*`: role, company, place, years |
-| `topics[]` | Topics → Topics | Skill tags and home page lenses |
-| `card.role`, `card.result`, `card.readTime` | card fields | Home page card |
-| `images.thumbnail/hero/screens` | images | `{src, alt}`; thumbnail is the card/hero art. `src` is relative to the case folder (`images/…`); every case image lives in `content/projects/<slug>/images/` |
-| `carousel[]` | hero carousel slides | `{src, alt, caption, orientation: mobile/desktop}`. An animated slide sets `src` to a GIF and `still` to a WebP of its first frame: the page loads the still, and the carousel plays the GIF from the start when the slide comes up and holds it for the GIF's length (read from the file at build time). Reduced motion keeps the still |
-| `outcomes[]` | outcome 1–2 | `{value, label, method}` metric cards |
-| `personas[]` | Personas (Case study project → this project), by sort | `{name, role, avatar{src}, problemShort, outcomeShort}` (`avatar.src` like `images/personas/priya.png`); Problem short shows after Insight, Outcome short after Impact |
-| `references[]` | (repo only) | 0–2 `{name, relationship}`. `name` must match a `content/references/` item (the build fails otherwise); `relationship` is their role on this project. Shown as testimonials (molecules/reference-card) at the end of the Validation chapter, not in the subnav. Re-add after a Webflow import |
-| `sections.overview` | stage-content | Rich text: `0-overview.md` |
-| `sections.problem` | 1-problem | `1-problem.md` |
-| `sections.insight` | 2-research-insight | `2-insight.md` |
-| `sections.decision` | 3-decisions | `3-decision.md` |
-| `sections.gallery[]` | gallery 1–4 | `{eyebrow, title, content: "4a-gallery.md"}` (`4a`…`4d`) → "Build" chapter |
-| `sections.delivery` | 4-build | `5-delivery.md` |
-| `sections.validation` | 5-proof | `6-validation.md` |
-| `sections.impact` | 6-reflection | `7-impact.md` |
-| `sections.reflection` | conclusion | `8-reflection.md`. Rendered last on the full-bleed hue aurora band (`case-chapter.is-aurora`) |
+| Field | Notes |
+| --- | --- |
+| `title`, `slug`, `sort` | `sort` orders cards, switcher and pager |
+| `status` | `ready`, `under-construction` (Draft badge), `hidden` (no page, no card) |
+| `eyebrow` | Client/product name in the hero |
+| `headline`, `tldr` | Hero title and lede; also used on cards |
+| `differentiator` | "What sets this work apart" |
+| `seo.title`, `seo.description` | `<title>` and meta description; fall back to title + tldr. Optional `seo.metric` `{value, label}` (or `false`) replaces outcome 1 on the link-preview image. |
+| `color.hue` | Accent hue for the page and card (`--hue`) |
+| `color.accent` | Card and page accent (`--accent`) |
+| `color.accentHi` | Highlight (`--accent-hi`, `--rte-glow-bright`) |
+| `color.glow` | Ambient glow on rich text media (`--rte-glow-ambient`) |
+| `positions[]` | Position slugs from `workplaces/*`: role, company, place, years |
+| `topics[]` | Skill tags and home page lenses |
+| `card.role`, `card.result`, `card.readTime` | Home page card |
+| `images.thumbnail/hero/screens` | `{src, alt}`; thumbnail is the card/hero art. `src` is relative to the case folder (`images/…`); every case image lives in `content/projects/<slug>/images/` |
+| `carousel[]` | `{src, alt, caption, orientation: mobile/desktop}`. An animated slide sets `src` to a GIF and `still` to a WebP of its first frame: the page loads the still, and the carousel plays the GIF from the start when the slide comes up and holds it for the GIF's length (read from the file at build time). Reduced motion keeps the still |
+| `outcomes[]` | `{value, label, method}` metric cards |
+| `personas[]` | `{name, role, avatar{src}, problemShort, outcomeShort}` (`avatar.src` like `images/personas/priya.png`); Problem short shows after Insight, Outcome short after Impact |
+| `references[]` | 0–2 `{name, relationship}`. `name` must match a `content/references/` item (the build fails otherwise); `relationship` is their role on this project. Shown as testimonials (molecules/reference-card) at the end of the Validation chapter, not in the subnav |
+| `sections.overview` | Rich text: `0-overview.md` |
+| `sections.problem` | `1-problem.md` |
+| `sections.insight` | `2-insight.md` |
+| `sections.decision` | `3-decision.md` |
+| `sections.gallery[]` | `{eyebrow, title, content: "4a-gallery.md"}` (`4a`…`4d`) → "Build" chapter |
+| `sections.delivery` | `5-delivery.md` |
+| `sections.validation` | `6-validation.md` |
+| `sections.impact` | `7-impact.md` |
+| `sections.reflection` | `8-reflection.md`. Rendered last on the full-bleed hue aurora band (`case-chapter.is-aurora`) |
 
-Empty chapters are skipped and the rest renumbered, as on Webflow.
+Empty chapters are skipped and the rest renumbered.
 
-The 11 other Semantic colors swatches (nav-bg, grid-*, menu-link…) and the
-color's name were not used by any page and were dropped. Missing swatches
-fall back to `oklch(0.57 0.195 <hue>)` and `oklch(0.85 0.16 <hue>)`.
+Missing swatches fall back to `oklch(0.57 0.195 <hue>)` and `oklch(0.85 0.16 <hue>)`.
 
 ## Workplaces → `content/workplaces/<slug>/` (no pages)
 
-`name, location, description, startYear, positions[]`, one file per
+`name, location, description, startYear, positions[]`, one folder per
 workplace.
 
-Each workplace holds its **positions** (Webflow's Positions collection), most
+Each workplace holds its **positions**, most
 recent first, so one workplace can list several roles and a project can name
 any of them. The link lives only on the project (`positions[]`); positions
 don't list their projects:
@@ -98,51 +94,44 @@ don't list their projects:
 | `name, jobTitle, dek` | Internal name, title shown on the case page, one-line summary |
 | `type` | `employer`, `client`, `school`, `volunteer`, `personal` |
 | `current, start, end, withinOneYear` | Dates; `years` is computed from `start`/`end` |
-| `hideWorkLinks` | Webflow flag, kept |
+| `hideWorkLinks` | Not used by any page |
 | `highlights[]` | Résumé bullets, one string each; inline Markdown (`**bold**`, links) allowed |
 
-Webflow's "What I learned" rich text (`inDepth`) is no longer kept: the
-site shows no in-depth content for positions.
-
-The position with no Webflow workplace (Personal Project) is under
-`independent.json`.
+The position with no real workplace (Personal Project) is under
+`independent/`.
 
 ## Topics → `content/topics/<slug>/` (no pages)
 
-`name, fullName, sort, hue, statement, icon`, one file per topic. Webflow's
-`desc` rich text (`lede`) and the `huge_*` icon aren't kept: nothing used
-them.
+`name, fullName, sort, hue, statement, icon`, one folder per topic.
 
 `icon` is one canonical SVG per topic, `content/topics/<slug>/icon.svg` next to
 its `index.json` (`"icon": "icon.svg"`, published at `/assets/img/topics/<slug>/icon.svg`)
-(dark `#111` fill; dark mode inverts it). Webflow kept a second, 30% "faded"
-file; here the faded look is the same SVG with `.tag_icon.is-faded`
+(dark `#111` fill; dark mode inverts it). The faded look is the same SVG with `.tag_icon.is-faded`
 (atoms/tag), so there is never a second copy. Pages use it on the case
 summary skill tags.
 
-`hue` (repo only, OKLCH degrees) tints the topic's tags in post-meta and the
+`hue` (OKLCH degrees) tints the topic's tags in post-meta and the
 /writing/ filter. It no longer sets a post's accent: posts carry their own.
 
 ## References → `content/references/<slug>/` (no pages)
 
-Testimonials from the Webflow References collection. A project lists the
+Testimonials. A project lists the
 ones that speak to it in its `references[]` (by `name`), and the case study
 shows them at the end of Validation.
 
-| Field | Webflow field | Notes |
-| --- | --- | --- |
-| `name` | Name | |
-| `linkedin` | LinkedIn profile | |
-| `photo{src, alt}` | Photo | `"photo.jpg"`: `content/references/<slug>/photo.jpg`, next to its `index.json` |
-| `body[]` | Body | One string per paragraph |
-| `webflowId` | item id | |
+| Field | Notes |
+| --- | --- |
+| `name` | |
+| `linkedin` | |
+| `photo{src, alt}` | `"photo.jpg"`: `content/references/<slug>/photo.jpg`, next to its `index.json` |
+| `body[]` | One string per paragraph |
 
-**Phone and Email are never imported.** They are private contact details
-of real people; the importer drops them and they stay only in Webflow.
+**No phone numbers or email addresses.** They are private contact details
+of real people and never go in this public repository.
 
-## Career map → `content/career.json` (no pages; repo only)
+## Career map → `content/career.json` (no pages)
 
-One file that drives `organisms/career-map` on the home page. Not in Webflow.
+One file that drives `organisms/career-map` on the home page.
 
 | Field | Notes |
 | --- | --- |
@@ -163,8 +152,7 @@ lists `projects` itself. Music roles are left out of the whole-career total.
 
 ## Posts → `content/posts/yyyymmdd_<slug>/` (pages at `/writing/<slug>/`)
 
-Repo-only collection (the Webflow Posts collection held only template
-placeholders). Rendered by `src/ui/templates/post/post.mjs`; listed on
+Rendered by `src/ui/templates/post/post.mjs`; listed on
 `/writing/` and in the home page's Latest writing.
 
 | Field | Notes |
@@ -187,8 +175,7 @@ Helpers in `src/lib/cms.mjs`: `postUrl`, `publishedPosts`, `readingMinutes`, `po
 
 ## Derived at build time (`caseMeta()` in `src/lib/cms.mjs`)
 
-The Webflow pages computed these in the browser from hidden nested lists;
-`caseMeta()` computes them from the content while the site builds.
+`caseMeta()` computes these from the content while the site builds.
 
 - **client**: workplace names of the project's positions (`allPositions()`
   flattens the workplaces' positions and errors on a duplicate slug)
@@ -198,12 +185,3 @@ The Webflow pages computed these in the browser from hidden nested lists;
   product/process→strategy, writing/seo→content`)
 - **accent / accentHi / glow**: `color.accent`, `color.accentHi` and
   `color.glow`, falling back to `oklch(0.57 0.195 <hue>)` / `oklch(0.85 0.16 <hue>)`
-
-## Not imported
-
-- **References' Phone and Email**: private contact details (see References).
-- **Posts**: only placeholder posts existed in Webflow. Posts are now a
-  repo-only collection (see Posts above).
-- **Dynamic colors**: unused by published pages.
-- **Work samples, Sample categories**: retired; the `/work-sample/` pages are gone.
-  The last copy is in git history before this change.

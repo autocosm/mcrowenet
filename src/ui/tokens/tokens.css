@@ -1,24 +1,14 @@
 /* ui/tokens/tokens.css
- * Design tokens, ported from the Webflow variable collections
- * (Theme, Fixed, Size, Font, Base) on mcrowe.net.
- *
- * Webflow name                    → name here
- * --_theme---color--ink           → --color-ink
- * --_theme---shadow--soft         → --shadow-soft
- * --_fixed---color--signal        → --color-signal
- * --_size---space--5              → --space-5
- * --_size---step--0               → --step-0
- * --_size---radius--md            → --radius-md
- * --_size---leading--body         → --leading-body
- * --_size---layout--page          → --layout-page
- * --_font---family--sans          → --font-sans
+ * Design tokens: color, shadow, space, type steps, radius, leading, layout
+ * and font. Long names (--color-ink, --space-5, --step-0, --radius-md,
+ * --leading-body, --layout-page, --font-sans) with short aliases below.
  *
  * Color: the semantic color tokens below reference the primitive ramps
  * (--cyan-50, --red-60…) defined at the end of this file. Neutrals (paper,
  * surface, ink, line) stay hand-set: the gray ramp has no tint and doesn't
  * reach the dark theme's surfaces. Case study accents use --hue instead.
  *
- * Dark mode: the "Dark" mode of the Theme collection, applied by the class
+ * Dark mode: the dark values, applied by the class
  * html.u-theme-dark (set before first paint by the inline script in each page's <head>).
  */
 
@@ -123,8 +113,7 @@
   --layout-measure: 62ch;
   --layout-gutter: clamp(1.25rem, 5vw, 4rem);
 
-  /* ---------------------------------------------------------- Derived
-   * (from the :root block of the Webflow "System / Styles" embed) */
+  /* ---------------------------------------------------------- Derived */
   --surface-grad: linear-gradient(180deg, var(--color-surface-hi), var(--color-surface));
   --shadow-1: 0 1px 1px var(--shadow-soft), 0 2px 6px -2px var(--shadow-soft);
   --shadow-2: 0 1px 2px var(--shadow-soft), 0 6px 16px -6px var(--shadow-soft), 0 18px 40px -20px var(--shadow-deep);
@@ -144,10 +133,9 @@
   --hue: 230;
 
   /* ---------------------------------------------------------- Short names
-   * The Webflow "System / Styles" embed aliased the prototype's short names
-   * (--ink, --paper…) to the Webflow variables, and the design system page
-   * documents tokens by those names. Same here: both spellings work. They
-   * sit on the same element as the Theme values, so they follow dark mode. */
+   * Short aliases (--ink, --paper…) for the long names. The design system
+   * page documents tokens by these; both spellings work. They sit on the
+   * same element as the theme values, so they follow dark mode. */
   --paper: var(--color-paper);
   --paper-2: var(--color-paper-2);
   --surface: var(--color-surface);
@@ -205,8 +193,7 @@ html.u-theme-dark {
 }
 
 /* ------------------------------------------------------- Primitives */
-/* From Webflow Site settings > Custom Code > head (the only site-wide custom
- * code). Eleven hues x nine stops; every hue shares the same OKLCH lightness
+/* Eleven hues x nine stops; every hue shares the same OKLCH lightness
  * at each stop, so a stop number predicts contrast. Components should use
  * the semantic tokens above, not a stop directly. The design system page
  * (#primitives) shows the ramps and the semantic mapping. */

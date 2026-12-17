@@ -1,9 +1,7 @@
 # mcrowenet
 
 Source for [mcrowe.net](https://mcrowe.net): Michael Crowe's personal site and
-portfolio, moving off Webflow.
-
-**Live preview on GitHub Pages: https://autocosm.github.io/mcrowenet/**
+portfolio, hosted on GitHub Pages.
 
 The site is plain static HTML, CSS and JavaScript. A small build script turns
 the content (JSON for structured fields, Markdown for rich text) and the page
@@ -56,8 +54,6 @@ a program already installed on your computer.
 | `npm run new:post -- "Title"` | Starts a post: `content/posts/yyyymmdd_<slug>/` with `index.json` (draft) and `body.md`. `--date 2026-12-20`, `--slug short-name` and `--hue 160` are optional (the default hue is the previous post's + 137.5°) |
 | `npm run images` | Makes a full-size WebP copy of each PNG and JPEG in `src/assets/img/` and in content items' `images/` folders (lossless for PNG, so screenshots stay pixel-exact for zooming; quality 90 for JPEG) into `src/assets/img/variants/`, and lists them in `src/assets/img/images.json`. Needs ImageMagick (`magick` or `convert`), libwebp (`cwebp`) or FFmpeg; on a Mac, `brew install webp`. Run it after adding or changing images and commit both. `--force` remakes all, `--clean` removes them, `--widths 960,1600` also makes narrower copies |
 | `npm run og` | Renders the link-preview images in `src/assets/img/og/` with your local Chrome |
-| `npm run fetch:webflow` | Downloads images that still load from Webflow's CDN next to the content item that uses them (`images/`, or `<item>.<ext>` for a topic or reference; anything else to `src/assets/img/webflow/`) and points the content at the copies |
-| `npm run import:webflow` | Webflow CMS export -> `content/` |
 
 **How images use the WebP copies:** the build reads `images.json` and gives
 each `<img>` whose `src` it lists `srcset="<copy>.webp"`: same pixels, fewer
@@ -69,32 +65,24 @@ left alone.
 
 ## Publish it
 
-Pushing to `main` publishes the site. The GitHub Actions workflow
-(`.github/workflows/deploy.yml`) builds it and deploys `dist/` to GitHub Pages
-at https://autocosm.github.io/mcrowenet/. Pushes to other branches run the
-build as a check without publishing. You can also run it by
+Pushing to `main` publishes the site to https://mcrowe.net. The GitHub
+Actions workflow (`.github/workflows/deploy.yml`) builds it, runs
+`tools/check.mjs` and deploys `dist/` to GitHub Pages. Pushes to other
+branches run the build and check without publishing. You can also run it by
 hand from the **Actions** tab (**Deploy to GitHub Pages > Run workflow**).
 
-**One-time setup:** in the repository's **Settings > Pages > Build and
-deployment**, set **Source** to **GitHub Actions**.
+The repository's **Settings > Pages** has **Source** set to **GitHub Actions**
+and the custom domain `mcrowe.net`. The workflow reads both from
+`actions/configure-pages` and passes them to the build:
 
-The Pages address has a `/mcrowenet/` prefix, so the workflow builds with
-`--base`, which adds the prefix to every root-relative link (`/assets/…`,
-`/project/…`). Locally, or once a custom domain like mcrowe.net is set in
-Settings > Pages, no prefix is used. To build for a prefix yourself:
-
-```bash
-node tools/build.mjs --base /mcrowenet
-```
-
-Link previews (Open Graph, X cards, JSON-LD images) need absolute URLs on
-the host that serves the page, so the workflow also passes
-`--site-url https://autocosm.github.io/mcrowenet` (from
-`actions/configure-pages`). `og:image`, `og:url` and `twitter:image` use it;
-`<link rel="canonical">`, the sitemap and JSON-LD ids stay on `url` in
-`content/site.json` (https://mcrowe.net). Without `--site-url`, everything
-uses `site.json`'s `url`. After the domain moves to GitHub Pages, both are
-the same.
+- `--base` is the path the site is served from: empty on the custom domain.
+  Without a custom domain, Pages serves the site at `/mcrowenet/`, and
+  `--base /mcrowenet` adds that prefix to every root-relative link
+  (`/assets/…`, `/project/…`).
+- `--site-url` is the full address (`https://mcrowe.net`), used for the
+  absolute URLs link previews need (`og:image`, `og:url`, `twitter:image`,
+  JSON-LD images). `<link rel="canonical">`, the sitemap and JSON-LD ids
+  use `url` in `content/site.json`, which is also `https://mcrowe.net`.
 
 **URL attributes:** `--base` rewrites the attributes listed in `URL_ATTRS`
 and `URL_LIST_ATTRS` at the top of the URL section in `tools/build.mjs`,
@@ -147,14 +135,11 @@ tools/
   new-post.mjs                 starts a dated post folder
   images.mjs                   WebP variants, with a locally installed encoder
   og-images.mjs                link-preview images, with local Chrome
-  fetch-webflow-images.mjs     images still on Webflow's CDN -> next to the content using them
-  import-webflow-cms.mjs       Webflow CMS export -> content/
-  lib/                         content loader, Markdown renderer, HTML-to-Markdown,
+  lib/                         content loader, Markdown renderer,
                                hbs.mjs (the template engine), ui.mjs (the component registry),
                                images.mjs (srcset), specimens.mjs (design system contracts)
 dist/                          the built site (not committed; made by the build)
-docs/                          CMS model and migration notes
-refs/webflow/                  the original Webflow scripts, kept for porting
+docs/cms-model.md              every collection's fields
 ```
 
 ## What the build does
@@ -338,12 +323,12 @@ site's data table:
 The second row sets each column's alignment (`:---` left, `:---:` center,
 `---:` right). Outer pipes are optional; write `\|` for a pipe inside a cell.
 For a caption, sorting or the phone stack layout, write the table as HTML
-instead (see `saas-design-system/impact.md`).
+instead (see `content/projects/saas-design-system/7-impact.md`).
 
 HTML works too, as in any Markdown. Start a line with a tag such as
 `<figure>`, `<div>` or `<table>`, and everything up to the next blank line is
-copied into the page as written. Webflow figures, before/after sliders and
-embeds came across that way, so they keep their classes:
+copied into the page as written. Figures with classes, before/after sliders
+and embeds are written that way:
 
 ```html
 <figure class="w-richtext-figure-type-image w-richtext-align-fullwidth"><div><img src="…" alt="…" loading="lazy"></div>
@@ -421,28 +406,3 @@ To give another collection its own pages, add
 `src/ui/templates/<name>/<name>.mjs` modelled on `case-study.mjs`: it names
 the collection, which items get pages, each page's path, and returns the
 page's title, description and body.
-
-## Syncing from Webflow
-
-To pull the latest CMS items from Webflow, export each collection's items from
-the Webflow Data API (`GET /v2/collections/:id/items`, the `items` array) into
-a folder as `projects.json`, `personas.json`, `positions.json`,
-`workplaces.json`, `semantic-colors.json` and `topics.json`, then:
-
-```bash
-npm run import:webflow -- path/to/export-folder
-```
-
-It writes each item into `content/` as JSON plus Markdown, converting rich text
-to Markdown and keeping HTML where Markdown can't express it. Colors and
-personas are folded into their project and positions into their workplace.
-A re-import overwrites the repo-only fields too (such as `seo`), so check
-the diff before committing. Items not in
-the export are left alone. Keep raw exports out of git: the `.gitignore`
-already skips `_webflow-export/`.
-
-## Status
-
-What's left before the site can replace Webflow (the custom domain; images,
-fonts and the contact form backend are done) is in
-[`docs/migration-notes.md`](docs/migration-notes.md).

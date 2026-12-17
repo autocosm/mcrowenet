@@ -23,8 +23,7 @@ export const abs = (site, u) => (!u ? "" : /^https?:\/\//.test(u) ? u : `${site.
  * twitter:image and JSON-LD images. Link-preview crawlers fetch these, so
  * they must point at files that exist where the page is served. The build
  * sets `site.deployUrl` from --site-url (GitHub Actions passes the Pages URL,
- * https://autocosm.github.io/mcrowenet, and https://mcrowe.net once the
- * domain moves); without it, this is the canonical host.
+ * https://mcrowe.net); without it, this is the canonical host.
  */
 export const live = (site, u) => {
   if (!u) return "";

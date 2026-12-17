@@ -1,11 +1,11 @@
 # Builds the site with `node tools/build.mjs` (no npm install: the build has
 # no dependencies) and publishes dist/ to GitHub Pages.
 #
-#   push to main         build, then deploy to https://autocosm.github.io/mcrowenet/
+#   push to main         build, then deploy to https://mcrowe.net/
 #   push to any branch   build only, as a check
 #   Run workflow button  build, and deploy if run on main (Actions tab)
 #
-# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Pages settings: Source is GitHub Actions; custom domain mcrowe.net.
 
 name: Deploy to GitHub Pages
 
@@ -33,9 +33,9 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      # Gives the path the site is served from (base_path: /mcrowenet on
-      # autocosm.github.io, or empty once a custom domain is set) and the full
-      # URL (base_url), which link previews need for og:image and og:url.
+      # Gives the path the site is served from (base_path: empty on the custom
+      # domain, /mcrowenet without one) and the full URL (base_url,
+      # https://mcrowe.net), which link previews need for og:image and og:url.
       - id: pages
         uses: actions/configure-pages@v5
 

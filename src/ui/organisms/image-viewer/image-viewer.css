@@ -1,19 +1,12 @@
 /* ui/organisms/image-viewer/image-viewer.css
  * Rich text image viewer ("zoom mode") for case study pages.
- * Ported from the Webflow Projects Template page settings > Custom Code >
- * head. The script is image-viewer.js, next to this file; the group arrows and
+ * The script is image-viewer.js, next to this file; the group arrows and
  * dots, hover outline and before/after labels are in case-study.css and
- * components/rich-text.css (they came from page embeds).
+ * organisms/rich-text/rich-text.css.
  *
- * On Webflow, the two glow colors were CMS bindings to the project's
- * Semantic color (laser-shaft, laser-glow). pages/project.js sets
- * --rte-glow-bright and --rte-glow-ambient from the same color tokens;
- * the fallbacks below use the project's hue.
- *
- * Not ported from the same head code: the floating "chapter-nav" dot rail.
- * Its script looks for #section1–#section8, which the live template no
- * longer has, so it never rendered on mcrowe.net. The sticky subnav does
- * that job. The original is in refs/webflow/.
+ * templates/case-study/case-study.mjs sets --rte-glow-bright and
+ * --rte-glow-ambient from the project's color (accentHi, glow); the
+ * fallbacks below use the project's hue.
  */
 
 .rte-image-viewer__caption .ba-compare_zoom-label {

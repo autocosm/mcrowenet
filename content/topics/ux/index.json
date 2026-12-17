@@ -3,6 +3,5 @@
   "fullName": "User experience",
   "sort": 11,
   "statement": "Users don't fail at interfaces; interfaces fail at users",
-  "icon": "icon.svg",
-  "webflowId": "60585169590b8c0e5e89a3a9"
+  "icon": "icon.svg"
 }

@@ -1,12 +1,11 @@
-// Rich text enhancements for case study prose. Ported from Webflow embeds:
+// Rich text enhancements for case study prose:
 //
-//   initBeforeAfter   before/after slider ([data-ba])      "System / Script"
-//   initTables        data tables ([data-rt-table])        "System / Script"
-//   initVideoRatios   rich text video figures              Projects Template embed 3
-//   initEmbedResize   drag-to-resize iframe embeds         Projects Template embed 3
+//   initBeforeAfter   before/after slider ([data-ba])
+//   initTables        data tables ([data-rt-table])
+//   initVideoRatios   rich text video figures
+//   initEmbedResize   drag-to-resize iframe embeds
 //
-// Originals: refs/webflow/system-script.js and case-template-e3.js.
-// Styles: css/components/rich-text.css and css/pages/case-study.css.
+// Styles: rich-text.css, next to this file, and templates/case-study/case-study.css.
 // Run initRichText(root) after the prose is rendered, before the image
 // viewer, because the before/after slider adds figures the viewer groups.
 
