@@ -11,7 +11,7 @@
 
 import { html, raw } from "../../../lib/html.mjs";
 import { abs, ids, live } from "../../../lib/seo.mjs";
-import { figuresOf, headingsOf, pick, postProject, postHue, postUrl, publishedPosts } from "../../../lib/cms.mjs";
+import { figuresOf, headingsOf, pick, postProject, postHue, postReadMinutes, postUrl, publishedPosts } from "../../../lib/cms.mjs";
 
 export const collection = "posts";
 export const include = (p) => p.status !== "hidden";
@@ -53,6 +53,7 @@ export default function render(p, { db, site, ui }) {
         author: { "@id": ids(site).person },
         publisher: { "@id": ids(site).person },
         keywords: tags.join(", "),
+        timeRequired: `PT${postReadMinutes(p)}M`,
         isAccessibleForFree: true,
         inLanguage: "en-US",
       },

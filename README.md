@@ -247,7 +247,6 @@ a `body.md`:
   "summary": "One or two sentences for the card, the lede and the meta description.",
   "date": "2026-11-20",
   "hue": 216,
-  "readTime": "5 min read",
   "status": "published",
   "topics": ["ds", "dev"],
   "project": "saas-design-system",
@@ -257,6 +256,11 @@ a `body.md`:
 ```
 
 - Posts are listed newest first by `date`; `updated` adds an Updated date.
+- Read time is computed from the body at build time (`readingMinutes` in
+  `src/lib/cms.mjs`: 238 words a minute plus 10 seconds per image, rounded
+  up). There is no `readTime` field to keep up to date.
+- `status: "draft"` builds the page with a Draft badge but `noindex`, and
+  keeps it out of the sitemap and llms.txt. Set `"published"` to index it.
 - `hue` (OKLCH degrees) colors the post: links, rules, hero, card art.
   Every post stores its own. `npm run new:post` fills in the default, the
   previous post's hue + 137.5° (the golden angle), so posts next to each

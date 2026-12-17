@@ -132,6 +132,33 @@ export const postUrl = (slug) => `/writing/${slug}/`;
 export const publishedPosts = (posts = []) =>
   posts.filter((p) => p.status !== "hidden").sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
+/**
+ * Reading time, computed from a post's rendered body so it never goes stale.
+ * Counts words in the text (tags, code-free markup and entities stripped) at
+ * WORDS_PER_MINUTE, the average adult silent reading rate for non-fiction
+ * (Brysbaert 2019), plus SECONDS_PER_FIGURE for each image. Rounds up; never
+ * less than 1 minute. A `readTime` in index.json is ignored.
+ */
+export const WORDS_PER_MINUTE = 238;
+export const SECONDS_PER_FIGURE = 10;
+export function readingMinutes(htmlText = "") {
+  const text = String(htmlText)
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[#\w]+;/g, " ");
+  const words = (text.match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu) || []).length;
+  const figures = (String(htmlText).match(/<img\b/gi) || []).length;
+  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE + (figures * SECONDS_PER_FIGURE) / 60));
+}
+const readCache = new WeakMap();
+/** A post's reading time as minutes (cached per post object). */
+export function postReadMinutes(post) {
+  if (!readCache.has(post)) readCache.set(post, readingMinutes(post.body));
+  return readCache.get(post);
+}
+/** "7 min read" for post cards and the post header. */
+export const postReadTime = (post) => `${postReadMinutes(post)} min read`;
+
 /** "2026-11-20" -> "Nov 20, 2026" (UTC, so the build machine's zone can't shift the day). */
 export const formatDate = (iso) =>
   iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "";

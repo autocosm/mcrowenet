@@ -65,7 +65,7 @@ const dir = path.join(postsDir, `${date.replace(/-/g, "")}_${slug}`);
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(
   path.join(dir, "index.json"),
-  `${JSON.stringify({ title, summary: "", date, hue, readTime: "", status: "draft", topics: [], body: "body.md" }, null, 2)}\n`,
+  `${JSON.stringify({ title, summary: "", date, hue, status: "draft", topics: [], body: "body.md" }, null, 2)}\n`,
 );
 fs.writeFileSync(path.join(dir, "body.md"), "Opening paragraph.\n\n## First heading\n\nBody text.\n");
 console.log(`Created ${path.relative(ROOT, dir)}/ (draft, hue ${hue}). URL: /writing/${slug}/`);

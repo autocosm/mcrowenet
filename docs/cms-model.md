@@ -166,7 +166,7 @@ placeholders). Rendered by `src/ui/templates/post/post.mjs`; listed on
 | --- | --- |
 | `title`, `summary` | h1, card text, lede, meta description fallback |
 | `date`, `updated` | ISO dates; newest first; `article:published_time`, BlogPosting dates |
-| `readTime` | "5 min read" |
+| _(read time)_ | computed at build from the body by `readingMinutes` (238 words a minute, +10 s per image, rounded up); no field. Shown in post-meta, and as `timeRequired` in the BlogPosting JSON-LD |
 | `status` | `published`, `draft` (page, noindex), `hidden` (no page) |
 | `sample` | placeholder post: Sample badge, noindex, out of the sitemap |
 | `topics[]` | topic slugs: tags and the /writing/ filter. May be empty for personal posts (filtered under "Other") |
@@ -177,7 +177,7 @@ placeholders). Rendered by `src/ui/templates/post/post.mjs`; listed on
 | `body [body.md]` | the post; `##` headings get ids (no contents bar); a standalone `![alt](src "Caption")` becomes a captioned figure |
 | `filedAs` | set by the loader from the folder's `yyyymmdd_` prefix; must equal `date` |
 
-Helpers in `src/lib/cms.mjs`: `postUrl`, `publishedPosts`, `postHue`, `postHues`, `nextHue`,
+Helpers in `src/lib/cms.mjs`: `postUrl`, `publishedPosts`, `readingMinutes`, `postReadTime`, `postHue`, `postHues`, `nextHue`,
 `headingsOf`, `figuresOf`, `formatDate`, `postProject`, `POST_PLACEHOLDER`.
 
 ## Derived at build time (`caseMeta()` in `src/lib/cms.mjs`)
