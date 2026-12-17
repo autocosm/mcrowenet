@@ -40,7 +40,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { markdown } from "./markdown.mjs";
-import { htmlToMarkdown } from "./html-to-markdown.mjs";
 import { normalizeEmbeds } from "./embeds.mjs";
 import { media } from "../../src/lib/media.mjs";
 
@@ -202,87 +201,4 @@ export function loadContent(dir) {
     }
   }
   return db;
-}
-
-// ---------------------------------------------------------------- writing (importer)
-
-const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-
-function getPath(obj, keys) {
-  return keys.reduce((o, k) => (o == null ? undefined : o[k]), obj);
-}
-function setPath(obj, keys, value) {
-  const last = keys.at(-1);
-  const parent = keys.slice(0, -1).reduce((o, k) => o[k], obj);
-  parent[last] = value;
-}
-
-/** Expand "sections.*" and "sections.gallery.*.content" against an item into concrete key paths. */
-function expand(item, pattern) {
-  let paths = [[]];
-  for (const part of pattern.split(".")) {
-    const next = [];
-    for (const p of paths) {
-      if (part === "*") {
-        const v = getPath(item, p);
-        if (v && typeof v === "object") for (const k of Object.keys(v)) next.push([...p, Array.isArray(v) ? Number(k) : k]);
-      } else {
-        next.push([...p, part]);
-      }
-    }
-    paths = next;
-  }
-  return paths.filter((p) => typeof getPath(item, p) === "string");
-}
-
-/**
- * Default file name for a rich text field: sections.problem -> problem.md,
- * gallery.0.content -> gallery-1.md, and for a list item that has a slug,
- * positions.0.inDepth -> <slug>-in-depth.md.
- */
-function mdName(keys, data) {
-  const named = keys.filter((k) => typeof k === "string");
-  const at = keys.findIndex((k) => typeof k === "number");
-  if (at !== -1) {
-    const slug = getPath(data, keys.slice(0, at + 1))?.slug;
-    if (typeof slug === "string" && slug) return `${slug}-${kebab(named.at(-1))}.md`;
-    return `${kebab(String(keys[at - 1]))}-${keys[at] + 1}.md`;
-  }
-  return `${kebab(named.at(-1))}.md`;
-}
-
-/**
- * Write one item into content/<collection>/. Fields matching `richText`
- * patterns (HTML strings) become Markdown files next to its index.json, in
- * content/<collection>/<slug>/. `nameFor(keys)` may
- * return a file name for a field (else mdName decides). Returns the files written.
- */
-export function writeItem(dir, collection, item, richText = [], nameFor = () => null) {
-  const { slug, ...data } = structuredClone(item);
-  const colDir = path.join(dir, collection);
-  const folder = path.join(colDir, slug);
-  const md = new Map();
-
-  for (const pattern of richText) {
-    for (const keys of expand(data, pattern)) {
-      const html = getPath(data, keys);
-      const name = nameFor(keys) || mdName(keys, data);
-      md.set(name, htmlToMarkdown(html));
-      setPath(data, keys, name);
-    }
-  }
-
-  fs.mkdirSync(colDir, { recursive: true });
-  const json = `${JSON.stringify(data, null, 2)}\n`;
-  const written = [];
-
-  fs.mkdirSync(folder, { recursive: true });
-  fs.writeFileSync(path.join(folder, "index.json"), json);
-  written.push(path.join(folder, "index.json"));
-  for (const [name, text] of md) {
-    fs.writeFileSync(path.join(folder, name), text);
-    written.push(path.join(folder, name));
-  }
-  fs.rmSync(path.join(colDir, `${slug}.json`), { force: true });
-  return written;
 }

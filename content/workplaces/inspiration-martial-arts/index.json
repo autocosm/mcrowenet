@@ -21,8 +21,7 @@
         "Built reusable Webflow CMS templates and brand patterns, enabling expansion from two to three locations without structural rework.",
         "Automated recurring social content production, reducing production time by 60%.",
         "Optimized technical SEO and monitored lead behavior, contributing to a 30% increase in organic visibility."
-      ],
-      "webflowId": "6af13c1b1f688606c0487a0a"
+      ]
     },
     {
       "slug": "ima-program-and-marketing-director",
@@ -40,9 +39,7 @@
         "Implemented SEO strategy and technical optimization to improve search visibility",
         "Developed social media marketing campaign and lead nurturing strategy for 8-week cycles",
         "Created automation workflows for acquisition, conversion, and social media content"
-      ],
-      "webflowId": "687fc4cb548f69475848aa8a"
+      ]
     }
-  ],
-  "webflowId": "687fc44ebea90a1cc4452b25"
+  ]
 }
