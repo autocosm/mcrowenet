@@ -1,1 +1,0 @@
-(function(){var t=document.querySelector('[data-case-hue]'),p=document.querySelector('.case-page');if(!t||!p)return;var h=parseFloat(t.textContent);if(isNaN(h))return;p.style.setProperty('--hue',h);document.documentElement.style.setProperty('--hue',h)})();

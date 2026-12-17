@@ -2,7 +2,7 @@
 
 Today, I finally say goodbye to Webflow.
 
-After several years, a few professional websites, numerous abandoned projects, and more subscription fees than I care to calculate, I've moved [my portfolio](https://www.mcrowe.net/) to GitHub Pages. My monthly hosting bill is now $0, and I have AI-assisted coding to thank for it.
+After several years, a few professional websites, numerous abandoned projects, and more subscription fees than I care to calculate, I've moved [my portfolio](/) to GitHub Pages. My monthly hosting bill is now $0, and I have AI-assisted coding to thank for it.
 
 Hosting a static website for free might sound underwhelming to anyone who's been writing code since the Clinton administration. A much younger version of me did something similar on GeoCities. But leaving was harder than it sounds. Webflow was the safe choice, and it's what turned me from someone who wrote about software into someone who could design and build it. Ironically, what it taught me is what made me comfortable leaving.
 
@@ -18,11 +18,11 @@ Later, during my first tenure at Medical Asset Management (MAMI), I was back in 
 
 I was also MAMI's contact for a vendor building our new WordPress site. Shortly after they handed it over, _it was hacked_. The site and its admin went down, and we had no way to recover it ourselves.
 
-Within 24 hours, I had a temporary page up in Webflow. Within a week, I'd pitched the company, secured a subscription, and built a landing page to rebuild from. Over two tenures, I'd oversee [three generations of that website](https://www.mcrowe.net/project/ux-wireframe-relaunch). That breach also taught me what happens when nobody owns security, a lesson that came back when it was time to own mine.
+Within 24 hours, I had a temporary page up in Webflow. Within a week, I'd pitched the company, secured a subscription, and built a landing page to rebuild from. Over two tenures, I'd oversee [three generations of that website](/project/ux-wireframe-relaunch/). That breach also taught me what happens when nobody owns security, a lesson that came back when it was time to own mine.
 
 ### The best web development course I never enrolled in
 
-Webflow's Designer faithfully represented how the web actually works. Learning it meant learning the box model, inheritance, breakpoints, Flexbox, Grid, and what belongs in a `<head>`. And Webflow University's videos were concise, funny, and remarkably effective. I shared them with Steve, my former director and writing mentor, and later used Webflow to prototype [his cabin rental website](https://www.mcrowe.net/project/small-biz-site) as a working site instead of static mockups.
+Webflow's Designer faithfully represented how the web actually works. Learning it meant learning the box model, inheritance, breakpoints, Flexbox, Grid, and what belongs in a `<head>`. And Webflow University's videos were concise, funny, and remarkably effective. I shared them with Steve, my former director and writing mentor, and later used Webflow to prototype [his cabin rental website](/project/small-biz-site/) as a working site instead of static mockups.
 
 ## Building my own portfolio in Webflow
 
@@ -85,7 +85,7 @@ Claude wrote an importer that pulled everything through Webflow's API, converted
 
 ### A design system with teeth
 
-This is the part I was most excited about. I've spent much of my career on design systems, including [one for a legacy medical SaaS application](https://www.mcrowe.net/project/saas-design-system). The recurring problem is the distance between documenting a decision and having it survive implementation. You can document every state of a button. Then someone needs a slightly different button by Thursday.
+This is the part I was most excited about. I've spent much of my career on design systems, including [one for a legacy medical SaaS application](/project/saas-design-system/). The recurring problem is the distance between documenting a decision and having it survive implementation. You can document every state of a button. Then someone needs a slightly different button by Thursday.
 
 So I let the architecture do some of the governing, organized by Brad Frost's [Atomic Design](https://atomicdesign.bradfrost.com/).
 
@@ -104,7 +104,7 @@ Each component has its own folder with its markup, styles, data logic, optional 
 
 Design tokens define the available values and what they mean. Components decide how to apply them. That's why I chose component CSS over a utility framework like Tailwind: a case study card should know what a case study card looks like. I kept the class naming I'd developed in Webflow, like `case-card_title` and `is-wide`.
 
-Anyone familiar with my extracurricular color science knows I wasn't settling for a few hex values. The primitive palette is eleven OKLCH hues with nine stops each, where matching stops share the same perceptual lightness. Semantic tokens such as surface, ink, line, brand, and danger map those to light and dark themes, and each case study sets one accent hue that the rest of the page follows. A [living design system](https://www.mcrowe.net/design-system/) renders all of it with the same components as the site.
+Anyone familiar with my extracurricular color science knows I wasn't settling for a few hex values. The primitive palette is eleven OKLCH hues with nine stops each, where matching stops share the same perceptual lightness. Semantic tokens such as surface, ink, line, brand, and danger map those to light and dark themes, and each case study sets one accent hue that the rest of the page follows. A [living design system](/design-system/) renders all of it with the same components as the site.
 
 The build doesn't yet stop a stray hex value or a selector reaching into another component. Apparently, I still require supervision.
 
@@ -132,7 +132,7 @@ Getting the site working locally and actually untangling it from Webflow were tw
 
 ### The $0 portfolio
 
-The result is the latest [mcrowe.net](https://www.mcrowe.net/): six case studies across product design, design systems, front-end development, content design, and digital strategy. The site itself is becoming a seventh. A few things I built with Claude Code along the way:
+The result is the latest [mcrowe.net](/): six case studies across product design, design systems, front-end development, content design, and digital strategy. The site itself is becoming a seventh. A few things I built with Claude Code along the way:
 
 - An **interactive career map** on the home page, linking roles to case studies.
 - A rebuilt **image viewer** with zoom, pan, pinch, keyboard controls, image groups, and before-and-after sliders.
