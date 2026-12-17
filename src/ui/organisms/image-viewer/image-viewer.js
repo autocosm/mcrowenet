@@ -1,10 +1,7 @@
 // Rich text image viewer ("zoom mode") for case study pages.
 //
-// Ported from two pieces of Webflow custom code that worked together:
-//   - Projects Template > page settings > Custom Code > footer: the viewer
-//     (refs/webflow/case-template-page-footer.js, second half)
-//   - Projects Template embed 3: image groups, i.e. Previous/Next, dots and
-//     swipe between consecutive images (refs/webflow/case-template-e3.js)
+// Two parts: the viewer itself, and image groups (Previous/Next, dots and
+// swipe between consecutive images).
 //
 // Every image in rich text (.w-richtext img) that isn't inside a link
 // becomes a button: click, Enter or Space opens it full screen. In the viewer:

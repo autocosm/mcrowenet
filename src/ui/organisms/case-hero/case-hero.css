@@ -1,7 +1,5 @@
 /* ui/organisms/case-hero/case-hero.css
- * Ported from the Webflow site (mcrowe.net). Generated from Webflow class styles
- * and custom-code embeds; tokens renamed to tokens.css names. Refine freely.
- * Breakpoints match Webflow: 991px (tablet), 767px (phone landscape), 479px (phone).
+ * Breakpoints: 991px (tablet), 767px (phone landscape), 479px (phone).
  */
 
 .case-hero_component {
