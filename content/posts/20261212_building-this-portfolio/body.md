@@ -52,6 +52,8 @@ I understand the business case. But if an AI could build a website inside Webflo
 
 It actually started inside Webflow. The image zoom and case study navigation I mentioned were early experiments with AI-written code, pasted into embeds. They worked, and they quietly proved I could own more of the site than I'd thought.
 
+![A before-and-after slider being dragged, then one side opening full screen, zooming in, panning and paging to the other side.](/assets/img/posts/building-this-portfolio/image-viewer.gif "The image viewer began as AI-written code in a Webflow embed. Ported to the new site: a before-and-after slider, then zoom, pan and paging between images.")
+
 What held me back was everything Webflow handled for me: SEO, metadata, security, sanitizing what visitors submit. Leaving meant owning all of it. So I set four objectives:
 
 1. **Pay less and own more.** Keep content in files I can read, compare, and take elsewhere.
@@ -137,6 +139,8 @@ The result is the latest [mcrowe.net](https://www.mcrowe.net/): six case studies
 - **Light and dark themes**, and a home page filter by discipline.
 - This **Writing section**, where each post gets its own accent hue, spaced around the color wheel by the golden angle so neighbors never match, and a reading time calculated from its text.
 - A **404 page** with an Atlanta skyline drawn in inline SVG.
+
+![The home page career map filtered by skill, then a role opened in the side panel with its highlights.](/assets/img/posts/building-this-portfolio/career-map.gif "The career map on the home page: pick a skill to see the years behind it, then open a role for its highlights and case studies.")
 
 Adding this blog meant defining one more content collection and assembling a few components from existing pieces. I didn't have to start a new website because I had something to say. That's the return I want from a design system.
 
