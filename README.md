@@ -409,5 +409,5 @@ page's title, description and body.
 
 ## Open items
 
-- Writing: an RSS/Atom feed (`/writing/feed.xml`) and link-preview images
-  for posts.
+- Writing: an RSS/Atom feed (`/writing/feed.xml`) so readers can follow
+  new posts in a feed reader.
