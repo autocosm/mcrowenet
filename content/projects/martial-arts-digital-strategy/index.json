@@ -59,10 +59,11 @@
       "orientation": "desktop"
     },
     {
-      "src": "/assets/img/projects/martial-arts-digital-strategy/hero-3-mobile.webp",
-      "alt": "Facebook post on a phone congratulating students on new belts, with a photo of the winter session class.",
-      "caption": "Belt-test post from the monthly content cycle",
-      "orientation": "mobile"
+      "src": "/assets/img/projects/martial-arts-digital-strategy/hero-3-content-cycle.gif",
+      "still": "/assets/img/projects/martial-arts-digital-strategy/hero-3-content-cycle.webp",
+      "alt": "Content cycle simulator: picking days on the eight-week calendar shows each scheduled post on a phone, as a TikTok video, a YouTube video, a Facebook gear promo, the same promo on Instagram and a pre-enrollment post.",
+      "caption": "Content cycle simulator: each day's post, channel by channel",
+      "orientation": "desktop"
     }
   ],
   "outcomes": [

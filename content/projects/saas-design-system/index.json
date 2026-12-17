@@ -52,9 +52,10 @@
       "orientation": "mobile"
     },
     {
-      "src": "/assets/img/projects/saas-design-system/hero-2-desktop.webp",
-      "alt": "iRCoder Design System overview: a navy hero, three principles, and a sidebar of foundations, atoms, molecules and organisms.",
-      "caption": "The iRCoder design system documentation site",
+      "src": "/assets/img/projects/saas-design-system/hero-2-color-ramps.gif",
+      "still": "/assets/img/projects/saas-design-system/hero-2-color-ramps.webp",
+      "alt": "iRCoder design system Library ramps: the saturation control steps from Dull through Pastel, Bold, Vivid and Extreme, redrawing 12 hues by 13 grades, then a blue-70 swatch is clicked and its token copied.",
+      "caption": "Library ramps: 12 hues by 13 grades in six saturations",
       "orientation": "desktop"
     },
     {

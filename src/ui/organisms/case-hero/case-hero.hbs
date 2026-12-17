@@ -32,7 +32,7 @@
               <div class="case-device">
                 <div class="case-device_bar"></div>
                 <div class="case-device_screen">
-                  <img class="case-device_img" src="{{ src }}" alt="{{ alt }}" decoding="async">
+                  <img class="case-device_img" src="{{ src }}" alt="{{ alt }}" decoding="async"{{#if anim}} data-anim="{{ anim }}" data-dwell="{{ dwell }}"{{/if}}>
                 </div>
               </div>
               {{#if caption}}<figcaption class="case-slide_caption">{{ caption }}</figcaption>{{/if}}

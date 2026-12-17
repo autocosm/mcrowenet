@@ -169,7 +169,7 @@ function interpolate(text, ctx, where) {
 // Attributes that hold one URL. A new URL-bearing attribute goes here (and
 // nowhere else): withBase prefixes it, and tools/check.mjs checks it.
 // `content` is not here: meta tags carry absolute URLs (lib/seo.mjs `live`).
-export const URL_ATTRS = ["href", "src", "action", "formaction", "poster", "data", "data-src", "data-href", "data-poster", "xlink:href"];
+export const URL_ATTRS = ["href", "src", "action", "formaction", "poster", "data", "data-src", "data-href", "data-poster", "data-anim", "xlink:href"];
 // Attributes that hold a comma-separated list of "url descriptor" entries.
 export const URL_LIST_ATTRS = ["srcset", "imagesrcset", "data-srcset"];
 

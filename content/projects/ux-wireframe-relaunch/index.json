@@ -53,9 +53,10 @@
       "orientation": "mobile"
     },
     {
-      "src": "/assets/img/projects/ux-wireframe-relaunch/hero-2-desktop.webp",
-      "alt": "Medical Asset Management desktop home: Get paid right. The first time. headline over a cath lab photo, with five audience shortcuts below.",
-      "caption": "Desktop home: one promise and one clear next step",
+      "src": "/assets/img/projects/ux-wireframe-relaunch/hero-2-search-to-checkout.gif",
+      "still": "/assets/img/projects/ux-wireframe-relaunch/hero-2-search-to-checkout.webp",
+      "alt": "Medical Asset Management prototype: searching ceu finds a 1 CEU case scenario, it goes into the cart, the quantity goes to two, and Check out opens a one-page checkout.",
+      "caption": "From site search to a one-page checkout",
       "orientation": "desktop"
     },
     {

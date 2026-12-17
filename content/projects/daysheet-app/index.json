@@ -55,8 +55,9 @@
       "orientation": "mobile"
     },
     {
-      "src": "/assets/img/projects/daysheet-app/hero-2-desktop.webp",
-      "alt": "DaySheet prototype shell: a Viewing As panel of band and guest roles beside the Fall run tour list with status badges for each date.",
+      "src": "/assets/img/projects/daysheet-app/hero-2-role-preview.gif",
+      "still": "/assets/img/projects/daysheet-app/hero-2-role-preview.webp",
+      "alt": "DaySheet prototype: switching Viewing As from Evan to Theo hides the edit controls, Lena the venue contact sees only her Chattanooga date, and Evan sees the same date with two required details missing.",
       "caption": "The tour, previewed as each band member or guest",
       "orientation": "desktop"
     },

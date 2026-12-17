@@ -57,9 +57,10 @@
       "orientation": "mobile"
     },
     {
-      "src": "/assets/img/projects/small-biz-site/hero-2-desktop.webp",
-      "alt": "Above The Rest Cabins desktop home: a mountain-view deck photo with a cabin search bar and quick filter chips.",
-      "caption": "Desktop search: dates, guests and bedrooms up front",
+      "src": "/assets/img/projects/small-biz-site/hero-2-compare-cabins.gif",
+      "still": "/assets/img/projects/small-biz-site/hero-2-compare-cabins.webp",
+      "alt": "Above The Rest prototype in dark mode: three cabins with three-night totals are ticked for comparison, the tray opens a Side by side table, and it scrolls to beds, amenities and seasonal rates.",
+      "caption": "Pick three cabins and compare them side by side",
       "orientation": "desktop"
     },
     {
