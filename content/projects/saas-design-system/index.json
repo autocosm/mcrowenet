@@ -52,16 +52,17 @@
       "orientation": "mobile"
     },
     {
-      "src": "/assets/img/projects/saas-design-system/hero-2-color-ramps.gif",
-      "still": "/assets/img/projects/saas-design-system/hero-2-color-ramps.webp",
-      "alt": "iRCoder design system Library ramps: the saturation control steps from Dull through Pastel, Bold, Vivid and Extreme, redrawing 12 hues by 13 grades, then a blue-70 swatch is clicked and its token copied.",
-      "caption": "Library ramps: 12 hues by 13 grades in six saturations",
+      "src": "/assets/img/projects/saas-design-system/hero-2-design-system-tour.gif",
+      "still": "/assets/img/projects/saas-design-system/hero-2-design-system-tour.webp",
+      "alt": "iRCoder design system documentation: the chapter nav jumps to Form layout, where a last and first name are typed and a hospital setting chosen, then to App header, where hovering Cases, Reports, Inventory and Admin opens each menu, then scrolls through Templates and Pages.",
+      "caption": "The documentation: live form fields, header menus and page templates",
       "orientation": "desktop"
     },
     {
-      "src": "/assets/img/projects/saas-design-system/hero-3-desktop.webp",
-      "alt": "iRCoder Buttons documentation: Proceed, Save, Back, Start coding, Cancel and Void case variants with their classes and usage.",
-      "caption": "Buttons: one flavor-and-rank system for every action",
+      "src": "/assets/img/projects/saas-design-system/hero-3-legacy-redesign.gif",
+      "still": "/assets/img/projects/saas-design-system/hero-3-legacy-redesign.webp",
+      "alt": "iRCoder prototype in the redesigned layout: logging in, the Home dashboard, Start coding to the case header, typing a patient name, saving to Other coronary procedures, checking Closure Devices to reveal its follow-up, the coronary confirmation tables, then Finish case back to Home.",
+      "caption": "The redesigned app, from login through one coded case",
       "orientation": "desktop"
     }
   ],

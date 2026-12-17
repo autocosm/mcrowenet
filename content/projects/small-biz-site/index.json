@@ -64,9 +64,10 @@
       "orientation": "desktop"
     },
     {
-      "src": "/assets/img/projects/small-biz-site/hero-3-desktop.webp",
-      "alt": "Above The Rest design system page for the Booking organism: a price breakdown with every fee and tax, and an order summary.",
-      "caption": "Design system: the booking panel shows every fee",
+      "src": "/assets/img/projects/small-biz-site/hero-3-book-deposit.gif",
+      "still": "/assets/img/projects/small-biz-site/hero-3-book-deposit.webp",
+      "alt": "Above The Rest prototype in dark mode: filtering to three bedrooms with a game room, choosing January 24 to 27, opening Blue Ridge Bliss and reserving, continuing past extras, entering guest details, agreeing to the terms and paying a $233 deposit, ending on the trip confirmation.",
+      "caption": "Filter, pick dates, and book with a deposit",
       "orientation": "desktop"
     }
   ],

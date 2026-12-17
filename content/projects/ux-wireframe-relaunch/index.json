@@ -60,9 +60,10 @@
       "orientation": "desktop"
     },
     {
-      "src": "/assets/img/projects/ux-wireframe-relaunch/hero-3-desktop.webp",
-      "alt": "Prototype navigator showing the planned information architecture: Home, Software, Services, About, Academy, Cart, Policies and System pages.",
-      "caption": "The planned site map, grouped by what visitors need",
+      "src": "/assets/img/projects/ux-wireframe-relaunch/hero-3-academy-quiz.gif",
+      "still": "/assets/img/projects/ux-wireframe-relaunch/hero-3-academy-quiz.webp",
+      "alt": "Medical Asset Management Academy: opening Skill Challenges, typing CPT codes 36200 and 75630 for a case study and getting Correct, then answering two multiple-choice questions in the next knowledge check and seeing the explanations.",
+      "caption": "Academy: code a case study, then take a knowledge check",
       "orientation": "desktop"
     }
   ],

@@ -53,9 +53,10 @@
       "orientation": "mobile"
     },
     {
-      "src": "/assets/img/projects/martial-arts-digital-strategy/hero-2-desktop.webp",
-      "alt": "Inspiration Martial Arts website hero: a family in uniforms beside a trial signup form offering two weeks for $20.",
-      "caption": "Website hero with the two-week, $20 trial offer",
+      "src": "/assets/img/projects/martial-arts-digital-strategy/hero-2-trial-booking.gif",
+      "still": "/assets/img/projects/martial-arts-digital-strategy/hero-2-trial-booking.webp",
+      "alt": "Inspiration Martial Arts website: a parent types her name, email and phone in the hero form, picks Kids and Kennesaw, chooses a Monday class time, confirms her details and books, ending on You're booked, Dana.",
+      "caption": "From the hero form to a booked first class",
       "orientation": "desktop"
     },
     {
