@@ -54,9 +54,9 @@ a program already installed on your computer.
 | Command | What it does |
 | --- | --- |
 | `npm run new:post -- "Title"` | Starts a post: `content/posts/yyyymmdd_<slug>/` with `index.json` (draft) and `body.md`. `--date 2026-12-20`, `--slug short-name` and `--hue 160` are optional (the default hue is the previous post's + 137.5°) |
-| `npm run images` | Makes a full-size WebP copy of each PNG and JPEG in `src/assets/img/` (lossless for PNG, so screenshots stay pixel-exact for zooming; quality 90 for JPEG) into `src/assets/img/variants/`, and lists them in `src/assets/img/images.json`. Needs ImageMagick (`magick` or `convert`), libwebp (`cwebp`) or FFmpeg; on a Mac, `brew install webp`. Run it after adding or changing images and commit both. `--force` remakes all, `--clean` removes them, `--widths 960,1600` also makes narrower copies |
+| `npm run images` | Makes a full-size WebP copy of each PNG and JPEG in `src/assets/img/` and in content items' `images/` folders (lossless for PNG, so screenshots stay pixel-exact for zooming; quality 90 for JPEG) into `src/assets/img/variants/`, and lists them in `src/assets/img/images.json`. Needs ImageMagick (`magick` or `convert`), libwebp (`cwebp`) or FFmpeg; on a Mac, `brew install webp`. Run it after adding or changing images and commit both. `--force` remakes all, `--clean` removes them, `--widths 960,1600` also makes narrower copies |
 | `npm run og` | Renders the link-preview images in `src/assets/img/og/` with your local Chrome |
-| `npm run fetch:webflow` | Downloads images that still load from Webflow's CDN into `src/assets/img/` and points the content at the copies |
+| `npm run fetch:webflow` | Downloads images that still load from Webflow's CDN next to the content item that uses them (`images/`, or `<item>.<ext>` for a topic or reference; anything else to `src/assets/img/webflow/`) and points the content at the copies |
 | `npm run import:webflow` | Webflow CMS export -> `content/` |
 
 **How images use the WebP copies:** the build reads `images.json` and gives
@@ -110,11 +110,13 @@ content/                       the CMS: one file per item, as JSON and Markdown
   site.json                    site-wide settings (LinkedIn, resume, form endpoint…)
   projects/<slug>/             case studies: index.json (with the case's color and
                                personas) + one .md per rich text field
+    images/                    the case's own images (personas/ for its persona portraits)
   posts/yyyymmdd_<slug>/       Writing: index.json + body.md, pages at /writing/<slug>/
+    images/                    the post's own images
   workplaces/<slug>.json       employers and schools, each with its positions
-  topics/<slug>.json           skill tags: hue (Writing tags) and one SVG icon
-  references/<slug>.json       testimonials (no contact details), shown on the
-                               case studies that list them in `references`
+  topics/<slug>.json, .svg     skill tags: hue (Writing tags) and one SVG icon beside it
+  references/<slug>.json, .jpg testimonials (no contact details) and the photo beside it,
+                               shown on the case studies that list them in `references`
   career.json                  the home page career map: lanes, layout, chapters,
                                roles not in workplaces, tools per skill
 src/
@@ -134,7 +136,9 @@ src/
                                each folder: <name>.json contract, .hbs markup,
                                .mjs view model, .css, .js
   lib/                         build-time helpers: html``, SEO head, joins between collections
+  lib/media.mjs                which file is behind an image URL (content item or src/assets/)
   assets/                      copied into dist/assets/ as they are: img/ docs/
+    img/                       site-wide images only: brand, avatar, og/, post placeholder
     img/variants/, images.json WebP variants and their list (made by npm run images)
 tools/
   build.mjs                    the build
@@ -143,7 +147,7 @@ tools/
   new-post.mjs                 starts a dated post folder
   images.mjs                   WebP variants, with a locally installed encoder
   og-images.mjs                link-preview images, with local Chrome
-  fetch-webflow-images.mjs     images still on Webflow's CDN -> src/assets/img/
+  fetch-webflow-images.mjs     images still on Webflow's CDN -> next to the content using them
   import-webflow-cms.mjs       Webflow CMS export -> content/
   lib/                         content loader, Markdown renderer, HTML-to-Markdown,
                                hbs.mjs (the template engine), ui.mjs (the component registry),
@@ -158,9 +162,12 @@ refs/webflow/                  the original Webflow scripts, kept for porting
 `tools/build.mjs`, in order:
 
 1. **Loads `content/`.** Every JSON file is read, and each `"field": "name.md"`
-   value is replaced by that Markdown file rendered to HTML. **Loads
-   `src/ui/`** and checks every component's contract (see below).
-2. **Copies `src/assets/`** to `dist/assets/`. Every stylesheet in `src/ui/`
+   value is replaced by that Markdown file rendered to HTML. A relative image
+   path (`"images/hero-1.png"`, `![…](images/diagram.png)`) is replaced by
+   that item image's public URL (see "Images" below); a missing one fails the
+   build. **Loads `src/ui/`** and checks every component's contract (see below).
+2. **Copies `src/assets/`** to `dist/assets/`, and each content item's images
+   to their `/assets/img/…` URLs. Every stylesheet in `src/ui/`
    becomes one file, `assets/css/main.css`, in Atomic Design order: tokens,
    base, atoms, molecules, organisms, templates. The components' browser
    modules are copied to `assets/ui/`.
@@ -179,6 +186,26 @@ refs/webflow/                  the original Webflow scripts, kept for porting
    doesn't exist.
 
 ## Editing content
+
+### Images
+
+An image that belongs to one item lives with that item, so everything that
+defines a case study, post or testimonial is in one place:
+
+| Item | Where its images go | How content refers to them | Public URL |
+| --- | --- | --- | --- |
+| Case study | `content/projects/<slug>/images/` (personas in `images/personas/`) | `images/hero-1-desktop.webp` | `/assets/img/projects/<slug>/hero-1-desktop.webp` |
+| Post | `content/posts/yyyymmdd_<slug>/images/` | `images/hero.png` | `/assets/img/posts/<slug>/hero.png` |
+| Reference | `content/references/<slug>.jpg`, next to its `.json` | `"src": "<slug>.jpg"` | `/assets/img/references/<slug>.jpg` |
+| Topic | `content/topics/<slug>.svg`, next to its `.json` | `"icon": "<slug>.svg"` | `/assets/img/topics/<slug>.svg` |
+
+Paths are relative to the file that holds them (`index.json` or a chapter
+`.md`), so VS Code, Obsidian and GitHub preview them. The build swaps each
+for its public URL and copies the file there; a path to a missing image, or
+an image beside a data-only item that isn't named after it, fails the build.
+Only site-wide images (logo, favicons, avatar, link previews, the post
+placeholder) stay in `src/assets/img/`. After adding a PNG or JPEG, run
+`npm run images` as usual.
 
 ### A case study
 
@@ -250,7 +277,7 @@ a `body.md`:
   "status": "published",
   "topics": ["ds", "dev"],
   "project": "saas-design-system",
-  "image": { "src": "/assets/img/posts/tokens-first/hero.jpg", "alt": "…" },
+  "image": { "src": "images/hero.jpg", "alt": "…" },
   "body": "body.md"
 }
 ```
@@ -278,13 +305,15 @@ a `body.md`:
   placeholder posts the same way, with a Sample badge.
 - `##` headings get an id (for `#links`); posts have no contents bar. A
   blockquote at the very top is styled as an editor's note.
-- Hero images go in `src/assets/img/posts/<slug>/` (the slug, without the date; 16:9, about 1600×900).
+- Hero images go in the post's own `images/` folder
+  (`content/posts/20261120_tokens-first/images/hero.jpg`, referred to as
+  `images/hero.jpg`; 16:9, about 1600×900).
   `image` is optional; without it the card shows the default image
   (`src/assets/img/posts/placeholder.png`), tinted to the post's hue, and
   the post page keeps its aurora header with no hero figure.
 - **Images in the body:** put a Markdown image on its own line, with the
   caption as its title:
-  `![Alt text describing the image](/assets/img/posts/<slug>/name.jpg "Caption")`.
+  `![Alt text describing the image](images/name.jpg "Caption")`.
   It renders as a numbered, captioned figure (Fig. 1, Fig. 2…), a little
   wider than the text on desktop. Post images don't open in the image
   viewer; case study images still do. Use 3:2 images, about 1500×1000.
