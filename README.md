@@ -113,7 +113,7 @@ content/                       the CMS: one folder per item (JSON, Markdown, ima
     images/                    the case's own images (personas/ for its persona portraits)
   posts/yyyymmdd_<slug>/       Writing: index.json + body.md, pages at /writing/<slug>/
     images/                    the post's own images
-  workplaces/<slug>.json       employers and schools, each with its positions
+  workplaces/<slug>/           employers and schools: index.json, each with its positions
   topics/<slug>/               skill tags: index.json (hue for Writing tags) + icon.svg
   references/<slug>/           testimonials (no contact details): index.json + photo.jpg,
                                shown on the case studies that list them in `references`

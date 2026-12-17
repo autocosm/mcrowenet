@@ -7,10 +7,12 @@
 //       <slug>/<field>.md          one Markdown file per rich text field
 //       <slug>/<image>             the item's own images (see "Item images" below);
 //       <slug>/images/…            items with many keep them in images/
-//       <slug>.json                an item with only structured fields and no
-//                                  images may also be a single file (workplaces)
 //
-// An item's slug is its file or folder name, minus an optional date prefix:
+// Every item in every collection is a folder, so one shape fits all and an
+// image or a Markdown field can be added to any item later. A loose .json
+// or image in a collection folder fails the build.
+//
+// An item's slug is its folder name, minus an optional date prefix:
 // "20261212_building-this-portfolio" has the slug "building-this-portfolio"
 // and keeps "20261212" as `filedAs` (posts require it; see DATED below).
 // In an item's JSON, a string
@@ -56,10 +58,6 @@ const DATE_PREFIX = /^(\d{8})_(.+)$/;
 // Collections whose items must be named yyyymmdd_<slug>, with the prefix
 // matching the item's `date` field.
 const DATED = new Set(["posts"]);
-
-// Collections whose items are always folders (<slug>/index.json), even with
-// no rich text, so each item's JSON and its image sit together.
-export const FOLDERS = new Set(["projects", "posts", "topics", "references"]);
 
 const camel = (name) => name.replace(/-(\w)/g, (_, c) => c.toUpperCase());
 
@@ -131,8 +129,7 @@ function walkFiles(dir, base = dir) {
 
 /**
  * Register an item's images in src/lib/media.mjs `media` (URL -> file) and
- * `byFile` (file -> URL): every image file anywhere in a folder item.
- * A single-file item has none.
+ * `byFile` (file -> URL): every image file anywhere in the item's folder.
  */
 function registerImages(collection, colDir, it, slug, byFile) {
   const add = (file, url) => {
@@ -140,7 +137,6 @@ function registerImages(collection, colDir, it, slug, byFile) {
     media.set(url, file);
     byFile.set(file, url);
   };
-  if (!it.isDirectory()) return;
   const dir = path.join(colDir, it.name);
   for (const rel of walkFiles(dir).filter((f) => IMAGE_EXT.test(f))) {
     const at = rel.startsWith(`${IMAGES_DIR}/`) ? rel.slice(IMAGES_DIR.length + 1) : rel;
@@ -183,30 +179,23 @@ export function loadContent(dir) {
     } else if (entry.isDirectory() && !entry.name.startsWith(".") && !entry.name.startsWith("_")) {
       const items = [];
       const entries = fs.readdirSync(full, { withFileTypes: true }).filter((it) => !it.name.startsWith(".") && !it.name.startsWith("_"));
-      const isItem = (it) => (it.isFile() && it.name.endsWith(".json")) || (it.isDirectory() && fs.existsSync(path.join(full, it.name, "index.json")));
-      const slugOf = (it) => {
-        const name = it.isFile() ? it.name.slice(0, -".json".length) : it.name;
-        return name.match(DATE_PREFIX)?.[2] ?? name;
-      };
-      // Images first, so an item can name another item's image.
-      for (const it of entries.filter(isItem)) registerImages(entry.name, full, it, slugOf(it), byFile);
-      for (const it of entries.filter(isItem)) {
-        if (it.isFile() && FOLDERS.has(entry.name)) {
-          const name = it.name.slice(0, -".json".length);
-          throw new Error(`${path.join(full, it.name)}: ${entry.name} items are folders. Move it to content/${entry.name}/${name}/index.json.`);
-        }
-        if (it.isFile()) items.push(loadItem(path.join(full, it.name), it.name.slice(0, -5), entry.name, urlOf));
-        else items.push(loadItem(path.join(full, it.name, "index.json"), it.name, entry.name, urlOf));
-      }
-      // An image loose in the collection folder belongs to no item.
+      // Every item is a folder with an index.json; nothing else sits in a collection folder.
       for (const it of entries) {
+        if (it.isFile() && it.name.endsWith(".json")) {
+          throw new Error(`${path.join(full, it.name)}: items are folders. Move it to content/${entry.name}/${it.name.slice(0, -".json".length)}/index.json.`);
+        }
         if (it.isFile() && IMAGE_EXT.test(it.name)) {
           throw new Error(`${path.join(full, it.name)}: images belong to an item. Move it into that item's folder (content/${entry.name}/<slug>/).`);
         }
       }
+      const isItem = (it) => it.isDirectory() && fs.existsSync(path.join(full, it.name, "index.json"));
+      const slugOf = (it) => it.name.match(DATE_PREFIX)?.[2] ?? it.name;
+      // Images first, so an item can name another item's image.
+      for (const it of entries.filter(isItem)) registerImages(entry.name, full, it, slugOf(it), byFile);
+      for (const it of entries.filter(isItem)) items.push(loadItem(path.join(full, it.name, "index.json"), it.name, entry.name, urlOf));
       const seen = new Set();
       for (const item of items) {
-        if (seen.has(item.slug)) throw new Error(`${full}: two items are named "${item.slug}" (a .json file and a folder?)`);
+        if (seen.has(item.slug)) throw new Error(`${full}: two items have the slug "${item.slug}" (one with a date prefix?)`);
         seen.add(item.slug);
       }
       db[entry.name] = db[camel(entry.name)] = items.sort(bySort);
@@ -264,9 +253,8 @@ function mdName(keys, data) {
 
 /**
  * Write one item into content/<collection>/. Fields matching `richText`
- * patterns (HTML strings) become Markdown files next to an index.json;
- * an item without rich text is a single <slug>.json, unless its collection
- * is in FOLDERS. `nameFor(keys)` may
+ * patterns (HTML strings) become Markdown files next to its index.json, in
+ * content/<collection>/<slug>/. `nameFor(keys)` may
  * return a file name for a field (else mdName decides). Returns the files written.
  */
 export function writeItem(dir, collection, item, richText = [], nameFor = () => null) {
@@ -288,18 +276,13 @@ export function writeItem(dir, collection, item, richText = [], nameFor = () => 
   const json = `${JSON.stringify(data, null, 2)}\n`;
   const written = [];
 
-  if (md.size || FOLDERS.has(collection) || fs.existsSync(path.join(folder, "index.json"))) {
-    fs.mkdirSync(folder, { recursive: true });
-    fs.writeFileSync(path.join(folder, "index.json"), json);
-    written.push(path.join(folder, "index.json"));
-    for (const [name, text] of md) {
-      fs.writeFileSync(path.join(folder, name), text);
-      written.push(path.join(folder, name));
-    }
-    fs.rmSync(path.join(colDir, `${slug}.json`), { force: true });
-  } else {
-    fs.writeFileSync(path.join(colDir, `${slug}.json`), json);
-    written.push(path.join(colDir, `${slug}.json`));
+  fs.mkdirSync(folder, { recursive: true });
+  fs.writeFileSync(path.join(folder, "index.json"), json);
+  written.push(path.join(folder, "index.json"));
+  for (const [name, text] of md) {
+    fs.writeFileSync(path.join(folder, name), text);
+    written.push(path.join(folder, name));
   }
+  fs.rmSync(path.join(colDir, `${slug}.json`), { force: true });
   return written;
 }

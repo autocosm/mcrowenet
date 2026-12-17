@@ -12,13 +12,11 @@
  *   projects.json  personas.json  topics.json  positions.json
  *   workplaces.json  semantic-colors.json  references.json
  *
- * Each item becomes a file in its collection's folder, named for its slug:
+ * Each item becomes a folder in its collection's folder, named for its slug:
  *
  *   content/projects/daysheet-app/index.json   structured fields
  *   content/projects/daysheet-app/problem.md   one Markdown file per rich text field
- *   content/topics/ds/index.json               an item with no rich text (topics and
- *                                              references are folders, for their image)
- *   content/workplaces/mami.json               ...or a single file (workplaces)
+ *   content/topics/ds/index.json               an item with no rich text (still a folder)
  *
  * Webflow field slugs are mapped to clearer names (see FIELD MAPS below and
  * docs/cms-model.md). Rich text (HTML) is converted to Markdown; anything

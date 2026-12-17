@@ -1,14 +1,11 @@
 # CMS model
 
 How the Webflow CMS collections map to files in `content/`. Each collection
-is a folder with one entry per CMS item, named for the item's slug. Two shapes:
-
-- **Item folders** (projects, posts, topics, references): `<slug>/index.json`
-  plus everything else that defines the item, its Markdown and its images,
-  so the data shape matches the page-building shape. The build requires a
-  folder for these four collections, even when an item has no rich text.
-- **Single files** (workplaces): one `<slug>.json` per item, for items with
-  no Markdown and no images.
+is a folder with one folder per CMS item, named for the item's slug. Every
+collection has the same shape: `<slug>/index.json` plus everything else that
+defines the item, its Markdown and its images. Items with no Markdown or
+images yet are still folders, so one can be added later without moving
+anything. The build fails on a loose `.json` or image in a collection folder.
 
 Data-only collections (topics, workplaces, references) have no Markdown
 files: rich text there is an array of strings (one per paragraph or bullet;
@@ -27,7 +24,8 @@ content/
     ds/                              index.json + icon.svg
   references/
     sean-ogawa/                      index.json + photo.jpg
-  workplaces/nuesoft.json            a single file: no Markdown, no images
+  workplaces/
+    nuesoft/                         index.json (no Markdown or images yet)
   career.json                        the home page career map (one file, not a collection)
 ```
 
@@ -84,7 +82,7 @@ The 11 other Semantic colors swatches (nav-bg, grid-*, menu-link…) and the
 color's name were not used by any page and were dropped. Missing swatches
 fall back to `oklch(0.57 0.195 <hue>)` and `oklch(0.85 0.16 <hue>)`.
 
-## Workplaces → `content/workplaces/<slug>.json` (no pages)
+## Workplaces → `content/workplaces/<slug>/` (no pages)
 
 `name, location, description, startYear, positions[]`, one file per
 workplace.
