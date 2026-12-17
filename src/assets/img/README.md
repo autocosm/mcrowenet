@@ -21,8 +21,8 @@ prefix on GitHub Pages.
 | --- | --- | --- |
 | `content/projects/<slug>/images/` | `/assets/img/projects/<slug>/` | `illustration.webp` (card art), `hero-N-mobile` / `hero-N-desktop` (hero carousel; an animated slide is `hero-N-<feature>.gif` plus a `.webp` still of its first frame, and the screenshot it replaced is kept, unreferenced, as `hero-N-<orientation>.backup.webp`), `compare-*-before` / `-after` (before/after sliders), descriptively named gallery and rich-text images, and `personas/<name>.png` |
 | `content/posts/yyyymmdd_<slug>/images/` | `/assets/img/posts/<slug>/` | Post hero and body figures |
-| `content/references/<slug>.jpg` | `/assets/img/references/<slug>.jpg` | Reference portraits |
-| `content/topics/<slug>.svg` | `/assets/img/topics/<slug>.svg` | One SVG per topic (its `icon`). The faded look is CSS (`.tag_icon.is-faded`), not a second file |
+| `content/references/<slug>/photo.jpg` | `/assets/img/references/<slug>/photo.jpg` | Reference portraits |
+| `content/topics/<slug>/icon.svg` | `/assets/img/topics/<slug>/icon.svg` | One SVG per topic (its `icon`). The faded look is CSS (`.tag_icon.is-faded`), not a second file |
 
 The case study images were copied from Webflow (via the "Asset Load" Drive
 export, December 2026) and renamed to describe what they show. Some aren't
@@ -31,8 +31,10 @@ Webflow later.
 
 Moved in December 2026: `projects/`, `posts/<slug>/`, `personas/`,
 `references/` and `icons/topics/` moved from here into `content/`. Persona
-portraits are now at `/assets/img/projects/<slug>/personas/` and topic icons at
-`/assets/img/topics/`; every other URL stayed the same.
+portraits are now at `/assets/img/projects/<slug>/personas/`, topic icons at
+`/assets/img/topics/<slug>/icon.svg` and reference photos at
+`/assets/img/references/<slug>/photo.jpg`; case study and post image URLs
+stayed the same.
 
 ## Dropped
 

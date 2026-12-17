@@ -1,14 +1,18 @@
 # CMS model
 
 How the Webflow CMS collections map to files in `content/`. Each collection
-is a folder with one file per CMS item, named for the item's slug. Two shapes:
+is a folder with one entry per CMS item, named for the item's slug. Two shapes:
 
-- **Collections that make pages** (projects, posts) keep each item in a
-  folder, because their rich text is Markdown files next to the JSON.
-- **Data-only collections** (topics, workplaces, references) are one
-  `<slug>.json` per item, with no folder and no Markdown. Rich text there is
-  an array of strings (one per paragraph or bullet; inline Markdown allowed),
-  like a position's `highlights` or a reference's `body`.
+- **Item folders** (projects, posts, topics, references): `<slug>/index.json`
+  plus everything else that defines the item, its Markdown and its images,
+  so the data shape matches the page-building shape. The build requires a
+  folder for these four collections, even when an item has no rich text.
+- **Single files** (workplaces): one `<slug>.json` per item, for items with
+  no Markdown and no images.
+
+Data-only collections (topics, workplaces, references) have no Markdown
+files: rich text there is an array of strings (one per paragraph or bullet;
+inline Markdown allowed), like a position's `highlights` or a reference's `body`.
 
 ```
 content/
@@ -19,9 +23,11 @@ content/
       0-overview.md  1-problem.md  …   one Markdown file per rich text field, in page order
   posts/
     20261120_tokens-first/           Writing posts: yyyymmdd_<slug>/, index.json + body.md
-  topics/ds.json                     data-only items: one file each
-  workplaces/nuesoft.json
-  references/sean-ogawa.json
+  topics/
+    ds/                              index.json + icon.svg
+  references/
+    sean-ogawa/                      index.json + photo.jpg
+  workplaces/nuesoft.json            a single file: no Markdown, no images
   career.json                        the home page career map (one file, not a collection)
 ```
 
@@ -103,14 +109,14 @@ site shows no in-depth content for positions.
 The position with no Webflow workplace (Personal Project) is under
 `independent.json`.
 
-## Topics → `content/topics/<slug>.json` (no pages)
+## Topics → `content/topics/<slug>/` (no pages)
 
 `name, fullName, sort, hue, statement, icon`, one file per topic. Webflow's
 `desc` rich text (`lede`) and the `huge_*` icon aren't kept: nothing used
 them.
 
-`icon` is one canonical SVG per topic, `content/topics/<slug>.svg` next to its
-JSON (`"icon": "<slug>.svg"`, published at `/assets/img/topics/<slug>.svg`)
+`icon` is one canonical SVG per topic, `content/topics/<slug>/icon.svg` next to
+its `index.json` (`"icon": "icon.svg"`, published at `/assets/img/topics/<slug>/icon.svg`)
 (dark `#111` fill; dark mode inverts it). Webflow kept a second, 30% "faded"
 file; here the faded look is the same SVG with `.tag_icon.is-faded`
 (atoms/tag), so there is never a second copy. Pages use it on the case
@@ -119,7 +125,7 @@ summary skill tags.
 `hue` (repo only, OKLCH degrees) tints the topic's tags in post-meta and the
 /writing/ filter. It no longer sets a post's accent: posts carry their own.
 
-## References → `content/references/<slug>.json` (no pages)
+## References → `content/references/<slug>/` (no pages)
 
 Testimonials from the Webflow References collection. A project lists the
 ones that speak to it in its `references[]` (by `name`), and the case study
@@ -129,7 +135,7 @@ shows them at the end of Validation.
 | --- | --- | --- |
 | `name` | Name | |
 | `linkedin` | LinkedIn profile | |
-| `photo{src, alt}` | Photo | `"<slug>.jpg"`: `content/references/<slug>.jpg`, next to its JSON |
+| `photo{src, alt}` | Photo | `"photo.jpg"`: `content/references/<slug>/photo.jpg`, next to its `index.json` |
 | `body[]` | Body | One string per paragraph |
 | `webflowId` | item id | |
 

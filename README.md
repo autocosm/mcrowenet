@@ -114,8 +114,8 @@ content/                       the CMS: one file per item, as JSON and Markdown
   posts/yyyymmdd_<slug>/       Writing: index.json + body.md, pages at /writing/<slug>/
     images/                    the post's own images
   workplaces/<slug>.json       employers and schools, each with its positions
-  topics/<slug>.json, .svg     skill tags: hue (Writing tags) and one SVG icon beside it
-  references/<slug>.json, .jpg testimonials (no contact details) and the photo beside it,
+  topics/<slug>/               skill tags: index.json (hue for Writing tags) + icon.svg
+  references/<slug>/           testimonials (no contact details): index.json + photo.jpg,
                                shown on the case studies that list them in `references`
   career.json                  the home page career map: lanes, layout, chapters,
                                roles not in workplaces, tools per skill
@@ -196,13 +196,15 @@ defines a case study, post or testimonial is in one place:
 | --- | --- | --- | --- |
 | Case study | `content/projects/<slug>/images/` (personas in `images/personas/`) | `images/hero-1-desktop.webp` | `/assets/img/projects/<slug>/hero-1-desktop.webp` |
 | Post | `content/posts/yyyymmdd_<slug>/images/` | `images/hero.png` | `/assets/img/posts/<slug>/hero.png` |
-| Reference | `content/references/<slug>.jpg`, next to its `.json` | `"src": "<slug>.jpg"` | `/assets/img/references/<slug>.jpg` |
-| Topic | `content/topics/<slug>.svg`, next to its `.json` | `"icon": "<slug>.svg"` | `/assets/img/topics/<slug>.svg` |
+| Reference | `content/references/<slug>/photo.jpg`, next to its `index.json` | `"src": "photo.jpg"` | `/assets/img/references/<slug>/photo.jpg` |
+| Topic | `content/topics/<slug>/icon.svg`, next to its `index.json` | `"icon": "icon.svg"` | `/assets/img/topics/<slug>/icon.svg` |
 
 Paths are relative to the file that holds them (`index.json` or a chapter
 `.md`), so VS Code, Obsidian and GitHub preview them. The build swaps each
-for its public URL and copies the file there; a path to a missing image, or
-an image beside a data-only item that isn't named after it, fails the build.
+for its public URL and copies the file there. Every image in an item's
+folder is published under `/assets/img/<collection>/<slug>/` (a leading
+`images/` is left out). A path to a missing image, or an image loose in a
+collection folder outside any item, fails the build.
 Only site-wide images (logo, favicons, avatar, link previews, the post
 placeholder) stay in `src/assets/img/`. After adding a PNG or JPEG, run
 `npm run images` as usual.
