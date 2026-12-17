@@ -106,7 +106,7 @@ folder. No rewrite rules are needed, since every page is its own file.
 ## How it's organized
 
 ```
-content/                       the CMS: one file per item, as JSON and Markdown
+content/                       the CMS: one folder per item (JSON, Markdown, images)
   site.json                    site-wide settings (LinkedIn, resume, form endpoint…)
   projects/<slug>/             case studies: index.json (with the case's color and
                                personas) + one .md per rich text field
